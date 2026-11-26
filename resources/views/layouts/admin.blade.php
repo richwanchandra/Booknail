@@ -9,24 +9,31 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <x-fcm-scripts />
 </head>
-<body class="bg-[#FBF9F8] text-[#1C1B1B] font-sans antialiased min-h-screen flex">
+<body class="bg-[#FBF9F8] text-[#1C1B1B] font-sans antialiased min-h-screen flex overflow-x-hidden">
 
-<aside id="sidebar" class="fixed left-0 top-0 z-40 h-screen w-64 bg-white text-[#1C1B1B] border-r border-[#DCD9D9] transition-transform -translate-x-full sm:translate-x-0">
+<button id="sidebar-backdrop" type="button" class="fixed inset-0 z-40 bg-[#1C1B1B]/40 opacity-0 pointer-events-none transition-opacity duration-300 sm:hidden motion-reduce:transition-none" aria-label="Tutup menu admin" aria-hidden="true" inert tabindex="-1"></button>
+
+<aside id="sidebar" class="fixed left-0 top-0 z-50 h-screen w-64 max-w-[calc(100vw-1rem)] bg-white text-[#1C1B1B] border-r border-[#DCD9D9] transition-transform duration-300 ease-in-out -translate-x-full sm:translate-x-0 motion-reduce:transition-none" role="dialog" aria-modal="true" aria-label="Navigasi admin" aria-hidden="true" inert>
     <div class="h-full flex flex-col">
-        <div class="px-6 py-6 border-b border-[#DCD9D9]/60 flex items-center justify-between">
-            <a href="{{ route('home') }}" class="flex items-center gap-3">
+        <div class="px-4 sm:px-6 py-4 sm:py-6 border-b border-[#DCD9D9]/60 flex items-center gap-2">
+            <a href="{{ route('home') }}" class="flex min-w-0 flex-1 items-center gap-3">
                 <div class="w-8 h-8 rounded-full bg-[#B76E79] flex items-center justify-center text-white font-serif font-bold text-sm">
                     <x-icon name="sparkles" class="w-4 h-4" />
                 </div>
-                <span class="font-serif text-lg font-bold text-[#1C1B1B]">Nail Glam <span class="text-xs font-sans font-normal text-[#49454F]">Studio</span></span>
+                <span class="min-w-0 truncate font-serif text-lg font-bold text-[#1C1B1B]">Nail Glam <span class="text-xs font-sans font-normal text-[#49454F]">Studio</span></span>
             </a>
-            <span class="text-[10px] bg-[#F4D7D4]/60 text-[#B76E79] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">Admin</span>
+            <div class="flex shrink-0 items-center gap-1 sm:gap-2">
+                <span class="hidden min-[360px]:inline text-[10px] bg-[#F4D7D4]/60 text-[#B76E79] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">Admin</span>
+                <button id="sidebar-close" type="button" class="sm:hidden inline-flex shrink-0 items-center justify-center w-9 h-9 rounded-full text-[#49454F] hover:bg-[#F6F3F2] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#B76E79]" aria-label="Tutup menu admin">
+                    <x-icon name="x" class="w-5 h-5" />
+                </button>
+            </div>
         </div>
-        <div class="px-6 py-4 border-b border-[#DCD9D9]/40 bg-[#FBF9F8]">
+        <div class="px-4 sm:px-6 py-4 border-b border-[#DCD9D9]/40 bg-[#FBF9F8]">
             <div class="text-[10px] uppercase tracking-widest text-[#49454F] font-bold">PANEL ADMIN</div>
             <div class="text-sm font-serif font-bold text-[#1C1B1B] mt-0.5">Nail Glam Studio</div>
         </div>
-        <nav class="flex-1 p-4 space-y-1.5 overflow-y-auto">
+        <nav class="min-h-0 flex-1 p-4 space-y-1.5 overflow-y-auto">
             @php
                 $r = request()->route()->getName();
                 $nav = [
@@ -60,7 +67,7 @@
                 </a>
             @endforeach
         </nav>
-        <div class="p-4 border-t border-[#DCD9D9]/60">
+        <div class="shrink-0 p-4 border-t border-[#DCD9D9]/60">
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
                 <button type="submit" class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-full border border-[#DCD9D9] text-xs font-semibold text-[#49454F] hover:bg-[#F6F3F2] hover:text-[#1C1B1B] transition">
@@ -72,14 +79,19 @@
     </div>
 </aside>
 
-<div class="flex-1 sm:ml-64 flex flex-col min-h-screen">
+<div id="admin-content" class="w-full min-w-0 flex-1 sm:ml-64 flex flex-col min-h-screen">
     <header class="sticky top-0 z-30 bg-[#FBF9F8]/90 backdrop-blur-md border-b border-[#DCD9D9]/60">
-        <div class="px-6 sm:px-10 py-4 flex items-center justify-between">
-            <div>
-                <h1 class="font-serif text-2xl font-bold text-[#1C1B1B]">@yield('pageTitle', 'Dashboard')</h1>
-                <p class="text-xs text-[#49454F] mt-0.5">@yield('pageSubtitle', 'Web-Based Reservation System')</p>
+        <div class="w-full min-w-0 px-3 sm:px-10 py-3 sm:py-4 flex items-center justify-between gap-2 sm:gap-4">
+            <div class="flex flex-1 items-center gap-2 sm:gap-3 min-w-0">
+                <button id="sidebar-toggle" type="button" class="sm:hidden inline-flex shrink-0 items-center justify-center w-10 h-10 rounded-xl border border-[#DCD9D9] bg-white text-[#49454F] hover:bg-[#F6F3F2] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#B76E79]" aria-label="Buka menu admin" aria-controls="sidebar" aria-expanded="false">
+                    <x-icon name="menu" class="w-5 h-5" />
+                </button>
+                <div class="min-w-0">
+                <h1 class="truncate font-serif text-lg sm:text-2xl font-bold text-[#1C1B1B]">@yield('pageTitle', 'Dashboard')</h1>
+                <p class="hidden sm:block text-xs text-[#49454F] mt-0.5">@yield('pageSubtitle', 'Web-Based Reservation System')</p>
+                </div>
             </div>
-            <div class="flex items-center gap-4">
+            <div class="flex shrink-0 items-center gap-2 sm:gap-4">
                 <div class="hidden md:flex items-center gap-2">
                     <button type="button" id="fcm-status-badge" onclick="window.__requestFcmPermission && window.__requestFcmPermission()" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-stone-100 border border-stone-200 text-xs font-semibold text-stone-600 transition" title="Klik untuk mengaktifkan notifikasi Chrome">
                         <span class="w-2 h-2 rounded-full bg-stone-400"></span>
@@ -93,9 +105,9 @@
                 <a href="{{ route('home') }}" class="text-xs font-semibold text-[#49454F] hover:text-[#B76E79] hidden sm:block flex items-center gap-1">
                     Lihat Website <x-icon name="external-link" class="w-3.5 h-3.5" />
                 </a>
-                <div class="flex items-center gap-3 pl-3 border-l border-[#DCD9D9]">
-                    <span class="text-xs text-[#49454F]">Halo, <strong class="text-[#1C1B1B]">{{ Auth::user()->name }}</strong></span>
-                    <div class="w-9 h-9 rounded-full bg-[#F4D7D4] border border-[#B76E79]/30 flex items-center justify-center text-[#B76E79] font-serif font-bold text-sm">
+                <div class="flex shrink-0 items-center gap-2 sm:gap-3 pl-2 sm:pl-3 border-l border-[#DCD9D9]">
+                    <span class="hidden sm:inline text-xs text-[#49454F]">Halo, <strong class="text-[#1C1B1B]">{{ Auth::user()->name }}</strong></span>
+                    <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#F4D7D4] border border-[#B76E79]/30 flex items-center justify-center text-[#B76E79] font-serif font-bold text-sm">
                         {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
                     </div>
                 </div>
@@ -103,7 +115,7 @@
         </div>
     </header>
 
-    <main class="flex-1 p-6 sm:p-10">
+    <main class="w-full min-w-0 flex-1 p-4 sm:p-10">
         @if(session('success'))
             <div class="mb-6 p-4 rounded-2xl border border-emerald-200 bg-emerald-50 text-emerald-800 text-sm font-semibold shadow-soft flex items-center gap-2">
                 <x-icon name="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0" />
@@ -129,7 +141,7 @@
         @yield('content')
     </main>
 
-    <footer class="border-t border-[#DCD9D9]/60 bg-[#FBF9F8] px-10 py-5 text-center text-xs text-[#49454F]">
+    <footer class="w-full min-w-0 border-t border-[#DCD9D9]/60 bg-[#FBF9F8] px-4 sm:px-10 py-5 text-center text-xs text-[#49454F]">
         © {{ date('Y') }} Nail Glam Studio · Reservation System
     </footer>
 </div>
@@ -137,6 +149,81 @@
 <script>
     document.addEventListener('DOMContentLoaded', function() {
         if (window.lucide) lucide.createIcons();
+
+        const sidebar = document.getElementById('sidebar');
+        const adminContent = document.getElementById('admin-content');
+        const sidebarToggle = document.getElementById('sidebar-toggle');
+        const sidebarClose = document.getElementById('sidebar-close');
+        const sidebarBackdrop = document.getElementById('sidebar-backdrop');
+        const desktopSidebar = window.matchMedia('(min-width: 640px)');
+        let previousBodyOverflow = '';
+
+        function setSidebarOpen(isOpen, restoreFocus) {
+            if (desktopSidebar.matches) {
+                isOpen = false;
+            }
+
+            sidebar.classList.toggle('-translate-x-full', !desktopSidebar.matches && !isOpen);
+            sidebar.setAttribute('role', desktopSidebar.matches ? 'complementary' : 'dialog');
+            sidebar.setAttribute('aria-modal', String(!desktopSidebar.matches));
+            sidebar.setAttribute('aria-hidden', String(!desktopSidebar.matches && !isOpen));
+            sidebar.inert = !desktopSidebar.matches && !isOpen;
+            adminContent.inert = !desktopSidebar.matches && isOpen;
+            adminContent.setAttribute('aria-hidden', String(!desktopSidebar.matches && isOpen));
+            sidebarToggle.setAttribute('aria-expanded', String(!desktopSidebar.matches && isOpen));
+            sidebarBackdrop.classList.toggle('opacity-0', !isOpen || desktopSidebar.matches);
+            sidebarBackdrop.classList.toggle('pointer-events-none', !isOpen || desktopSidebar.matches);
+            sidebarBackdrop.setAttribute('aria-hidden', String(!isOpen || desktopSidebar.matches));
+            sidebarBackdrop.inert = !isOpen || desktopSidebar.matches;
+
+            if (isOpen && !desktopSidebar.matches) {
+                previousBodyOverflow = document.body.style.overflow;
+                document.body.style.overflow = 'hidden';
+                sidebar.querySelector('a')?.focus();
+            } else {
+                document.body.style.overflow = previousBodyOverflow;
+                if (restoreFocus && !desktopSidebar.matches) sidebarToggle.focus();
+            }
+        }
+
+        sidebarToggle.addEventListener('click', function() {
+            setSidebarOpen(sidebarToggle.getAttribute('aria-expanded') !== 'true', false);
+        });
+        sidebarClose.addEventListener('click', function() {
+            setSidebarOpen(false, true);
+        });
+        sidebarBackdrop.addEventListener('click', function() {
+            setSidebarOpen(false, true);
+        });
+        sidebar.querySelectorAll('a').forEach(function(link) {
+            link.addEventListener('click', function() {
+                setSidebarOpen(false, false);
+            });
+        });
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape' && sidebarToggle.getAttribute('aria-expanded') === 'true') {
+                setSidebarOpen(false, true);
+                return;
+            }
+
+            if (event.key === 'Tab' && sidebarToggle.getAttribute('aria-expanded') === 'true') {
+                const focusableItems = sidebar.querySelectorAll('a[href], button:not([disabled])');
+                const firstItem = focusableItems[0];
+                const lastItem = focusableItems[focusableItems.length - 1];
+
+                if (event.shiftKey && document.activeElement === firstItem) {
+                    event.preventDefault();
+                    lastItem.focus();
+                } else if (!event.shiftKey && document.activeElement === lastItem) {
+                    event.preventDefault();
+                    firstItem.focus();
+                }
+            }
+        });
+        desktopSidebar.addEventListener('change', function() {
+            setSidebarOpen(false, false);
+        });
+        setSidebarOpen(false, false);
     });
 
     // Immediate Chrome pop-up and sound trigger

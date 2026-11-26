@@ -377,7 +377,8 @@
                             <div>
                                 <div class="font-bold text-[#1C1B1B]">Jam Operasional Studio: 11:00 – 19:00 WIB</div>
                                 <div class="text-[11px] text-[#49454F] mt-0.5">
-                                    Slot jam dihitung otomatis berdasarkan total durasi layanan:
+                                    Slot jam dihitung otomatis berdasarkan total durasi layanan. Booking harus
+                                    <strong class="text-[#B76E79]">selesai paling lambat 19:00</strong>;
                                     <strong class="text-[#B76E79]" x-text="totalDuration + ' menit (' + formattedDurationLabel + ')'"></strong>.
                                 </div>
                             </div>
@@ -546,136 +547,39 @@
                                     </div>
                                 </div>
 
-                                {{-- GRID MANAJEMEN SLOT JAM (SLOT MANAGEMENT GRID) --}}
+                                {{-- Compact slot picker matching the customer booking flow --}}
                                 <div x-show="expandedArtistId === {{ $art->id }}"
                                      x-cloak
-                                     class="border-t border-gray-100 px-5 sm:px-6 py-5 bg-white">
+                                     class="border-t border-[#DCD9D9]/60 px-3 sm:px-5 py-3 sm:py-4 bg-[#FBF9F8]">
 
-                                    <div class="mb-3.5 flex items-center justify-between">
-                                        <span class="text-xs font-bold text-gray-700">Pilih Jam Mulai:</span>
-                                        <span class="text-xs text-gray-400">
-                                            Durasi: <strong class="text-gray-800" x-text="totalDuration + ' menit'"></strong> (11:00 – 19:00 WIB)
-                                        </span>
+                                    <div class="mb-2.5 flex items-center justify-between text-xs">
+                                        <span class="font-bold text-[#1C1B1B]">Pilih Jam Mulai:</span>
+                                        <span class="text-[#79747E]">Durasi: <strong class="text-[#1C1B1B]" x-text="totalDuration + ' menit'"></strong></span>
                                     </div>
 
-                                    {{-- Slot Cards Desktop Grid (4 Columns) --}}
-                                    <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-3.5">
+                                    <div class="grid grid-cols-3 sm:grid-cols-4 gap-2 sm:gap-2.5 w-full min-w-0">
                                         <template x-for="(slot, idx) in (slotsData[{{ $art->id }}] || [])" :key="slot.id || idx">
-                                            <div class="rounded-2xl border-2 p-3.5 sm:p-4 transition-all duration-200 select-none relative group bg-white shadow-sm flex flex-col justify-between"
-                                                 :class="{
-                                                     'border-[#B76E79] bg-[#B76E79]/5 shadow-md shadow-[#B76E79]/10 scale-[1.02] ring-2 ring-[#B76E79]/20': (selectedArtistId === {{ $art->id }} && selectedSlot === slot.value),
-                                                     'border-gray-200 hover:border-[#B76E79]/50': (selectedArtistId !== {{ $art->id }} || selectedSlot !== slot.value) && slot.status === 'available',
-                                                     'border-rose-200 bg-rose-50/40': slot.status === 'booked',
-                                                     'border-gray-200 bg-gray-50/80 opacity-75': slot.status === 'inactive'
-                                                 }">
-
-                                                {{-- Top Row: Checkmark Circle & Status Badge --}}
-                                                <div class="flex items-center justify-between gap-2 mb-1.5 cursor-pointer"
-                                                     @click="slot.status === 'available' ? selectSlot({{ $art->id }}, '{{ addslashes(optional($art->user)->name ?? 'Terapis') }}', slot.value, slot.end_time) : null">
-                                                    <div class="w-4 h-4 rounded-full border-2 flex items-center justify-center transition-all shrink-0"
-                                                         :class="(selectedArtistId === {{ $art->id }} && selectedSlot === slot.value) ? 'border-[#B76E79] bg-[#B76E79]' : 'border-gray-300 bg-white'">
-                                                        <svg class="w-2.5 h-2.5 text-white transition"
-                                                             :class="(selectedArtistId === {{ $art->id }} && selectedSlot === slot.value) ? 'opacity-100' : 'opacity-0'"
-                                                             fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
-                                                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                                                        </svg>
-                                                    </div>
-
-                                                    {{-- Indikator Status Badge --}}
-                                                    <div class="min-w-0 text-right">
-                                                        <template x-if="slot.status === 'available'">
-                                                            <span class="inline-flex items-center gap-1 text-[9px] font-bold uppercase tracking-wider text-emerald-600 bg-[#E6F9F0] px-2 py-0.5 rounded-md">
-                                                                Tersedia
-                                                            </span>
-                                                        </template>
-                                                        <template x-if="slot.status === 'booked'">
-                                                            <span class="inline-flex items-center gap-1 text-[9px] font-bold text-rose-700 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded-md truncate max-w-[130px]"
-                                                                  :title="'Terbooking oleh: ' + (slot.customer_name || 'Pelanggan')">
-                                                                <span class="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0"></span>
-                                                                <span class="truncate" x-text="'Terbooking (' + (slot.customer_name || 'Tamu') + ')'"></span>
-                                                            </span>
-                                                        </template>
-                                                        <template x-if="slot.status === 'inactive'">
-                                                            <span class="inline-flex items-center gap-1 text-[9px] font-bold uppercase tracking-wider text-gray-500 bg-gray-100 px-2 py-0.5 rounded-md">
-                                                                Nonaktif
-                                                            </span>
-                                                        </template>
-                                                    </div>
-                                                </div>
-
-                                                {{-- Time Range (11:00 - 12:30) --}}
-                                                <div class="cursor-pointer mt-1" @click="slot.status === 'available' ? selectSlot({{ $art->id }}, '{{ addslashes(optional($art->user)->name ?? 'Terapis') }}', slot.value, slot.end_time) : null">
-                                                    <div class="font-extrabold text-sm sm:text-base leading-tight transition-colors text-gray-900 group-hover:text-[#B76E79]"
-                                                         :class="(selectedArtistId === {{ $art->id }} && selectedSlot === slot.value) ? 'text-[#B76E79]' : ''"
-                                                         x-text="slot.display">
-                                                    </div>
-                                                </div>
-
-                                                {{-- Info Harga (dengan Inline Edit) --}}
-                                                <div class="mt-1 flex items-center justify-between text-xs">
-                                                    <div class="flex-1">
-                                                        <template x-if="editingPriceSlotId !== slot.id">
-                                                            <div @click.stop="startEditPrice(slot)"
-                                                                 class="cursor-pointer text-xs sm:text-sm font-bold text-[#B76E79] flex items-center gap-1 group/price"
-                                                                 title="Klik untuk ubah harga slot langsung">
-                                                                <span x-text="slot.formatted_price"></span>
-                                                                <x-lucide-pencil class="w-3 h-3 text-gray-300 group-hover/price:text-[#B76E79] transition shrink-0" />
-                                                            </div>
-                                                        </template>
-
-                                                        <template x-if="editingPriceSlotId === slot.id">
-                                                            <div class="flex items-center gap-1" @click.stop>
-                                                                <input type="number"
-                                                                       x-model="tempPriceInput"
-                                                                       @keydown.enter="savePrice(slot)"
-                                                                       @keydown.escape="cancelEditPrice()"
-                                                                       class="w-24 px-2 py-0.5 text-xs rounded border border-[#B76E79] font-mono focus:outline-none">
-                                                                <button type="button" @click="savePrice(slot)" class="p-1 rounded bg-[#B76E79] text-white hover:bg-[#a35460] cursor-pointer" title="Simpan Harga">
-                                                                    <x-lucide-check class="w-3 h-3" />
-                                                                </button>
-                                                                <button type="button" @click="cancelEditPrice()" class="p-1 rounded bg-gray-200 text-gray-600 hover:bg-gray-300 cursor-pointer" title="Batal">
-                                                                    <x-lucide-x class="w-3 h-3" />
-                                                                </button>
-                                                            </div>
-                                                        </template>
-                                                    </div>
-                                                </div>
-
-                                                {{-- Tombol / Ikon Aksi Cepat Admin pada Setiap Slot --}}
-                                                <div class="mt-2.5 pt-2 border-t border-gray-100 flex items-center justify-between text-xs">
-                                                    <span class="text-[9px] font-bold text-gray-400 uppercase tracking-wider">Aksi Admin</span>
-                                                    <div class="flex items-center gap-1">
-                                                        {{-- Ikon Toggle On/Off --}}
-                                                        <button type="button"
-                                                                @click.stop="toggleSlotStatus(slot, {{ $art->id }})"
-                                                                class="p-1.5 rounded-lg transition cursor-pointer"
-                                                                :class="slot.status === 'inactive' ? 'bg-amber-100 text-amber-700 hover:bg-amber-200' : 'hover:bg-gray-100 text-gray-400 hover:text-amber-600'"
-                                                                :title="slot.status === 'inactive' ? 'Aktifkan Slot Jam Ini' : 'Nonaktifkan Slot Jam Ini'">
-                                                            <x-lucide-power class="w-3.5 h-3.5" />
-                                                        </button>
-
-                                                        {{-- Ikon Edit Jam --}}
-                                                        <button type="button"
-                                                                @click.stop="openEditTimeModal(slot, {{ $art->id }})"
-                                                                class="p-1.5 rounded-lg hover:bg-gray-100 text-gray-400 hover:text-blue-600 transition cursor-pointer"
-                                                                title="Edit Jam Slot">
-                                                            <x-lucide-clock class="w-3.5 h-3.5" />
-                                                        </button>
-
-                                                        {{-- Ikon Hapus Slot --}}
-                                                        <button type="button"
-                                                                @click.stop="deleteSlot(slot, {{ $art->id }})"
-                                                                class="p-1.5 rounded-lg hover:bg-gray-100 text-gray-400 hover:text-rose-600 transition cursor-pointer"
-                                                                title="Hapus Slot Jam">
-                                                            <x-lucide-trash-2 class="w-3.5 h-3.5" />
-                                                        </button>
-                                                    </div>
-                                                </div>
-
-                                            </div>
+                                            <button type="button"
+                                                    :disabled="slot.status !== 'available'"
+                                                    :aria-label="slot.value + ' sampai ' + slot.end_time + (slot.status === 'booked' ? ', terisi' : slot.status === 'inactive' ? ', nonaktif' : '')"
+                                                    @click="slot.status === 'available' ? selectSlot({{ $art->id }}, '{{ addslashes(optional($art->user)->name ?? 'Terapis') }}', slot.value, slot.end_time) : null"
+                                                    class="flex flex-col items-center justify-center py-2 px-1.5 sm:py-2.5 sm:px-2 rounded-xl border text-center transition-all duration-150 select-none min-h-[46px]"
+                                                    :class="slot.status !== 'available'
+                                                        ? 'border-[#DCD9D9]/60 bg-[#F6F3F2]/70 text-[#79747E] opacity-70 cursor-not-allowed'
+                                                        : (selectedArtistId === {{ $art->id }} && selectedSlot === slot.value)
+                                                            ? 'border-[#B76E79] bg-[#B76E79] text-white shadow-md shadow-[#B76E79]/25 ring-2 ring-[#B76E79]/20 cursor-pointer'
+                                                            : 'border-[#DCD9D9] bg-white text-[#1C1B1B] hover:border-[#B76E79] hover:bg-[#FBF9F8] cursor-pointer'">
+                                                <span class="font-extrabold text-xs sm:text-sm leading-tight"
+                                                      :class="slot.status === 'booked' ? 'text-[#79747E] line-through' : slot.status === 'inactive' ? 'text-[#79747E]' : ''"
+                                                      x-text="slot.value"></span>
+                                                <span class="text-[10px] sm:text-[11px] font-medium leading-none mt-0.5"
+                                                      :class="slot.status === 'available' && selectedArtistId === {{ $art->id }} && selectedSlot === slot.value ? 'text-white/80' : 'text-[#79747E]'"
+                                                      x-text="'– ' + slot.end_time"></span>
+                                                <span x-show="slot.status === 'booked'" class="text-[9px] sm:text-[10px] font-semibold mt-0.5 uppercase tracking-wider">Terisi</span>
+                                                <span x-show="slot.status === 'inactive'" class="text-[9px] sm:text-[10px] font-semibold mt-0.5 uppercase tracking-wider">Nonaktif</span>
+                                            </button>
                                         </template>
                                     </div>
-
                                 </div>
 
                             </div>
@@ -1179,6 +1083,7 @@ function walkInWizard(config) {
         slotsData: config.slotsData || {},
         artistSummaries: config.artistSummaries || {},
         artistsData: config.artistsData || [],
+        recalcRequestId: 0,
 
         // Inline Price Editing
         editingPriceSlotId: null,
@@ -1308,80 +1213,61 @@ function walkInWizard(config) {
             const dur = this.totalDuration > 0 ? this.totalDuration : 90;
             const price = this.totalPrice > 0 ? this.totalPrice : 220000;
             const formattedPrice = 'Rp ' + Number(price).toLocaleString('id-ID');
+            const artistIds = this.artistsData.map(art => art.id);
+            const requestId = ++this.recalcRequestId;
 
-            // Jam mulai potensial: 11:00 sampai 17:30
-            const startCandidates = ['11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '17:30'];
+            fetch("{{ route('admin.walk-in.recalculateSlots') }}", {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+                },
+                body: JSON.stringify({
+                    booking_date: this.defaultDate,
+                    duration_minutes: dur,
+                    artist_ids: artistIds,
+                }),
+            })
+            .then(response => response.ok ? response.json() : Promise.reject(response))
+            .then(payload => {
+                if (requestId !== this.recalcRequestId) return;
 
-            this.artistsData.forEach(art => {
-                const artistId = art.id;
-                const oldSlots = this.slotsData[artistId] || [];
-                const newSlots = [];
+                this.artistsData.forEach(art => {
+                    const artistId = art.id;
+                    const oldSlots = this.slotsData[artistId] || [];
+                    const authoritativeSlots = payload.slots[String(artistId)] || [];
 
-                startCandidates.forEach(sTime => {
-                    const [h, m] = sTime.split(':').map(Number);
-                    const startMins = h * 60 + m;
-                    const endMins = startMins + dur;
-
-                    // Maksimal jam 19:00 WIB (19 * 60 = 1140 menit)
-                    if (endMins > 1140) {
-                        return; // Melewati jam tutup salon
-                    }
-
-                    const endH = Math.floor(endMins / 60);
-                    const endM = endMins % 60;
-                    const endTimeStr = String(endH).padStart(2, '0') + ':' + String(endM).padStart(2, '0');
-
-                    const matchOld = oldSlots.find(s => s.value === sTime);
-                    let status = 'available';
-                    let custName = null;
-                    let bCode = null;
-
-                    if (matchOld) {
-                        if (matchOld.status === 'booked') {
-                            status = 'booked';
-                            custName = matchOld.customer_name;
-                            bCode = matchOld.booking_code;
-                        } else if (matchOld.status === 'inactive') {
-                            status = 'inactive';
-                        }
-                    }
-
-                    const slotPrice = (matchOld && matchOld.price && matchOld.price !== 220000) ? matchOld.price : price;
-                    const slotFormattedPrice = (matchOld && matchOld.price && matchOld.price !== 220000) ? matchOld.formatted_price : formattedPrice;
-
-                    newSlots.push({
-                        id: 'slot_' + artistId + '_' + sTime.replace(':', ''),
-                        value: sTime,
-                        start_time: sTime,
-                        end_time: endTimeStr,
-                        display: `${sTime} – ${endTimeStr}`,
-                        price: slotPrice,
-                        formatted_price: slotFormattedPrice,
-                        status: status,
-                        customer_name: custName,
-                        booking_code: bCode,
+                    this.slotsData[artistId] = authoritativeSlots.map(slot => {
+                        const old = oldSlots.find(item => item.value === slot.value);
+                        const customPrice = old && old.price && old.price !== 220000;
+                        const preserveInactive = slot.status === 'available' && old?.status === 'inactive';
+                        return {
+                            ...slot,
+                            status: preserveInactive ? 'inactive' : slot.status,
+                            price: customPrice ? old.price : price,
+                            formatted_price: customPrice ? old.formatted_price : formattedPrice,
+                        };
                     });
                 });
 
-                this.slotsData[artistId] = newSlots;
-            });
-
-            // Update selectedSlotEnd
-            if (this.selectedSlot) {
-                const [sh, sm] = this.selectedSlot.split(':').map(Number);
-                const smins = sh * 60 + sm + dur;
-                if (smins <= 1140) {
-                    const eh = Math.floor(smins / 60);
-                    const em = smins % 60;
-                    this.selectedSlotEnd = String(eh).padStart(2, '0') + ':' + String(em).padStart(2, '0');
+                const selectedSlots = this.slotsData[this.selectedArtistId] || [];
+                const selected = selectedSlots.find(slot =>
+                    slot.value === this.selectedSlot && slot.status === 'available'
+                );
+                if (selected) {
+                    this.selectedSlotEnd = selected.end_time;
                 } else {
-                    const firstAvail = (this.slotsData[this.selectedArtistId] || [])[0];
-                    if (firstAvail) {
-                        this.selectedSlot = firstAvail.value;
-                        this.selectedSlotEnd = firstAvail.end_time;
-                    }
+                    const firstAvailable = selectedSlots.find(slot => slot.status === 'available');
+                    this.selectedSlot = firstAvailable ? firstAvailable.value : '';
+                    this.selectedSlotEnd = firstAvailable ? firstAvailable.end_time : '';
                 }
-            }
+            })
+            .catch(() => {
+                if (requestId === this.recalcRequestId) {
+                    this.showToast('Jadwal tidak dapat dihitung ulang. Silakan coba lagi.');
+                }
+            });
         },
 
         goToStep(targetStep) {
@@ -1448,31 +1334,28 @@ function walkInWizard(config) {
 
         setNowTime() {
             const now = new Date();
-            let h = now.getHours();
-            let m = now.getMinutes();
-
-            // Batasi jam operasional salon: 11:00 s/d 19:00
-            if (h < 11) {
-                h = 11;
-                m = 0;
-            } else if (h >= 19) {
-                h = 17;
-                m = 0;
-            }
-
-            const nowTime = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
-            const dur = this.totalDuration > 0 ? this.totalDuration : 90;
-            const endMins = (h * 60 + m) + dur;
-            const endH = Math.min(19, Math.floor(endMins / 60));
-            const endM = endMins % 60;
-            const endTime = `${String(endH).padStart(2, '0')}:${String(endM).padStart(2, '0')}`;
-
             const artistId = this.selectedArtistId || (this.artistsData[0]?.id || null);
             const artist = this.artistsData.find(a => a.id === artistId);
             const artistName = artist ? artist.name : 'Terapis';
+            const nowMins = now.getHours() * 60 + now.getMinutes();
+            const availableSlots = (this.slotsData[artistId] || [])
+                .filter(slot => slot.status === 'available');
 
-            this.selectSlot(artistId, artistName, nowTime, endTime);
-            this.showToast(`Jam mulai diatur ke waktu sekarang (${nowTime} WIB).`);
+            const candidate = availableSlots.find(slot => {
+                const [h, m] = slot.value.split(':').map(Number);
+                return (h * 60 + m) >= nowMins;
+            }) || availableSlots.find(slot => {
+                const [h, m] = slot.value.split(':').map(Number);
+                return (h * 60 + m) >= 660;
+            });
+
+            if (!candidate) {
+                this.showToast('Tidak ada slot tersedia untuk terapis ini pada durasi dan tanggal yang dipilih.');
+                return;
+            }
+
+            this.selectSlot(artistId, artistName, candidate.value, candidate.end_time);
+            this.showToast(`Jam tersedia terdekat dipilih (${candidate.value}–${candidate.end_time} WIB).`);
         },
 
         toggleSlotStatus(slot, artistId) {

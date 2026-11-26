@@ -4,78 +4,79 @@
 @section('pageSubtitle', 'Periksa detail reservasi dan kelola status pembayaran DP customer.')
 
 @section('content')
+<div class="w-full min-w-0 max-w-full">
 <!-- STATS CARDS -->
-<div class="mb-8 grid grid-cols-2 md:grid-cols-4 gap-4">
-    <div class="bg-white rounded-3xl p-6 border border-[#DCD9D9]/80 shadow-soft flex items-center justify-between">
-        <div>
-            <div class="text-3xl font-serif font-bold text-[#1C1B1B]">{{ number_format($counts['today'] ?? 0) }}</div>
+<div class="mb-8 grid min-w-0 grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+    <div class="min-w-0 bg-white rounded-3xl p-3 sm:p-6 border border-[#DCD9D9]/80 shadow-soft flex items-center justify-between gap-2">
+        <div class="min-w-0">
+            <div class="break-words text-xl sm:text-3xl font-serif font-bold text-[#1C1B1B]">{{ number_format($counts['today'] ?? 0) }}</div>
             <div class="text-xs text-[#49454F] mt-1 font-semibold">Reservasi Hari Ini</div>
         </div>
-        <div class="w-10 h-10 rounded-full bg-[#F4D7D4]/40 flex items-center justify-center text-brand-700">
+        <div class="w-8 h-8 sm:w-10 sm:h-10 shrink-0 rounded-full bg-[#F4D7D4]/40 flex items-center justify-center text-brand-700">
             <x-lucide-calendar class="w-5 h-5" />
         </div>
     </div>
-    <div class="bg-white rounded-3xl p-6 border border-[#DCD9D9]/80 shadow-soft flex items-center justify-between">
-        <div>
-            <div class="text-3xl font-serif font-bold text-[#B76E79]">{{ number_format($counts['pending'] ?? 0) }}</div>
+    <div class="min-w-0 bg-white rounded-3xl p-3 sm:p-6 border border-[#DCD9D9]/80 shadow-soft flex items-center justify-between gap-2">
+        <div class="min-w-0">
+            <div class="break-words text-xl sm:text-3xl font-serif font-bold text-[#B76E79]">{{ number_format($counts['pending'] ?? 0) }}</div>
             <div class="text-xs text-[#49454F] mt-1 font-semibold">Menunggu Verifikasi DP</div>
         </div>
-        <div class="w-10 h-10 rounded-full bg-amber-100 flex items-center justify-center text-amber-700">
+        <div class="w-8 h-8 sm:w-10 sm:h-10 shrink-0 rounded-full bg-amber-100 flex items-center justify-center text-amber-700">
             <x-lucide-clock class="w-5 h-5" />
         </div>
     </div>
-    <div class="bg-white rounded-3xl p-6 border border-[#DCD9D9]/80 shadow-soft flex items-center justify-between">
-        <div>
-            <div class="text-3xl font-serif font-bold text-emerald-700">Rp {{ number_format($counts['revenue'] ?? 0, 0, ',', '.') }}</div>
+    <div class="min-w-0 bg-white rounded-3xl p-3 sm:p-6 border border-[#DCD9D9]/80 shadow-soft flex items-center justify-between gap-2">
+        <div class="min-w-0">
+            <div class="break-words text-base sm:text-3xl font-serif font-bold text-emerald-700">Rp {{ number_format($counts['revenue'] ?? 0, 0, ',', '.') }}</div>
             <div class="text-xs text-[#49454F] mt-1 font-semibold">Total DP Masuk</div>
         </div>
-        <div class="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-700">
+        <div class="w-8 h-8 sm:w-10 sm:h-10 shrink-0 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-700">
             <x-lucide-wallet class="w-5 h-5" />
         </div>
     </div>
-    <div class="bg-white rounded-3xl p-6 border border-[#DCD9D9]/80 shadow-soft flex items-center justify-between">
-        <div>
-            <div class="text-3xl font-serif font-bold text-[#1C1B1B]">{{ number_format($counts['total'] ?? 0) }}</div>
+    <div class="min-w-0 bg-white rounded-3xl p-3 sm:p-6 border border-[#DCD9D9]/80 shadow-soft flex items-center justify-between gap-2">
+        <div class="min-w-0">
+            <div class="break-words text-xl sm:text-3xl font-serif font-bold text-[#1C1B1B]">{{ number_format($counts['total'] ?? 0) }}</div>
             <div class="text-xs text-[#49454F] mt-1 font-semibold">Layanan Aktif</div>
         </div>
-        <div class="w-10 h-10 rounded-full bg-[#F4D7D4]/40 flex items-center justify-center text-brand-700">
+        <div class="w-8 h-8 sm:w-10 sm:h-10 shrink-0 rounded-full bg-[#F4D7D4]/40 flex items-center justify-center text-brand-700">
             <x-lucide-sparkles class="w-5 h-5" />
         </div>
     </div>
 </div>
 
 <!-- ACTION HEADER & FILTER BAR -->
-<div class="mb-6 space-y-4">
-    <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+<div class="mb-6 min-w-0 space-y-4">
+    <div class="flex min-w-0 flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
         <!-- Source Tabs (Semua, Online, Walk-In) -->
-        <div class="flex items-center gap-2 p-1 rounded-full bg-[#F6F3F2] border border-[#DCD9D9]/70 text-xs w-full sm:w-auto overflow-x-auto">
+        <div class="flex min-w-0 max-w-full flex-nowrap items-center gap-2 p-1 rounded-full bg-[#F6F3F2] border border-[#DCD9D9]/70 text-xs w-full sm:w-auto overflow-x-auto">
             <a href="{{ route('admin.bookings.index', array_merge(request()->except('source', 'page'), [])) }}"
-               class="px-4 py-2 rounded-full font-bold transition {{ empty($source) ? 'bg-[#B76E79] text-white shadow-sm' : 'text-[#49454F] hover:text-[#1C1B1B]' }}">
+               class="shrink-0 whitespace-nowrap px-4 py-2 rounded-full font-bold transition {{ empty($source) ? 'bg-[#B76E79] text-white shadow-sm' : 'text-[#49454F] hover:text-[#1C1B1B]' }}">
                 Semua ({{ $counts['total'] }})
             </a>
             <a href="{{ route('admin.bookings.index', array_merge(request()->except('page'), ['source' => 'online'])) }}"
-               class="px-4 py-2 rounded-full font-bold transition inline-flex items-center gap-1.5 {{ ($source ?? '') === 'online' ? 'bg-[#B76E79] text-white shadow-sm' : 'text-[#49454F] hover:text-[#1C1B1B]' }}">
+               class="shrink-0 whitespace-nowrap px-4 py-2 rounded-full font-bold transition inline-flex items-center gap-1.5 {{ ($source ?? '') === 'online' ? 'bg-[#B76E79] text-white shadow-sm' : 'text-[#49454F] hover:text-[#1C1B1B]' }}">
                 <x-lucide-globe class="w-3.5 h-3.5" />
                 <span>Online ({{ $counts['online'] }})</span>
             </a>
             <a href="{{ route('admin.bookings.index', array_merge(request()->except('page'), ['source' => 'walk_in'])) }}"
-               class="px-4 py-2 rounded-full font-bold transition inline-flex items-center gap-1.5 {{ ($source ?? '') === 'walk_in' ? 'bg-[#B76E79] text-white shadow-sm' : 'text-[#49454F] hover:text-[#1C1B1B]' }}">
+               class="shrink-0 whitespace-nowrap px-4 py-2 rounded-full font-bold transition inline-flex items-center gap-1.5 {{ ($source ?? '') === 'walk_in' ? 'bg-[#B76E79] text-white shadow-sm' : 'text-[#49454F] hover:text-[#1C1B1B]' }}">
                 <x-lucide-building-2 class="w-3.5 h-3.5" />
                 <span>Walk-In ({{ $counts['walk_in'] }})</span>
             </a>
         </div>
 
-        <div class="flex items-center gap-2.5">
+        <div class="flex w-full min-w-0 flex-col sm:w-auto sm:flex-row items-stretch sm:items-center gap-2.5">
             <!-- Tombol Laporan & Ekspor -->
             <a href="{{ route('admin.reports.index') }}"
-               class="px-5 py-3 rounded-full bg-white hover:bg-[#F6F3F2] border border-[#DCD9D9] text-[#1C1B1B] text-xs font-bold shadow-soft flex items-center justify-center gap-2 transition shrink-0">
+               class="w-full min-w-0 sm:w-auto px-4 sm:px-5 py-3 rounded-full bg-white hover:bg-[#F6F3F2] border border-[#DCD9D9] text-[#1C1B1B] text-xs font-bold shadow-soft flex items-center justify-center gap-2 transition">
                 <x-icon name="file-text" class="w-4 h-4 text-[#B76E79]" />
                 <span>Laporan & Ekspor</span>
             </a>
 
             <!-- Tombol Tambah Pesanan Walk-In -->
             <a href="{{ route('admin.walk-in.create') }}"
-               class="px-6 py-3 rounded-full bg-[#B76E79] hover:bg-[#a25a65] text-white text-xs font-bold shadow-soft flex items-center justify-center gap-2 transition shrink-0">
+               class="w-full min-w-0 sm:w-auto px-4 sm:px-6 py-3 rounded-full bg-[#B76E79] hover:bg-[#a25a65] text-white text-xs font-bold shadow-soft flex items-center justify-center gap-2 transition">
                 <x-icon name="plus" class="w-4 h-4" />
                 <span>+ Tambah Pesanan Walk-In</span>
             </a>
@@ -83,21 +84,21 @@
     </div>
 
     <!-- SEARCH & STATUS FILTERS -->
-    <form method="GET" action="{{ route('admin.bookings.index') }}" class="w-full flex flex-col md:flex-row items-center gap-3">
+    <form method="GET" action="{{ route('admin.bookings.index') }}" class="flex w-full min-w-0 flex-col md:flex-row items-center gap-3">
         @if(!empty($source))
             <input type="hidden" name="source" value="{{ $source }}">
         @endif
-        <div class="relative flex-1 w-full">
+        <div class="relative min-w-0 flex-1 w-full">
             <input name="q" value="{{ $search ?? '' }}" placeholder="Cari kode booking, nama tamu, atau no. HP..."
                    class="w-full px-5 py-3 rounded-full bg-white border border-[#DCD9D9] text-sm focus:outline-none focus:border-[#B76E79]">
         </div>
-        <div class="flex items-center gap-2 overflow-x-auto w-full md:w-auto">
-            <a href="{{ route('admin.bookings.index', array_merge(request()->except('status', 'page'), [])) }}" class="px-4 py-2.5 rounded-full text-xs font-bold transition {{ empty($status) ? 'bg-[#1C1B1B] text-white' : 'bg-white border border-[#DCD9D9] text-[#49454F]' }}">Semua Status</a>
-            <a href="{{ route('admin.bookings.index', array_merge(request()->except('page'), ['status' => 'pending'])) }}" class="px-4 py-2.5 rounded-full text-xs font-bold transition {{ ($status ?? '') === 'pending' ? 'bg-[#1C1B1B] text-white' : 'bg-white border border-[#DCD9D9] text-[#49454F]' }}">⏳ Verifikasi DP</a>
-            <a href="{{ route('admin.bookings.index', array_merge(request()->except('page'), ['status' => 'confirmed'])) }}" class="px-4 py-2.5 rounded-full text-xs font-bold transition {{ ($status ?? '') === 'confirmed' ? 'bg-[#1C1B1B] text-white' : 'bg-white border border-[#DCD9D9] text-[#49454F]' }}">Dikonfirmasi</a>
-            <a href="{{ route('admin.bookings.index', array_merge(request()->except('page'), ['status' => 'in_progress'])) }}" class="px-4 py-2.5 rounded-full text-xs font-bold transition {{ ($status ?? '') === 'in_progress' ? 'bg-[#1C1B1B] text-white' : 'bg-white border border-[#DCD9D9] text-[#49454F]' }}">Sedang Berjalan</a>
-            <a href="{{ route('admin.bookings.index', array_merge(request()->except('page'), ['status' => 'completed'])) }}" class="px-4 py-2.5 rounded-full text-xs font-bold transition {{ ($status ?? '') === 'completed' ? 'bg-[#1C1B1B] text-white' : 'bg-white border border-[#DCD9D9] text-[#49454F]' }}">Selesai</a>
-            <a href="{{ route('admin.bookings.index', array_merge(request()->except('page'), ['status' => 'cancelled'])) }}" class="px-4 py-2.5 rounded-full text-xs font-bold transition {{ ($status ?? '') === 'cancelled' ? 'bg-[#1C1B1B] text-white' : 'bg-white border border-[#DCD9D9] text-[#49454F]' }}">Dibatalkan</a>
+        <div class="flex min-w-0 max-w-full items-center gap-2 overflow-x-auto w-full md:w-auto">
+            <a href="{{ route('admin.bookings.index', array_merge(request()->except('status', 'page'), [])) }}" class="shrink-0 whitespace-nowrap px-4 py-2.5 rounded-full text-xs font-bold transition {{ empty($status) ? 'bg-[#1C1B1B] text-white' : 'bg-white border border-[#DCD9D9] text-[#49454F]' }}">Semua Status</a>
+            <a href="{{ route('admin.bookings.index', array_merge(request()->except('page'), ['status' => 'pending'])) }}" class="shrink-0 whitespace-nowrap px-4 py-2.5 rounded-full text-xs font-bold transition {{ ($status ?? '') === 'pending' ? 'bg-[#1C1B1B] text-white' : 'bg-white border border-[#DCD9D9] text-[#49454F]' }}">⏳ Verifikasi DP</a>
+            <a href="{{ route('admin.bookings.index', array_merge(request()->except('page'), ['status' => 'confirmed'])) }}" class="shrink-0 whitespace-nowrap px-4 py-2.5 rounded-full text-xs font-bold transition {{ ($status ?? '') === 'confirmed' ? 'bg-[#1C1B1B] text-white' : 'bg-white border border-[#DCD9D9] text-[#49454F]' }}">Dikonfirmasi</a>
+            <a href="{{ route('admin.bookings.index', array_merge(request()->except('page'), ['status' => 'in_progress'])) }}" class="shrink-0 whitespace-nowrap px-4 py-2.5 rounded-full text-xs font-bold transition {{ ($status ?? '') === 'in_progress' ? 'bg-[#1C1B1B] text-white' : 'bg-white border border-[#DCD9D9] text-[#49454F]' }}">Sedang Berjalan</a>
+            <a href="{{ route('admin.bookings.index', array_merge(request()->except('page'), ['status' => 'completed'])) }}" class="shrink-0 whitespace-nowrap px-4 py-2.5 rounded-full text-xs font-bold transition {{ ($status ?? '') === 'completed' ? 'bg-[#1C1B1B] text-white' : 'bg-white border border-[#DCD9D9] text-[#49454F]' }}">Selesai</a>
+            <a href="{{ route('admin.bookings.index', array_merge(request()->except('page'), ['status' => 'cancelled'])) }}" class="shrink-0 whitespace-nowrap px-4 py-2.5 rounded-full text-xs font-bold transition {{ ($status ?? '') === 'cancelled' ? 'bg-[#1C1B1B] text-white' : 'bg-white border border-[#DCD9D9] text-[#49454F]' }}">Dibatalkan</a>
         </div>
     </form>
 </div>
@@ -420,6 +421,7 @@
 
 <div class="mt-8">
     {{ $bookings->withQueryString()->links() }}
+</div>
 </div>
 
 <!-- UPGRADE & CASCADE SHIFT MODAL -->

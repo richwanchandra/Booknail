@@ -89,6 +89,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/walk-in', [WalkInBookingController::class, 'create'])->name('walk-in.create');
         Route::post('/walk-in', [WalkInBookingController::class, 'store'])->name('walk-in.store');
         Route::post('/walk-in/check-slot', [WalkInBookingController::class, 'checkSlot'])->name('walk-in.checkSlot');
+        Route::post('/walk-in/recalculate-slots', [WalkInBookingController::class, 'recalculateSlots'])->name('walk-in.recalculateSlots');
         Route::post('/walk-in/toggle-slot', [WalkInBookingController::class, 'toggleSlot'])->name('walk-in.toggleSlot');
         Route::post('/walk-in/update-price', [WalkInBookingController::class, 'updatePrice'])->name('walk-in.updatePrice');
         Route::post('/walk-in/add-slot', [WalkInBookingController::class, 'addSlot'])->name('walk-in.addSlot');
