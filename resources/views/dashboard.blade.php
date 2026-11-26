@@ -5,9 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Dashboard — {{ config('app.name') }}</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <x-fcm-scripts />
@@ -331,7 +328,7 @@
                             </div>
                             <div>
                                 <h2 class="font-serif text-lg font-bold text-[#1C1B1B]">Nail Artist</h2>
-                                <p class="text-xs text-[#49454F] mt-0.5">Terapis aktif beserta rating</p>
+                                <p class="text-xs text-[#49454F] mt-0.5">Terapis aktif, rating, dan ulasan pelanggan</p>
                             </div>
                         </div>
                     </div>
@@ -339,13 +336,10 @@
                     <div class="divide-y divide-[#DCD9D9]/50 flex-1 max-h-[480px] overflow-y-auto">
                         @forelse($artists as $artist)
                             @php
-                                $initial = strtoupper(substr($artist->user->name, 0, 1));
                                 $rating = number_format($artist->reviews_avg_rating ?? 4.8, 1);
                             @endphp
                             <div class="px-6 py-4 flex items-center gap-3.5 hover:bg-[#FBF9F8]/60 transition">
-                                <div class="w-11 h-11 rounded-2xl bg-[#FBF9F8] border border-[#DCD9D9] text-[#B76E79] font-serif font-bold flex items-center justify-center shrink-0 shadow-sm">
-                                    {{ $initial }}
-                                </div>
+                                <x-artist-avatar :artist="$artist" class="!w-11 !h-11 rounded-2xl border border-[#DCD9D9] shadow-sm" />
                                 <div class="flex-1 min-w-0">
                                     <div class="font-serif font-bold text-sm text-[#1C1B1B] truncate">{{ $artist->user->name }}</div>
                                     <div class="text-[11px] text-[#49454F] mt-0.5">{{ $artist->specialty ?? 'All Nail Art' }}</div>
@@ -353,11 +347,31 @@
                                 <div class="text-right shrink-0">
                                     <div class="flex items-center gap-1 justify-end">
                                         <x-lucide-star class="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
-                                        <span class="font-bold text-[#1C1B1B] text-sm">{{ $rating }}</span>
+                                        <span class="font-bold text-[#1C1B1B] text-sm">{{ $artist->reviews_count ? $rating : '—' }}</span>
                                     </div>
                                     <div class="text-[10px] text-[#49454F] mt-0.5">{{ $artist->reviews_count ?? 0 }} ulasan</div>
                                 </div>
                             </div>
+                            @forelse($artist->reviews as $artistReview)
+                                <div class="ml-[3.6rem] mr-6 mb-3 rounded-2xl border border-[#DCD9D9]/70 bg-[#FBF9F8] p-3">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <div class="flex items-center gap-1" aria-label="Rating {{ $artistReview->rating }} dari 5">
+                                            @for($star = 1; $star <= 5; $star++)
+                                                <x-lucide-star class="h-3 w-3 {{ $star <= $artistReview->rating ? 'fill-amber-400 text-amber-400' : 'text-gray-300' }}" />
+                                            @endfor
+                                        </div>
+                                        <span class="text-[10px] text-[#79747E]">{{ $artistReview->created_at?->locale('id')->diffForHumans() }}</span>
+                                    </div>
+                                    @if($artistReview->comment)
+                                        <p class="mt-1.5 text-xs leading-relaxed text-[#49454F]">{{ $artistReview->comment }}</p>
+                                    @endif
+                                    <p class="mt-1.5 text-[10px] font-semibold text-[#B76E79]">
+                                        {{ $artistReview->customer->name ?? 'Pelanggan' }} · Ulasan untuk {{ $artist->user->name }}
+                                    </p>
+                                </div>
+                            @empty
+                                <p class="ml-[3.6rem] mr-6 mb-3 text-[11px] text-[#79747E]">Belum ada ulasan untuk nail artist ini.</p>
+                            @endforelse
                         @empty
                             <div class="px-6 py-16 text-center text-[#49454F]">
                                 <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-[#FBF9F8] border border-[#DCD9D9] flex items-center justify-center text-[#B76E79] shadow-soft">
@@ -399,9 +413,12 @@
                                     </span>
                                     <span class="text-xs font-mono font-bold text-amber-900">#{{ $activeDelayed->booking_code }}</span>
                                 </div>
-                                <h3 class="font-serif text-lg font-bold text-[#1C1B1B] mt-1">
-                                    Jadwal Perawatanmu Bersama {{ optional($activeDelayed->artist?->user)->name ?? 'Terapis' }} Hari Ini Disesuaikan
-                                </h3>
+                                <div class="mt-1 flex items-center gap-2">
+                                    <x-artist-avatar :artist="$activeDelayed->artist" :name="optional($activeDelayed->artist?->user)->name ?? 'Terapis'" class="!w-8 !h-8" />
+                                    <h3 class="font-serif text-lg font-bold text-[#1C1B1B]">
+                                        Jadwal Perawatanmu Bersama {{ optional($activeDelayed->artist?->user)->name ?? 'Terapis' }} Hari Ini Disesuaikan
+                                    </h3>
+                                </div>
                                 <p class="text-xs text-[#49454F] mt-1 leading-relaxed">
                                     Jadwal semula: <span class="line-through font-mono">{{ substr($activeDelayed->original_start_time, 0, 5) }}</span> WIB &rarr;
                                     <strong>Jadwal Baru: <span class="font-mono text-[#B76E79]">{{ substr($activeDelayed->start_time, 0, 5) }} - {{ substr($activeDelayed->end_time, 0, 5) }}</span> WIB</strong>.
@@ -527,6 +544,66 @@
                     </div>
                 </div>
             </div>
+
+            {{-- ULASAN NAIL ARTIST --}}
+            <section class="bg-white rounded-3xl border border-[#DCD9D9]/80 shadow-soft overflow-hidden">
+                <div class="px-6 md:px-8 py-5 border-b border-[#DCD9D9]/70">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-2xl bg-amber-50 text-amber-500 flex items-center justify-center shadow-sm shrink-0">
+                            <x-lucide-star class="w-5 h-5 fill-amber-400" />
+                        </div>
+                        <div>
+                            <h2 class="font-serif text-lg md:text-xl font-bold text-[#1C1B1B]">Ulasan Nail Artist</h2>
+                            <p class="text-xs text-[#49454F] mt-0.5">Baca pengalaman pelanggan tentang setiap terapis kami</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-4 p-5 md:p-6">
+                    @forelse($artists as $artist)
+                        <article class="rounded-2xl border border-[#DCD9D9]/70 bg-[#FBF9F8]/60 p-4">
+                            <div class="flex items-center gap-3">
+                                <x-artist-avatar :artist="$artist" class="!w-11 !h-11" />
+                                <div class="min-w-0 flex-1">
+                                    <h3 class="truncate font-serif font-bold text-sm text-[#1C1B1B]">{{ $artist->user->name }}</h3>
+                                    <div class="flex items-center gap-1 text-xs text-[#49454F]">
+                                        <x-lucide-star class="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+                                        <span class="font-bold">{{ $artist->reviews_count ? number_format($artist->reviews_avg_rating, 1) : '—' }}</span>
+                                        <span>· {{ $artist->reviews_count }} ulasan</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-4 space-y-3">
+                                @forelse($artist->reviews as $artistReview)
+                                    <div class="rounded-xl bg-white p-3">
+                                        <div class="flex items-center justify-between gap-2">
+                                            <div class="flex items-center gap-0.5" aria-label="Rating {{ $artistReview->rating }} dari 5">
+                                                @for($star = 1; $star <= 5; $star++)
+                                                    <x-lucide-star class="h-3 w-3 {{ $star <= $artistReview->rating ? 'fill-amber-400 text-amber-400' : 'text-gray-300' }}" />
+                                                @endfor
+                                            </div>
+                                            <span class="text-[10px] text-[#79747E]">{{ $artistReview->created_at?->locale('id')->diffForHumans() }}</span>
+                                        </div>
+                                        <p class="mt-2 text-xs leading-relaxed text-[#49454F]">
+                                            {{ $artistReview->comment ?: 'Pelanggan memberikan rating '.$artistReview->rating.' dari 5.' }}
+                                        </p>
+                                        @if($artistReview->photo_url)
+                                            <img src="{{ $artistReview->photo_url }}" alt="Hasil nail art dari ulasan"
+                                                 class="mt-2 h-28 w-full rounded-lg object-cover">
+                                        @endif
+                                        <p class="mt-2 text-[10px] font-semibold text-[#B76E79]">
+                                            {{ $artistReview->customer->name ?? 'Pelanggan' }}
+                                        </p>
+                                    </div>
+                                @empty
+                                    <p class="rounded-xl bg-white p-3 text-xs text-[#79747E]">Belum ada ulasan untuk nail artist ini.</p>
+                                @endforelse
+                            </div>
+                        </article>
+                    @empty
+                        <p class="text-sm text-[#79747E]">Belum ada nail artist aktif.</p>
+                    @endforelse
+                </div>
+            </section>
 
             {{-- RIWAYAT BOOKING SAYA --}}
             <div class="bg-white rounded-3xl border border-[#DCD9D9]/80 shadow-soft overflow-hidden">

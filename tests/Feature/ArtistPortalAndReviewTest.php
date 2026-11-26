@@ -12,6 +12,7 @@ use App\Models\Review;
 use App\Models\Service;
 use App\Models\User;
 use Carbon\Carbon;
+use Database\Seeders\NailArtistProfileImageSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Hash;
@@ -150,6 +151,43 @@ class ArtistPortalAndReviewTest extends TestCase
         $this->assertStringContainsString(';base64,', $review->photo);
     }
 
+    public function test_customer_dashboard_displays_reviews_received_by_each_artist()
+    {
+        $booking = $this->createBooking(Booking::STATUS_COMPLETED);
+        Review::create([
+            'booking_id' => $booking->id,
+            'customer_id' => $this->customer->id,
+            'artist_id' => $this->artist->id,
+            'rating' => 5,
+            'comment' => 'Pelayanan Nadhira sangat teliti dan ramah.',
+        ]);
+
+        $response = $this->actingAs($this->customer)->get(route('dashboard'));
+
+        $response->assertOk();
+        $response->assertSee('Pelayanan Nadhira sangat teliti dan ramah.');
+        $response->assertSee('Ulasan Nail Artist');
+        $response->assertSee('Nadhira Artisan');
+    }
+
+    public function test_homepage_displays_real_customer_reviews_with_artist_name()
+    {
+        $booking = $this->createBooking(Booking::STATUS_COMPLETED);
+        Review::create([
+            'booking_id' => $booking->id,
+            'customer_id' => $this->customer->id,
+            'artist_id' => $this->artist->id,
+            'rating' => 4,
+            'comment' => 'Desainnya sesuai dengan yang saya minta.',
+        ]);
+
+        $response = $this->get(route('home'));
+
+        $response->assertOk();
+        $response->assertSee('Desainnya sesuai dengan yang saya minta.');
+        $response->assertSee('Ulasan untuk Nadhira Artisan');
+    }
+
     public function test_customer_cannot_review_pending_or_uncompleted_booking()
     {
         $booking = $this->createBooking(Booking::STATUS_CONFIRMED);
@@ -212,12 +250,45 @@ class ArtistPortalAndReviewTest extends TestCase
 
     public function test_artist_can_login_and_access_artist_dashboard()
     {
+        $this->artist->update(['photo' => 'data:image/png;base64,ZmFrZQ==']);
+
         $response = $this->actingAs($this->artistUser)
             ->get(route('artist.dashboard'));
 
         $response->assertStatus(200);
         $response->assertSee('Portal Teknisi Artisan');
         $response->assertSee('Antrean Hari Ini');
+        $response->assertSee('src="data:image/png;base64,ZmFrZQ=="', false);
+    }
+
+    public function test_artist_can_update_own_profile_and_store_photo_as_base64()
+    {
+        $response = $this->actingAs($this->artistUser)
+            ->patch(route('artist.profile.update'), [
+                'artist_name' => 'Nadhira Azzahra',
+                'bio' => 'Spesialis nail art minimalis.',
+                'artist_image' => UploadedFile::fake()->image('nadhira.png', 256, 256),
+            ]);
+
+        $response->assertRedirect(route('artist.dashboard'));
+        $response->assertSessionHas('success');
+
+        $this->assertSame('Nadhira Azzahra', $this->artistUser->fresh()->name);
+        $this->assertSame('Spesialis nail art minimalis.', $this->artist->fresh()->bio);
+        $this->assertStringStartsWith('data:image/', $this->artist->fresh()->photo);
+        $this->assertStringContainsString(';base64,', $this->artist->fresh()->photo);
+    }
+
+    public function test_generated_artist_profile_image_seeder_stores_valid_base64_png()
+    {
+        $this->seed(NailArtistProfileImageSeeder::class);
+
+        $photo = $this->artist->fresh()->photo;
+        $this->assertStringStartsWith('data:image/png;base64,', $photo);
+
+        $decoded = base64_decode(substr($photo, strlen('data:image/png;base64,')), true);
+        $this->assertNotFalse($decoded);
+        $this->assertStringStartsWith("\x89PNG\r\n\x1a\n", $decoded);
     }
 
     public function test_artist_cannot_access_admin_routes_rbac()

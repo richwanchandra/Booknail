@@ -286,6 +286,9 @@
                         {{ $servicesStr }}
                     </td>
                     <td>
+                        @if($b->artist?->photo && str_starts_with($b->artist->photo, 'data:'))
+                            <img src="{{ $b->artist->photo }}" alt="" style="width: 22px; height: 22px; object-fit: cover; border-radius: 50%; vertical-align: middle; margin-right: 4px;">
+                        @endif
                         {{ $b->artist->user->name ?? 'Belum Ditugaskan' }}
                     </td>
                     <td class="text-center">
@@ -346,4 +349,3 @@
 
 </body>
 </html>
-

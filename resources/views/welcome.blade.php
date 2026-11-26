@@ -8,11 +8,6 @@
     <title>Booknail — Studio Nail Art Premium & Booking Online</title>
     <meta name="description"
         content="Studio nail art premium dengan reservasi online 24/7. Manicure, Pedicure, Nail Art Custom, Extension, dan Treatment oleh nail artist tersertifikasi.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
-        rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <x-fcm-scripts />
@@ -465,10 +460,7 @@
                                 class="absolute inset-0 bg-gradient-to-br from-brand-400 via-brand-500 to-amber-400 opacity-90">
                             </div>
                             <div class="absolute inset-0 flex items-center justify-center">
-                                <div
-                                    class="w-32 h-32 rounded-full bg-white/20 backdrop-blur flex items-center justify-center text-6xl font-serif text-white font-extrabold border-4 border-white/30 shadow-2xl">
-                                    {{ mb_substr($artist->user->name, 0, 1) }}
-                                </div>
+                                <x-artist-avatar :artist="$artist" class="!w-32 !h-32 border-4 border-white/70 shadow-2xl" />
                             </div>
                             <div class="absolute top-4 left-4 chip bg-white/90 backdrop-blur text-gray-900 shadow flex items-center gap-1">
                                 <x-lucide-star class="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
@@ -523,6 +515,39 @@
                         ['name' => 'Salma Nabila', 'rating' => 5, 'title' => 'Pelayanan VIP banget', 'comment' => 'Dapat welcome drink, pijat tangan, dan snack kecil selama perawatan. Pengalaman spa mewah dengan harga yang masih terjangkau. Love it!'],
                         ['name' => 'Jessica Wang', 'rating' => 5, 'title' => 'Booking system TOP!', 'comment' => 'Slot waktunya akurat, tidak bentrok. Reminder via WA juga dapet, jadi tidak pernah lupa jadwal. Nail artist Maya hasilnya selalu sempurna 5/5.'],
                     ])
+                    @if($reviews->isNotEmpty())
+                        @foreach($reviews as $i => $review)
+                            <article class="card p-6 sm:p-7 flex flex-col h-full bg-white/80 backdrop-blur border border-white">
+                                <div class="flex items-center gap-1" aria-label="Rating {{ $review->rating }} dari 5">
+                                    @for($s = 1; $s <= 5; $s++)
+                                        <x-lucide-star class="w-4 h-4 {{ $s <= $review->rating ? 'text-amber-400 fill-amber-400' : 'text-gray-200' }}" />
+                                    @endfor
+                                </div>
+                                <h3 class="mt-3 font-serif text-lg font-bold text-gray-900">
+                                    Ulasan untuk {{ $review->artist?->user?->name ?? 'Nail Artist' }}
+                                </h3>
+                                <p class="mt-3 text-gray-600 text-sm leading-relaxed flex-1">
+                                    {{ $review->comment ?: 'Pelanggan memberikan rating '.$review->rating.' dari 5.' }}
+                                </p>
+                                @if($review->photo_url)
+                                    <img src="{{ $review->photo_url }}" alt="Hasil nail art dari ulasan pelanggan"
+                                         class="mt-4 h-40 w-full rounded-2xl object-cover">
+                                @endif
+                                <div class="mt-5 pt-5 border-t border-gray-100 flex items-center gap-3">
+                                    <div class="w-11 h-11 rounded-full bg-gradient-to-br from-brand-400 to-purple-400 flex items-center justify-center text-white font-bold shadow-soft">
+                                        {{ mb_substr($review->customer?->name ?? 'P', 0, 1) }}
+                                    </div>
+                                    <div>
+                                        <div class="font-bold text-gray-900 text-sm">{{ $review->customer?->name ?? 'Pelanggan' }}</div>
+                                        <div class="text-xs text-gray-500 mt-0.5 flex items-center gap-1">
+                                            Ulasan pelanggan · {{ $review->created_at?->locale('id')->diffForHumans() }}
+                                            <x-lucide-check-circle-2 class="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+                        @endforeach
+                    @else
                     @foreach($defaultReviews as $i => $r)
                         <article class="card p-6 sm:p-7 flex flex-col h-full bg-white/80 backdrop-blur border border-white">
                             <div class="flex items-center gap-1">
@@ -544,6 +569,7 @@
                             </div>
                         </article>
                     @endforeach
+                    @endif
                 </div>
             </div>
         </section>

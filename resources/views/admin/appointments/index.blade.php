@@ -285,9 +285,7 @@
                             </td>
                             <td class="py-4 px-4 whitespace-nowrap">
                                 <div class="flex items-center gap-2">
-                                    <div class="w-7 h-7 rounded-full bg-[#B76E79]/20 text-[#B76E79] font-bold flex items-center justify-center text-xs">
-                                        {{ substr($b->artist->user->name ?? 'A', 0, 1) }}
-                                    </div>
+                                    <x-artist-avatar :artist="$b->artist" class="!w-7 !h-7" />
                                     <div>
                                         <div class="font-bold text-[#1C1B1B]">{{ $b->artist->user->name ?? 'Belum Ditugaskan' }}</div>
                                         <div class="text-[10px] text-[#49454F]">Nail Artist</div>
@@ -418,9 +416,7 @@
                                 <!-- Artist Assigned & Actions -->
                                 <div class="pt-2 border-t border-[#DCD9D9]/60 flex items-center justify-between">
                                     <div class="flex items-center gap-1.5 text-[11px] text-[#1C1B1B]">
-                                        <div class="w-5 h-5 rounded-full bg-[#B76E79] text-white text-[9px] font-bold flex items-center justify-center">
-                                            {{ substr($b->artist->user->name ?? 'A', 0, 1) }}
-                                        </div>
+                                        <x-artist-avatar :artist="$b->artist" class="!w-5 !h-5 text-[9px]" />
                                         <span class="font-semibold text-xs">{{ $b->artist->user->name ?? 'Artist' }}</span>
                                     </div>
                                     <div class="flex items-center gap-1">
@@ -545,9 +541,7 @@
                                 <!-- Assigned Nail Artist -->
                                 <div class="flex items-center justify-between pt-1">
                                     <div class="flex items-center gap-1.5 min-w-0">
-                                        <div class="w-6 h-6 rounded-full bg-[#B76E79]/20 text-[#B76E79] font-bold text-[10px] flex items-center justify-center shrink-0">
-                                            {{ substr($b->artist->user->name ?? 'A', 0, 1) }}
-                                        </div>
+                                        <x-artist-avatar :artist="$b->artist" class="!w-6 !h-6 text-[10px]" />
                                         <div class="truncate">
                                             <div class="text-[11px] font-bold text-[#1C1B1B] truncate">{{ $b->artist->user->name ?? 'Teknisi' }}</div>
                                             <div class="text-[9px] text-[#49454F]/70 leading-none">Nail Artist</div>
@@ -760,4 +754,3 @@
     }
 </script>
 @endsection
-

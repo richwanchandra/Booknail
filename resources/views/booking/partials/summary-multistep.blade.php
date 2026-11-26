@@ -10,9 +10,10 @@
     // DP 30% dari total akhir
     $dp = (int) ceil($finalTotal * 0.3);
     // Nama terapis yang dipilih (jika ada)
-    $artistName = !empty($step1['artist_id'])
-        ? (\App\Models\NailArtist::find($step1['artist_id'])?->user?->name ?? 'Artist tidak ditemukan')
-        : 'Belum dipilih';
+    $selectedArtist = !empty($step1['artist_id'])
+        ? \App\Models\NailArtist::with('user')->find($step1['artist_id'])
+        : null;
+    $artistName = $selectedArtist?->user?->name ?? (!empty($step1['artist_id']) ? 'Artist tidak ditemukan' : 'Belum dipilih');
     // Tanggal booking yang diformat ke bahasa Indonesia
     $bookingDate = !empty($step1['booking_date'])
         ? \Carbon\Carbon::parse($step1['booking_date'])->locale('id')->isoFormat('D MMMM Y')
@@ -29,7 +30,7 @@
     Deskripsi: Ringkasan multi‑step booking, menampilkan detail terapis, tanggal, waktu, layanan, subtotal, diskon loyalty, total akhir, dan DP.
     Digunakan pada halaman konfirmasi sebelum pembayaran.
 ================================ --}}
-<div class="card !border-brand-200 !ring-2 !ring-brand-100 overflow-hidden">
+<div class="card p-5 !border-brand-200 !ring-2 !ring-brand-100 overflow-hidden">
     <div class="gradient-brand !p-0 -m-5 mb-5">
         <div class="px-5 py-5 text-white">
             <div class="flex items-center justify-between">
@@ -48,7 +49,12 @@
         {{-- Baris informasi terapis, tanggal, dan jam --}}
         <div class="flex justify-between">
             <span class="text-gray-500 flex items-center gap-1.5"><x-lucide-users class="w-4 h-4 text-brand-600" /> Nail Artist</span>
-            <span class="font-bold text-gray-800">{{ $artistName }}</span>
+            <span class="flex items-center gap-2 font-bold text-gray-800">
+                @if($selectedArtist)
+                    <x-artist-avatar :artist="$selectedArtist" class="!w-7 !h-7" />
+                @endif
+                {{ $artistName }}
+            </span>
         </div>
         <div class="flex justify-between">
             <span class="text-gray-500 flex items-center gap-1.5"><x-lucide-calendar class="w-4 h-4 text-brand-600" /> Tanggal</span>

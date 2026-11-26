@@ -9,7 +9,7 @@
     Menyimpan foto desain dan catatan tambahan untuk dipilih terapis.
 ================================ --}}
 
-<div class="card">
+<div class="card p-4 sm:p-6">
     <div class="flex items-center justify-between mb-6">
         <div>
             <h2 class="font-serif text-2xl font-extrabold text-gray-900 flex items-center gap-2">
@@ -20,7 +20,7 @@
         </div>
     </div>
 
-    <form action="{{ route('booking.uploadDesign') }}" method="POST" enctype="multipart/form-data" class="space-y-6">
+    <form id="bookingDesignForm" action="{{ route('booking.uploadDesign') }}" method="POST" enctype="multipart/form-data" class="space-y-6">
         @csrf
 
         <div>
@@ -65,9 +65,10 @@
         </div>
 
         <div class="flex flex-wrap gap-3">
-            <button type="submit" class="btn-primary !py-3 px-6 justify-center">Simpan &amp; Lanjut ke Step 4 (Pembayaran) →</button>
-            <form action="{{ route('booking.storeStep1') }}" method="POST" onsubmit="event.preventDefault(); window.location='{{ route('booking.index') }}#step2'">
-                <a href="{{ route('booking.index') }}" class="btn-secondary !py-3 px-6 justify-center inline-flex">← Kembali Step 2</a>
+            <button type="submit" form="bookingDesignForm" class="btn-primary !py-3 px-6 justify-center">Simpan &amp; Lanjut ke Step 4 (Pembayaran) →</button>
+            <form action="{{ route('booking.backToStep2') }}" method="POST">
+                @csrf
+                <button type="submit" class="btn-secondary !py-3 px-6 justify-center">← Kembali Step 2</button>
             </form>
         </div>
     </form>

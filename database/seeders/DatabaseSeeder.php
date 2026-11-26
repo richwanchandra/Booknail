@@ -124,6 +124,8 @@ class DatabaseSeeder extends Seeder
             );
         }
 
+        $this->call(ServiceCatalogImageSeeder::class);
+
         // --- Nail Artists ---
         $artistUsers = [
             [
@@ -202,5 +204,7 @@ class DatabaseSeeder extends Seeder
                 );
             }
         }
+
+        $this->call(NailArtistProfileImageSeeder::class);
     }
 }

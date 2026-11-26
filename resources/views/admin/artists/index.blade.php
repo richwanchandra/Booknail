@@ -23,18 +23,12 @@
             </thead>
             <tbody class="divide-y divide-gray-50">
                 @forelse($artists as $a)
-                    @php
-                        $words = preg_split('/\s+/', trim($a->user->name));
-                        $initials = strtoupper(($words[0][0] ?? 'X') . (($words[1][0] ?? '') ?: ''));
-                        $avg = number_format($a->reviews_avg_rating ?? 0, 1);
-                    @endphp
+                    @php($avg = number_format($a->reviews_avg_rating ?? 0, 1))
                     <tr class="hover:bg-gray-50/50">
                         <td class="px-5 py-4 font-mono text-gray-500">#{{ $a->id }}</td>
                         <td class="px-5 py-4">
                             <div class="flex items-center gap-3">
-                            <div class="w-11 h-11 rounded-full gradient-brand flex items-center justify-center text-white font-extrabold shadow-card">
-                                {{ $initials }}
-                            </div>
+                            <x-artist-avatar :artist="$a" class="!w-11 !h-11 shadow-card" />
                             <div>
                                 <div class="font-bold text-gray-900">{{ $a->user->name }}</div>
                                 <div class="text-xs text-gray-500 mt-0.5">Role: <span class="font-bold text-purple-700">Artisan Teknisi</span> · {{ $a->user->email }}</div>
@@ -83,7 +77,7 @@
                                 @endif
                                 <a href="{{ route('admin.schedules.index', ['artist_id' => $a->id]) }}" class="px-2.5 py-1.5 rounded-lg bg-purple-500 hover:bg-purple-600 text-white text-xs font-bold transition">Jadwal</a>
                                 <a href="{{ route('admin.leaves.index', ['artist_id' => $a->id]) }}" class="px-2.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold transition">Cuti</a>
-                                <a href="{{ route('admin.artists.edit', $a) }}" class="px-2.5 py-1.5 rounded-lg bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold transition">Edit</a>
+                                <a href="{{ route('admin.artists.edit', $a) }}" class="px-2.5 py-1.5 rounded-lg bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold transition">Edit Profil</a>
                                 <form action="{{ route('admin.artists.destroy', $a) }}" method="POST" onsubmit="return confirm('Hapus artist {{ $a->user->name }}?')">
                                     @csrf @method('DELETE')
                                     <button class="px-2.5 py-1.5 rounded-lg bg-red-500 hover:bg-red-600 text-white text-xs font-bold transition">Hapus</button>

@@ -5,15 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Portal Teknisi (Artisan) — {{ config('app.name') }}</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-[#FAF7F5] text-[#1C1B1B] font-sans antialiased min-h-screen flex flex-col selection:bg-[#F4D7D4] selection:text-[#B76E79]"
       x-data="{ activeTab: 'today', rejectModalOpen: false, rejectActionUrl: '', rejectBookingCode: '',
+                profileModalOpen: {{ $errors->artistProfile->any() ? 'true' : 'false' }},
                 designModalOpen: false, designModalUrl: '', designModalTitle: '', designModalNotes: '',
                 openDesignModal(url, title, notes) {
                     this.designModalUrl = url;
@@ -112,15 +110,15 @@
                 </div>
 
                 {{-- User Info Pill --}}
-                <div class="flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-[#FBF9F8] border border-[#DCD9D9]/80">
-                    <div class="w-8 h-8 rounded-full bg-[#B76E79] text-white flex items-center justify-center text-xs font-bold shadow-soft">
-                        {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
-                    </div>
+                <button type="button" @click="profileModalOpen = true"
+                        class="flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-[#FBF9F8] border border-[#DCD9D9]/80 hover:border-[#B76E79] transition">
+                    <x-artist-avatar :artist="$artist" class="!w-8 !h-8 shadow-soft" />
                     <div class="hidden md:block pr-1">
                         <div class="text-xs font-bold text-[#1C1B1B] leading-tight">{{ Auth::user()->name }}</div>
                         <div class="text-[10px] text-[#B76E79] font-semibold">{{ $artist->specialty ?? 'Nail Artist' }}</div>
                     </div>
-                </div>
+                    <span class="sr-only">Ubah profil dan foto</span>
+                </button>
 
                 {{-- Logout --}}
                 <form method="POST" action="{{ route('logout') }}" class="m-0">
@@ -688,6 +686,56 @@
                 Tutup Pratinjau
             </button>
         </div>
+    </div>
+</div>
+
+<div x-show="profileModalOpen" x-cloak x-transition.opacity
+     class="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 p-4"
+     @keydown.escape.window="profileModalOpen = false">
+    <div @click.away="profileModalOpen = false"
+         class="w-full max-w-xl rounded-3xl bg-white p-6 shadow-2xl sm:p-8">
+        <div class="mb-6 flex items-start justify-between gap-4">
+            <div>
+                <h2 class="font-serif text-xl font-bold text-[#1C1B1B]">Profil Nail Artist</h2>
+                <p class="mt-1 text-sm text-[#49454F]">Perbarui nama, bio, dan foto profil Anda.</p>
+            </div>
+            <button type="button" @click="profileModalOpen = false"
+                    class="rounded-full p-2 text-gray-500 hover:bg-gray-100" aria-label="Tutup">
+                <x-lucide-x class="h-5 w-5" />
+            </button>
+        </div>
+        <form action="{{ route('artist.profile.update') }}" method="POST" enctype="multipart/form-data" class="space-y-5">
+            @csrf
+            @method('PATCH')
+            <div>
+                <label for="artist_name" class="mb-1.5 block text-sm font-bold text-gray-700">Nama</label>
+                <input id="artist_name" name="artist_name" type="text"
+                       value="{{ old('artist_name', $artist->user->name) }}" required maxlength="100"
+                       class="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:border-[#B76E79] focus:ring-[#B76E79]">
+                @error('artist_name', 'artistProfile') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
+            </div>
+            <div>
+                <label for="artist_image" class="mb-1.5 block text-sm font-bold text-gray-700">Foto Profil (JPG/PNG, maks. 2 MB)</label>
+                <div class="flex items-center gap-3">
+                    <x-artist-avatar :artist="$artist" class="!h-14 !w-14" />
+                    <input id="artist_image" name="artist_image" type="file" accept="image/jpeg,image/png"
+                           class="min-w-0 flex-1 text-xs file:mr-3 file:rounded-lg file:border-0 file:bg-[#B76E79] file:px-3 file:py-2 file:font-bold file:text-white">
+                </div>
+                @error('artist_image', 'artistProfile') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
+            </div>
+            <div>
+                <label for="artist_bio" class="mb-1.5 block text-sm font-bold text-gray-700">Bio</label>
+                <textarea id="artist_bio" name="bio" rows="4" maxlength="2000"
+                          class="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:border-[#B76E79] focus:ring-[#B76E79]">{{ old('bio', $artist->bio) }}</textarea>
+                @error('bio', 'artistProfile') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
+            </div>
+            <div class="flex justify-end gap-3 border-t border-gray-100 pt-4">
+                <button type="button" @click="profileModalOpen = false"
+                        class="rounded-full border border-gray-300 px-5 py-2.5 text-sm font-bold text-gray-700">Batal</button>
+                <button type="submit"
+                        class="rounded-full bg-[#B76E79] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#a25a65]">Simpan Profil</button>
+            </div>
+        </form>
     </div>
 </div>
 

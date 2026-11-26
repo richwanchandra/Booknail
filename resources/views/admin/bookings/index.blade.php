@@ -228,8 +228,9 @@
                         <div class="font-serif text-lg font-bold text-[#1C1B1B]">
                             {{ $mainSvc?->service?->name ?? 'Nail Service' }}
                         </div>
-                        <div class="text-xs text-[#49454F]">
-                            Bersama {{ optional($b->artist->user)->name ?? 'Teknisi' }} · {{ $mainSvc?->formatted_duration ?? '45 mnt' }}
+                        <div class="mt-1 flex items-center gap-2 text-xs text-[#49454F]">
+                            <x-artist-avatar :artist="$b->artist" :name="optional($b->artist?->user)->name ?? 'Teknisi'" class="!w-7 !h-7" />
+                            <span>Bersama {{ optional($b->artist?->user)->name ?? 'Teknisi' }} · {{ $mainSvc?->formatted_duration ?? '45 mnt' }}</span>
                         </div>
                     </div>
                     <div class="pt-2">

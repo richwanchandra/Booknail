@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Booknail — Premium Nail Art Studio (Editorial)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;0,900;1,600&family=Plus+Jakarta+Sans:wght,300;0,400;0,500;0,600;0,700;0,800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+        serif: ['Playfair Display', 'Georgia', 'serif'],
+      },
+      colors: {
+        primary: '#F4D7D4',
+        surface: '#FBF9F8',
+        container: '#F6F3F2',
+        onsurface: '#1C1B1B',
+        onvariant: '#49454F',
+        outline: '#DCD9D9',
+      },
+      boxShadow: {
+        soft: '0 2px 12px -2px rgba(28,27,27,0.06)',
+        card: '0 8px 32px -12px rgba(28,27,27,0.12)',
+      },
+      borderRadius: { eight: '8px' },
+      letterSpacing: { serif: '-0.02em' },
+    }
+  }
+}
+</script>
+<style type="text/tailwindcss">
+@layer utilities {
+  .container-x { @apply max-w-6xl mx-auto px-6 md:px-8; }
+  .eyebrow { @apply text-[11px] uppercase tracking-[0.18em] font-semibold text-onvariant; }
+  .hairline { @apply border-outline; }
+  .hairrule::before { content:""; display:block; width:40px; height:1px; background:#DCD9D9; margin-bottom:14px; }
+  .btn-primary { @apply inline-flex items-center gap-2 rounded-eight bg-primary text-onsurface font-semibold px-5 py-3 text-sm hover:brightness-95 transition; }
+  .btn-ghost   { @apply inline-flex items-center gap-2 rounded-eight border border-outline text-onsurface font-semibold px-5 py-3 text-sm hover:bg-container transition; }
+  .link-underline { @apply relative after:content-[''] after:absolute after:left-0 after:bottom-[-2px] after:w-0 after:h-px after:bg-onsurface hover:after:w-full after:transition-all; }
+  .drop-cap::first-letter { @apply font-serif float-left text-6xl leading-none mr-2 mt-1 text-primary; }
+  .num-display { font-variant-numeric: tabular-nums; }
+}
+</style>
+</head>
+<body class="bg-surface text-onsurface font-sans antialiased selection:bg-primary selection:text-onsurface">
+
+<!-- ============ NAV ============ -->
+<header class="fixed top-0 inset-x-0 z-50 backdrop-blur-md bg-surface/75 border-b border-outline/50">
+  <nav class="container-x h-16 flex items-center justify-between">
+    <a href="#" class="flex items-center gap-2.5">
+      <div class="w-8 h-8 rounded-eight bg-primary flex items-center justify-center">
+        <svg viewBox="0 0 24 24" fill="none" class="w-4 h-4 text-onsurface"><path d="M12 2c3 3 5 6 5 9a5 5 0 11-10 0c0-3 2-6 5-9z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </div>
+      <span class="font-serif text-xl font-bold tracking-serif">Booknail</span>
+    </a>
+    <ul class="hidden md:flex items-center gap-8 text-sm text-onvariant">
+      <li><a href="#services" class="link-underline">Layanan</a></li>
+      <li><a href="#experience" class="link-underline">Studio</a></li>
+      <li><a href="#artists" class="link-underline">Artis</a></li>
+      <li><a href="#journal" class="link-underline">Journal</a></li>
+    </ul>
+    <div class="flex items-center gap-3">
+      <a href="#" class="hidden sm:inline-flex text-sm font-semibold link-underline">Masuk</a>
+      <a href="#book" class="btn-primary">
+        Book Now
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </nav>
+</header>
+
+<main class="pt-28">
+
+<!-- ============ HERO ============ -->
+<section class="container-x pb-24 md:pb-32">
+  <div class="grid md:grid-cols-12 gap-10 md:gap-16 items-start">
+    <div class="md:col-span-6 md:pt-8">
+      <span class="eyebrow">Volume 01 · 2026 Collection</span>
+      <h1 class="mt-6 font-serif font-medium tracking-serif text-onsurface text-[44px] md:text-[68px] leading-[1.02]">
+        Kuku yang
+        <em class="italic text-onvariant">bercerita,</em><br/>
+        dikerjakan dengan <span class="relative inline-block">ketelitian<span class="absolute -bottom-1 left-0 w-full h-2 bg-primary/60 -z-10"></span></span>.
+      </h1>
+      <p class="mt-8 text-base md:text-lg text-onvariant leading-relaxed max-w-md">
+        Studio nail art premium dengan reservasi online 24/7. Pilih layanan, tentukan jadwal, biarkan artist tersertifikasi kami yang mewujudkannya — tanpa antri.
+      </p>
+      <div class="mt-10 flex flex-wrap items-center gap-3">
+        <a href="#book" class="btn-primary !px-6 !py-3.5">Mulai Booking
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#experience" class="btn-ghost">Tur Studio</a>
+      </div>
+
+      <dl class="mt-16 grid grid-cols-3 gap-6 border-t hairline pt-8 max-w-lg">
+        <div>
+          <dt class="text-xs text-onvariant">Clients served</dt>
+          <dd class="mt-2 font-serif text-3xl font-semibold num-display">5,240</dd>
+        </div>
+        <div>
+          <dt class="text-xs text-onvariant">Avg. rating</dt>
+          <dd class="mt-2 font-serif text-3xl font-semibold num-display">4.9<span class="text-primary">★</span></dd>
+        </div>
+        <div>
+          <dt class="text-xs text-onvariant">Designs crafted</dt>
+          <dd class="mt-2 font-serif text-3xl font-semibold num-display">12K+</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="md:col-span-6 relative">
+      <div class="relative">
+        <div class="absolute -top-10 -right-6 w-40 h-40 rounded-full bg-primary/30 blur-3xl"></div>
+        <figure class="rounded-[20px] overflow-hidden bg-container shadow-card aspect-[4/5]">
+          <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=editorial%20close%20up%20of%20elegant%20woman%20hands%20soft%20blush%20pink%20nude%20nail%20art%20with%20minimal%20gold%20foil%20line%20detail%20on%20ivory%20marble%20surface%20magazine%20aesthetic&image_size=portrait_4_3"
+               alt="Editorial nail art" class="w-full h-full object-cover"/>
+        </figure>
+        <figcaption class="mt-4 flex items-center justify-between text-xs text-onvariant">
+          <span>Fig. 01 — Bridal Rose Collection</span>
+          <span>Shot on location, Studio 02</span>
+        </figcaption>
+
+        <div class="absolute -left-6 md:-left-12 bottom-20 bg-surface border hairline rounded-eight p-4 w-56 shadow-soft">
+          <div class="eyebrow">Next available</div>
+          <div class="mt-2 flex items-baseline justify-between">
+            <span class="font-serif text-xl font-semibold">Today, 15.30</span>
+            <span class="text-xs bg-primary/50 text-onsurface rounded-full px-2 py-0.5">2 slot</span>
+          </div>
+          <div class="mt-3 h-1 w-full bg-container rounded-full overflow-hidden">
+            <div class="h-full w-2/3 bg-primary rounded-full"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MARQUEE / LOGO LINE ============ -->
+<section class="border-y hairline py-6 overflow-hidden">
+  <div class="container-x flex flex-wrap items-center justify-between gap-x-10 gap-y-3 text-onvariant/60 text-xs uppercase tracking-[0.2em] font-semibold">
+    <span>Certified Artists</span><span>·</span>
+    <span>Medical-Grade Hygiene</span><span>·</span>
+    <span>Non-Toxic Polish</span><span>·</span>
+    <span>24/7 Online Booking</span><span>·</span>
+    <span>WhatsApp Concierge</span>
+  </div>
+</section>
+
+<!-- ============ SERVICES — BENTO EDITORIAL ============ -->
+<section id="services" class="container-x py-24 md:py-32">
+  <div class="grid md:grid-cols-12 gap-10 mb-14">
+    <div class="md:col-span-5">
+      <span class="eyebrow">02 / Signature Services</span>
+      <h2 class="mt-5 font-serif text-4xl md:text-5xl leading-[1.1] tracking-serif">
+        Layanan unggulan, <em class="italic text-onvariant">harga transparan.</em>
+      </h2>
+    </div>
+    <div class="md:col-span-6 md:col-start-7 hairrule flex items-end">
+      <p class="text-onvariant leading-relaxed">
+        Setiap perawatan dirancang sebagai sebuah ritual — mulai dari manicure klasik
+        hingga ekstensi & nail art custom yang dikerjakan artist spesialis.
+      </p>
+    </div>
+  </div>
+
+  <!-- Bento grid -->
+  <div class="grid md:grid-cols-6 md:grid-rows-[auto_auto] gap-5">
+    <article class="md:col-span-4 md:row-span-2 rounded-[20px] bg-container border hairline p-8 md:p-10 flex flex-col justify-between group hover:border-primary hover:bg-primary/10 transition">
+      <div>
+        <span class="eyebrow">01 · Manicure Ritual</span>
+        <h3 class="mt-4 font-serif text-3xl md:text-4xl tracking-serif">Soft Gel Manicure</h3>
+        <p class="mt-4 text-onvariant max-w-sm">Perawatan mani klasik dengan lapisan soft gel glossy tahan 3–4 minggu. Tersedia 120+ warna koleksi premium.</p>
+      </div>
+      <div class="mt-10 flex items-end justify-between">
+        <div>
+          <div class="text-xs text-onvariant">From</div>
+          <div class="font-serif text-3xl font-semibold num-display">Rp 245k</div>
+          <div class="text-xs text-onvariant mt-1">≈ 75 min · Artist: All levels</div>
+        </div>
+        <a href="#" class="btn-primary group-hover:bg-onsurface group-hover:text-primary">Pilih</a>
+      </div>
+    </article>
+
+    <article class="md:col-span-2 rounded-[20px] bg-white border hairline p-6 md:p-7 flex flex-col justify-between hover:border-primary hover:-translate-y-0.5 transition">
+      <div>
+        <span class="eyebrow">02 · Extensions</span>
+        <h3 class="mt-3 font-serif text-2xl">Acrylic Ext.</h3>
+        <p class="mt-2 text-sm text-onvariant">Extension akrilik kuat & natural.</p>
+      </div>
+      <div class="mt-6 flex items-end justify-between">
+        <span class="font-serif text-2xl font-semibold">Rp 495k</span>
+        <span class="text-xs text-onvariant">120 min</span>
+      </div>
+    </article>
+
+    <article class="md:col-span-2 rounded-[20px] bg-white border hairline p-6 md:p-7 flex flex-col justify-between hover:border-primary hover:-translate-y-0.5 transition">
+      <div>
+        <span class="eyebrow">03 · Pedicure</span>
+        <h3 class="mt-3 font-serif text-2xl">Spa Pedicure</h3>
+        <p class="mt-2 text-sm text-onvariant">Foot spa + scrub + mask + gel polish.</p>
+      </div>
+      <div class="mt-6 flex items-end justify-between">
+        <span class="font-serif text-2xl font-semibold">Rp 325k</span>
+        <span class="text-xs text-onvariant">90 min</span>
+      </div>
+    </article>
+
+    <article class="md:col-span-3 rounded-[20px] bg-onsurface text-surface p-6 md:p-8 flex flex-col justify-between hover:bg-onvariant transition">
+      <div>
+        <span class="eyebrow !text-primary/80">04 · Artistry</span>
+        <h3 class="mt-3 font-serif text-2xl md:text-3xl">Custom Nail Art</h3>
+        <p class="mt-3 text-sm text-surface/70 max-w-xs">Desain bebas dari referensi atau draft artist. Foil, cat air, 3D charms — semua bisa.</p>
+      </div>
+      <div class="mt-6 flex items-end justify-between">
+        <span class="font-serif text-2xl font-semibold">From Rp 150k</span>
+        <span class="text-xs text-surface/60">30–90 min</span>
+      </div>
+    </article>
+
+    <article class="md:col-span-3 rounded-[20px] bg-primary/40 border hairline p-6 md:p-8 flex flex-col justify-between hover:bg-primary transition">
+      <div>
+        <span class="eyebrow">05 · Bridal</span>
+        <h3 class="mt-3 font-serif text-2xl md:text-3xl">Bridal Package</h3>
+        <p class="mt-3 text-sm max-w-xs">Mani + pedi + custom art + trial sesi. Konsultasi 1-on-1 dengan senior artist.</p>
+      </div>
+      <div class="mt-6 flex items-end justify-between">
+        <span class="font-serif text-2xl font-semibold">Rp 1.45M</span>
+        <span class="text-xs">240 min</span>
+      </div>
+    </article>
+  </div>
+
+  <div class="mt-12 flex justify-end">
+    <a href="#" class="inline-flex items-center gap-2 text-sm font-semibold link-underline">
+      Lihat semua 18 layanan
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ============ STUDIO EXPERIENCE — SPLIT TEXT-IMAGE ============ -->
+<section id="experience" class="container-x py-24 md:py-32 border-t hairline">
+  <div class="grid md:grid-cols-12 gap-10 md:gap-16">
+    <div class="md:col-span-5 order-2 md:order-1">
+      <div class="grid grid-cols-2 gap-4">
+        <figure class="rounded-twenty rounded-[20px] overflow-hidden aspect-[3/4] bg-container">
+          <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=luxury%20minimal%20nail%20salon%20interior%20warm%20ivory%20wall%20blush%20pink%20velvet%20chair%20soft%20natural%20lighting%20clean&image_size=portrait_4_3" class="w-full h-full object-cover" alt="Studio 1"/>
+        </figure>
+        <figure class="rounded-[20px] overflow-hidden aspect-[3/4] bg-container mt-10">
+          <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=nail%20artist%20hands%20wearing%20medical%20gloves%20sterilizing%20tools%20hygiene%20procedure%20clean%20beauty%20salon%20closeup&image_size=portrait_4_3" class="w-full h-full object-cover" alt="Hygiene"/>
+        </figure>
+      </div>
+    </div>
+    <div class="md:col-span-7 md:col-start-6 order-1 md:order-2 md:pl-4">
+      <span class="eyebrow">03 / The Studio Experience</span>
+      <h2 class="mt-5 font-serif text-4xl md:text-5xl leading-[1.08] tracking-serif max-w-xl">
+        Lebih dari sekadar perawatan — sebuah <em class="italic text-onvariant">ritual.</em>
+      </h2>
+
+      <div class="mt-12 grid sm:grid-cols-2 gap-10">
+        <div>
+          <div class="flex items-center gap-3 text-onsurface">
+            <div class="w-8 h-8 rounded-eight bg-primary flex items-center justify-center font-serif font-bold">H</div>
+            <h3 class="font-serif text-xl font-semibold">Hygiene First</h3>
+          </div>
+          <p class="mt-3 drop-cap text-sm text-onvariant leading-relaxed">
+            Setiap alat disterilkan menggunakan autoclave medis setelah satu kali pemakaian.
+            Buffer & filer sekali pakai selalu dibuka di depan klien.
+          </p>
+        </div>
+        <div>
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-eight bg-primary flex items-center justify-center font-serif font-bold">A</div>
+            <h3 class="font-serif text-xl font-semibold">Artist-Led</h3>
+          </div>
+          <p class="mt-3 drop-cap text-sm text-onvariant leading-relaxed">
+            Semua nail artist bersertifikat dan melalui 200+ jam pelatihan internal sebelum melayani klien pertama mereka.
+          </p>
+        </div>
+        <div>
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-eight bg-primary flex items-center justify-center font-serif font-bold">M</div>
+            <h3 class="font-serif text-xl font-semibold">Material Curated</h3>
+          </div>
+          <p class="mt-3 drop-cap text-sm text-onvariant leading-relaxed">
+            Kami hanya menggunakan produk 9-free, cruelty-free dari brand EMEA & Jepang premium. Tidak ada pengiriman bahan baku yang terlewat dari kontrol.
+          </p>
+        </div>
+        <div>
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-eight bg-primary flex items-center justify-center font-serif font-bold">C</div>
+            <h3 class="font-serif text-xl font-semibold">Concierge WA</h3>
+          </div>
+          <p class="mt-3 drop-cap text-sm text-onvariant leading-relaxed">
+            Tim kami siap membantu pemilihan warna, reschedule, hingga reminder H-1 otomatis melalui WhatsApp — tanpa perlu install aplikasi.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ARTIST LINEUP ============ -->
+<section id="artists" class="bg-container py-24 md:py-32 border-y hairline">
+  <div class="container-x">
+    <div class="flex flex-wrap items-end justify-between gap-6 mb-14">
+      <div>
+        <span class="eyebrow">04 / Artists</span>
+        <h2 class="mt-5 font-serif text-4xl md:text-5xl tracking-serif">The hands behind the nails.</h2>
+      </div>
+      <a href="#" class="btn-ghost">Lihat semua artis</a>
+    </div>
+
+    <ul class="grid md:grid-cols-3 gap-px bg-outline rounded-[20px] overflow-hidden">
+      @foreach(['Maya Adinda — Senior · Bridal Specialist','Siti Rahmawati — Mid · 3D & Foil Art','Aurelia Putri — Junior · Anime & Kawaii'] as $i=>$a)
+      <li class="bg-surface p-8 flex flex-col">
+        <div class="w-16 h-16 rounded-full bg-primary/60 flex items-center justify-center font-serif text-2xl font-bold text-onsurface">
+          {{ substr(explode(' ',$a)[0],0,1) }}
+        </div>
+        <div class="mt-5 flex items-center gap-2 text-amber-500 text-sm">★★★★★ <span class="text-onvariant text-xs">({{ 240-$i*47 }})</span></div>
+        <h3 class="mt-3 font-serif text-2xl font-semibold">{{ explode(' — ',$a)[0] }}</h3>
+        <p class="text-sm text-onvariant">{{ explode(' — ',$a)[1] }}</p>
+        <p class="mt-5 text-sm text-onvariant leading-relaxed flex-1">
+          Spesialisasi gaya unik dengan portofolio {{ 300 - $i*60 }}+ desain terselesaikan.
+          Tersedia untuk booking hari kerja & Sabtu pagi.
+        </p>
+        <a href="#" class="mt-6 inline-flex items-center gap-2 text-sm font-semibold link-underline self-start">
+          Book {{ explode(' ',$a)[0] }}
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </li>
+      @endforeach
+    </ul>
+  </div>
+</section>
+
+<!-- ============ QUOTE / TESTIMONIAL PULL ============ -->
+<section class="container-x py-28 md:py-36 text-center max-w-4xl">
+  <span class="eyebrow">05 / Client Voice</span>
+  <blockquote class="mt-8 font-serif text-3xl md:text-5xl leading-[1.2] tracking-serif text-onsurface">
+    <span class="text-primary text-6xl md:text-8xl leading-none align-[-20px]">&ldquo;</span>
+    Hasil nail art-nya selalu sesuai ekspektasi. Sistem booking-nya simpel,
+    <em class="italic text-onvariant">jarang ada studio semenakjubkan ini.</em>
+  </blockquote>
+  <div class="mt-10 inline-flex items-center gap-4">
+    <div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center font-serif font-bold text-onsurface">A</div>
+    <div class="text-left">
+      <div class="font-semibold text-sm">Anastasya Mentari</div>
+      <div class="text-xs text-onvariant">Member since 2024 · 28 bookings</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ JOURNAL (mini) ============ -->
+<section id="journal" class="container-x pb-28 md:pb-36 border-t hairline pt-24">
+  <div class="flex items-end justify-between flex-wrap gap-4 mb-14">
+    <div>
+      <span class="eyebrow">06 / Journal</span>
+      <h2 class="mt-5 font-serif text-3xl md:text-4xl tracking-serif">Bacaan sebelum booking.</h2>
+    </div>
+    <a href="#" class="btn-ghost">Semua artikel</a>
+  </div>
+  <ul class="grid md:grid-cols-3 gap-8 divide-y md:divide-y-0 md:divide-x hairline">
+    @foreach([
+      ['08.21.26','Soft Gel vs. Hard Gel — Mana yang cocok untukku?'],
+      ['08.12.26','Trend warna Fall 2026: dusty mauve & caramel latte.'],
+      ['07.30.26','5 kebiasaan yang bikin nail art bertahan lebih lama.'],
+    ] as [$d,$t])
+    <li class="md:px-8 py-6 first:md:pl-0 last:md:pr-0 flex items-start gap-5">
+      <div class="font-serif text-xl font-semibold text-primary tabular-nums shrink-0">{{ $d }}</div>
+      <h3 class="font-serif text-lg md:text-xl leading-snug hover:text-onvariant transition cursor-pointer">{{ $t }}</h3>
+    </li>
+    @endforeach
+  </ul>
+</section>
+
+<!-- ============ CTA ============ -->
+<section id="book" class="container-x pb-28 md:pb-36">
+  <div class="rounded-[28px] bg-onsurface text-surface px-8 md:px-16 py-14 md:py-20 relative overflow-hidden">
+    <div class="absolute -right-32 -top-32 w-96 h-96 rounded-full bg-primary/20 blur-3xl"></div>
+    <div class="relative grid md:grid-cols-12 gap-10 items-center">
+      <div class="md:col-span-7">
+        <span class="eyebrow !text-primary/80">Ready for your first ritual?</span>
+        <h2 class="mt-5 font-serif text-4xl md:text-6xl leading-[1.05] tracking-serif max-w-2xl">
+          Cantik dari ujung jari. <em class="italic text-surface/70">Hari ini juga.</em>
+        </h2>
+      </div>
+      <div class="md:col-span-5 md:pl-6">
+        <p class="text-surface/70 leading-relaxed">
+          Booking pertama? Masukkan kode <span class="font-mono bg-surface/10 px-2 py-0.5 rounded border border-surface/15">GLAM20</span> untuk diskon 20% —
+          berlaku untuk semua layanan.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#" class="inline-flex items-center gap-2 rounded-eight bg-primary text-onsurface font-semibold px-6 py-3.5 hover:brightness-95">
+            Booking pertama saya
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="https://wa.me/6281234567890" class="inline-flex items-center gap-2 rounded-eight border border-surface/20 text-surface font-semibold px-6 py-3.5 hover:bg-surface/5">
+            Chat WA
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="border-t hairline">
+  <div class="container-x py-14 grid md:grid-cols-12 gap-10">
+    <div class="md:col-span-5">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-eight bg-primary flex items-center justify-center">
+          <svg viewBox="0 0 24 24" fill="none" class="w-4 h-4 text-onsurface"><path d="M12 2c3 3 5 6 5 9a5 5 0 11-10 0c0-3 2-6 5-9z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </div>
+        <span class="font-serif text-xl font-bold">Booknail</span>
+      </div>
+      <p class="mt-5 text-sm text-onvariant max-w-sm leading-relaxed">
+        Luminous Petals Studio · Jl. Kemang Raya No. 88, Jakarta Selatan.
+        Buka setiap hari 09.00 – 21.00 WIB.
+      </p>
+    </div>
+    <div class="md:col-span-7 grid grid-cols-3 gap-6 text-sm">
+      <div>
+        <div class="eyebrow mb-4">Studio</div>
+        <ul class="space-y-2 text-onvariant">
+          <li><a href="#services" class="link-underline">Layanan</a></li>
+          <li><a href="#artists" class="link-underline">Artis</a></li>
+          <li><a href="#experience" class="link-underline">Studio Tour</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="eyebrow mb-4">Support</div>
+        <ul class="space-y-2 text-onvariant">
+          <li><a href="#" class="link-underline">FAQ</a></li>
+          <li><a href="#" class="link-underline">Kebijakan</a></li>
+          <li><a href="#" class="link-underline">Reschedule</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="eyebrow mb-4">Connect</div>
+        <ul class="space-y-2 text-onvariant">
+          <li><a href="#" class="link-underline">Instagram</a></li>
+          <li><a href="#" class="link-underline">TikTok</a></li>
+          <li><a href="#" class="link-underline">WhatsApp</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="border-t hairline">
+    <div class="container-x py-6 flex flex-wrap items-center justify-between text-xs text-onvariant">
+      <div>© 2026 Booknail — Luminous Petals Studio. All rights reserved.</div>
+      <div class="flex gap-6">
+        <a href="#" class="link-underline">Privacy</a>
+        <a href="#" class="link-underline">Terms</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

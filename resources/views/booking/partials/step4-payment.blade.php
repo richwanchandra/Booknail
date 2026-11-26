@@ -70,9 +70,15 @@
                     </div>
                 </div>
                 <div class="space-y-2 text-xs text-[#49454F]">
-                    <div class="flex justify-between">
+                    <div class="flex items-center justify-between gap-3">
                         <span>Nail Artist</span>
-                        <strong class="text-[#1C1B1B]">{{ $step2['artist_name'] ?? 'Sari Dewi' }}</strong>
+                        @php($selectedArtist = collect($artists ?? [])->firstWhere('id', $step2['artist_id'] ?? null))
+                        <span class="flex items-center gap-2">
+                            @if($selectedArtist)
+                                <x-artist-avatar :artist="$selectedArtist" class="!w-7 !h-7" />
+                            @endif
+                            <strong class="text-[#1C1B1B]">{{ $step2['artist_name'] ?? 'Sari Dewi' }}</strong>
+                        </span>
                     </div>
                     <div class="flex justify-between">
                         <span>Tanggal</span>

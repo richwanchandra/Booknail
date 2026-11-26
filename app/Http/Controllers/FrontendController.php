@@ -41,8 +41,8 @@ class FrontendController extends Controller
             ->withAvg('reviews', 'rating')
             ->withCount('reviews')
             ->get();
-        // Ambil 6 review terbaru untuk ditampilkan di halaman beranda
-        $reviews = Review::with('customer')
+        // Ambil 6 review terbaru beserta pelanggan dan nail artist penerima ulasan
+        $reviews = Review::with(['customer', 'artist.user'])
             ->latest()
             ->limit(6)
             ->get();
@@ -269,6 +269,13 @@ class FrontendController extends Controller
     protected function customerDashboard()
     {
         $user = Auth::user();
+        $artists = NailArtist::active()
+            ->with('user')
+            ->withCount('reviews')
+            ->withAvg('reviews', 'rating')
+            ->with(['reviews' => fn ($query) => $query->with('customer')->latest()->limit(2)])
+            ->get();
+
         // Ambil semua booking pelanggan beserta relasi terkait, paginasi 5 per halaman
         $myBookings = Booking::with(['artist.user', 'details.service', 'payment', 'payments', 'review'])
             ->where('customer_id', $user->id)
@@ -294,7 +301,8 @@ class FrontendController extends Controller
             'upcomingCount',
             'completedCount',
             'totalSpent',
-            'reviewsCount'
+            'reviewsCount',
+            'artists'
         ));
     }
 }

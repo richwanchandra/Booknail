@@ -34,8 +34,8 @@
     @endphp
     @if($selArtist)
     <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
-        <h3 class="font-extrabold text-xl text-gray-900 mb-4 flex items-center gap-2">
-            <x-lucide-clipboard-list class="w-5 h-5 text-brand-600" />
+        <h3 class="font-extrabold text-xl text-gray-900 mb-4 flex items-center gap-3">
+            <x-artist-avatar :artist="$selArtist" class="!w-10 !h-10" />
             <span>Jadwal: {{ $selArtist->user->name }}</span>
         </h3>
         <form action="{{ route('admin.schedules.bulkStore') }}" method="POST">

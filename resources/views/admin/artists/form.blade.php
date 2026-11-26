@@ -90,6 +90,8 @@
                             <img src="{{ $artistPhotoUrl }}" alt="Foto" class="w-10 h-10 rounded-xl object-cover border border-gray-200">
                             <span class="text-xs text-emerald-600 font-semibold">Foto tersimpan aktif (Base64/Storage)</span>
                         </div>
+                    @else
+                        <p class="mt-2 text-xs text-gray-500">Tambahkan foto profil agar pelanggan dan staf dapat mengenali nail artist ini.</p>
                     @endif
                 </div>
 

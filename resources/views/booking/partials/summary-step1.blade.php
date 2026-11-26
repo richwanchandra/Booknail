@@ -21,7 +21,7 @@
     </div>
 
     {{-- Daftar layanan yang belum dipilih (placeholder) ------------------------}}
-    <div id="summaryServices" class="space-y-3 pb-4 border-b border-[#DCD9D9]/60">
+    <div data-summary-services class="space-y-3 pb-4 border-b border-[#DCD9D9]/60">
         <div class="text-center py-6 text-[#49454F] text-xs">
             <div class="w-10 h-10 mx-auto mb-2 rounded-xl bg-brand-50 border border-brand-100 flex items-center justify-center text-brand-500">
                 <x-lucide-sparkles class="w-5 h-5" />
@@ -34,11 +34,11 @@
     <div class="space-y-2 text-xs">
         <div class="flex justify-between items-center text-[#49454F]">
             <span>Total Harga Layanan</span>
-            <span id="subtotalAmount" class="font-semibold text-[#1C1B1B]">Rp 0</span>
+            <span data-subtotal-amount class="font-semibold text-[#1C1B1B]">Rp 0</span>
         </div>
         <div class="flex justify-between items-center text-[#49454F]">
             <span>Total Estimasi Waktu</span>
-            <span id="totalDuration" class="font-semibold text-[#1C1B1B]">0 mnt</span>
+            <span data-total-duration class="font-semibold text-[#1C1B1B]">0 mnt</span>
         </div>
     </div>
 
@@ -46,11 +46,11 @@
     <div class="p-4 rounded-2xl bg-[#F6F3F2] space-y-2">
         <div class="flex justify-between items-baseline">
             <span class="text-xs font-semibold text-[#49454F]">Total Keseluruhan</span>
-            <span id="grandTotal" class="font-serif text-xl font-bold text-[#1C1B1B]">Rp 0</span>
+            <span data-grand-total class="font-serif text-xl font-bold text-[#1C1B1B]">Rp 0</span>
         </div>
         <div class="pt-2 border-t border-[#DCD9D9]/60 flex justify-between items-center">
             <span class="text-xs font-bold text-[#B76E79]">DP 30% (bayar sekarang)</span>
-            <span id="dpAmount" class="font-serif text-lg font-bold text-[#B76E79]">Rp 0</span>
+            <span data-dp-amount class="font-serif text-lg font-bold text-[#B76E79]">Rp 0</span>
         </div>
     </div>
 

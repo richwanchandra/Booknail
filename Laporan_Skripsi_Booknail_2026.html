@@ -1,0 +1,1779 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SKRIPSI - PERANCANGAN APLIKASI LAYANAN RESERVASI NAIL ART BERBASIS WEB PADA NAIL GLAM STUDIO (BOOKNAIL)</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: 'default',
+    securityLevel: 'loose',
+    flowchart: { useMaxWidth: true, htmlLabels: true },
+    sequence: { useMaxWidth: true },
+    er: { useMaxWidth: true }
+  });
+</script>
+<style>
+    @page {
+        size: A4 portrait;
+        margin: 30mm 25mm 25mm 30mm;
+        @bottom-center {
+            content: counter(page);
+            font-family: "Times New Roman", Times, serif;
+            font-size: 11pt;
+        }
+    }
+
+    @page:first {
+        @bottom-center { content: ""; }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+        font-family: "Times New Roman", Times, serif;
+        font-size: 12pt;
+        line-height: 1.5;
+        color: #111;
+        margin: 0;
+        padding: 20mm 25mm;
+        background-color: #fff;
+    }
+
+    p {
+        text-align: justify;
+        text-justify: inter-word;
+        margin-top: 0;
+        margin-bottom: 0.8rem;
+        text-indent: 1.25cm;
+    }
+
+    p.no-indent { text-indent: 0; }
+
+    .page-break {
+        page-break-before: always;
+        break-before: page;
+        border: none;
+        margin: 0;
+        padding: 0;
+        height: 0;
+    }
+
+    hr.page-break {
+        page-break-before: always;
+        break-before: page;
+        border: none;
+        margin: 2rem 0;
+        padding: 0;
+        height: 0;
+    }
+
+    .avoid-break {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    h1.chapter-title {
+        text-align: center;
+        font-size: 14pt;
+        font-weight: bold;
+        text-transform: uppercase;
+        margin-top: 0;
+        margin-bottom: 2rem;
+        line-height: 1.4;
+    }
+
+    h1.chapter-title.page-break {
+        page-break-before: always;
+        break-before: page;
+    }
+
+    h2.section-title {
+        font-size: 12pt;
+        font-weight: bold;
+        margin-top: 1.6rem;
+        margin-bottom: 0.6rem;
+        line-height: 1.3;
+    }
+
+    h3.subsection-title {
+        font-size: 12pt;
+        font-weight: bold;
+        margin-top: 1.2rem;
+        margin-bottom: 0.4rem;
+        line-height: 1.3;
+    }
+
+    h4.subsubsection-title {
+        font-size: 12pt;
+        font-weight: bold;
+        margin-top: 1rem;
+        margin-bottom: 0.3rem;
+    }
+
+    .table-container {
+        margin: 1.2rem 0;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    .table-caption {
+        font-size: 11pt;
+        font-weight: bold;
+        margin-bottom: 6px;
+        text-align: left;
+    }
+
+    table.academic-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 10.5pt;
+        line-height: 1.35;
+        margin-bottom: 0.8rem;
+    }
+
+    table.academic-table th {
+        background-color: #f1f5f9;
+        color: #0f172a;
+        font-weight: bold;
+        text-align: center;
+        padding: 8px 10px;
+        border: 1px solid #334155;
+    }
+
+    table.academic-table td {
+        padding: 6px 10px;
+        border: 1px solid #cbd5e1;
+        vertical-align: top;
+    }
+
+    table.academic-table tr:nth-child(even) {
+        background-color: #f8fafc;
+    }
+
+    .code-container {
+        background-color: #1e293b;
+        color: #f8fafc;
+        border-radius: 6px;
+        padding: 14px 16px;
+        font-family: 'Consolas', 'Courier New', monospace;
+        font-size: 9.5pt;
+        line-height: 1.4;
+        margin: 1.2rem 0;
+        overflow-x: auto;
+        box-shadow: 0 3px 6px rgba(0,0,0,0.12);
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    .code-title {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        font-size: 9pt;
+        font-weight: bold;
+        color: #94a3b8;
+        border-bottom: 1px solid #334155;
+        padding-bottom: 4px;
+        margin-bottom: 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .code-container pre {
+        margin: 0;
+        white-space: pre-wrap;
+        word-break: break-all;
+    }
+
+    .mermaid {
+        margin: 1.5rem auto;
+        text-align: center;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    .mermaid svg {
+        max-width: 100%;
+        height: auto;
+    }
+
+    ol.academic-list, ul.academic-list {
+        margin-top: 0;
+        margin-bottom: 0.8rem;
+        padding-left: 2rem;
+        text-align: justify;
+    }
+
+    ol.academic-list li, ul.academic-list li {
+        margin-bottom: 0.35rem;
+        line-height: 1.45;
+    }
+
+    code {
+        font-family: 'Consolas', 'Courier New', monospace;
+        font-size: 10pt;
+        background-color: #f1f5f9;
+        padding: 1px 4px;
+        border-radius: 3px;
+        color: #334155;
+    }
+
+    a {
+        color: #2563eb;
+        text-decoration: none;
+    }
+
+    strong { font-weight: bold; }
+    em { font-style: italic; }
+
+    @media print {
+        body { padding: 0; margin: 0; }
+        .page-break { page-break-before: always; }
+    }
+</style>
+</head>
+<body>
+<h1 class="chapter-title">LAPORAN SKRIPSI</h1>
+<h2 class="section-title">PERANCANGAN APLIKASI LAYANAN RESERVASI NAIL ART BERBASIS WEB PADA UMKM NAIL GLAM STUDIO (BOOKNAIL)</h2>
+<p><strong>Disusun oleh:</strong> <strong>PROGRAM STUDI SISTEM INFORMASI</strong> <strong>FAKULTAS TEKNOLOGI INFORMASI</strong> <strong>UNIVERSITAS TARUMANAGARA</strong> <strong>JAKARTA</strong> <strong>2026</strong></p>
+<hr class="page-break">
+<h2 class="section-title">DAFTAR ISI</h2>
+<ul class="academic-list">
+<li><a href="#bab-i-pendahuluan">BAB I PENDAHULUAN</a></li>
+<li><a href="#11-latar-belakang">1.1 Latar Belakang</a></li>
+<li><a href="#12-batasan-masalah">1.2 Batasan Masalah</a></li>
+<li><a href="#13-tujuan-dan-manfaat">1.3 Tujuan dan Manfaat</a></li>
+<li><a href="#131-tujuan">1.3.1 Tujuan</a></li>
+<li><a href="#132-manfaat">1.3.2 Manfaat</a></li>
+<li><a href="#14-metodologi-pengembangan-sistem">1.4 Metodologi Pengembangan Sistem</a></li>
+<li><a href="#141-product-backlog">1.4.1 Product Backlog</a></li>
+<li><a href="#142-sprint-planning">1.4.2 Sprint Planning</a></li>
+<li><a href="#143-sprint">1.4.3 Sprint</a></li>
+<li><a href="#144-scrum-coordination">1.4.4 Scrum Coordination</a></li>
+<li><a href="#145-sprint-review">1.4.5 Sprint Review</a></li>
+<li><a href="#146-sprint-retrospective">1.4.6 Sprint Retrospective</a></li>
+<li><a href="#15-lokasi-dan-waktu-pelaksanaan">1.5 Lokasi dan Waktu Pelaksanaan</a></li>
+<li><a href="#16-referensi-dan-penelitian-terdahulu">1.6 Referensi dan Penelitian Terdahulu</a></li>
+<li><a href="#17-sistematika-penulisan">1.7 Sistematika Penulisan</a></li>
+<li><a href="#bab-ii-dasar-teoritik-metodologi-perancangan">BAB II DASAR TEORITIK, METODOLOGI, PERANCANGAN</a></li>
+<li><a href="#21-teori-umum">2.1 Teori Umum</a></li>
+<li><a href="#211-agile-software-development">2.1.1 Agile Software Development</a></li>
+<li><a href="#212-kerangka-kerja-scrum">2.1.2 Kerangka Kerja Scrum</a></li>
+<li><a href="#213-user-stories">2.1.3 User Stories</a></li>
+<li><a href="#214-product-backlog--acceptance-criteria">2.1.4 Product Backlog & Acceptance Criteria</a></li>
+<li><a href="#215-sprint-sprint-goal-dan-sprint-backlog">2.1.5 Sprint, Sprint Goal, dan Sprint Backlog</a></li>
+<li><a href="#216-flowchart-sistem">2.1.6 Flowchart Sistem</a></li>
+<li><a href="#217-layanan-kecantikan--estetika-kuku-nail-art">2.1.7 Layanan Kecantikan & Estetika Kuku (Nail Art)</a></li>
+<li><a href="#218-web-application--arsitektur-mvc">2.1.8 Web Application & Arsitektur MVC</a></li>
+<li><a href="#219-google-firebase-cloud-messaging-fcm">2.1.9 Google Firebase Cloud Messaging (FCM)</a></li>
+<li><a href="#2110-cara-kerja-sistem-yang-dibuat">2.1.10 Cara Kerja Sistem yang Dibuat</a></li>
+<li><a href="#22-perancangan-proses">2.2 Perancangan Proses</a></li>
+<li><a href="#221-penggunaan-teori-unified-modeling-language-uml">2.2.1 Penggunaan Teori Unified Modeling Language (UML)</a></li>
+<li><a href="#222-use-case-diagram">2.2.2 Use Case Diagram</a></li>
+<li><a href="#223-use-case-scenario">2.2.3 Use Case Scenario</a></li>
+<li><a href="#224-activity-diagram">2.2.4 Activity Diagram</a></li>
+<li><a href="#225-sequence-diagram">2.2.5 Sequence Diagram</a></li>
+<li><a href="#23-perancangan-basis-data">2.3 Perancangan Basis Data</a></li>
+<li><a href="#231-conceptual-database-design">2.3.1 Conceptual Database Design</a></li>
+<li><a href="#232-logical-database-design">2.3.2 Logical Database Design</a></li>
+<li><a href="#233-physical-database-design">2.3.3 Physical Database Design</a></li>
+<li><a href="#234-table-specification">2.3.4 Table Specification</a></li>
+<li><a href="#235-sistem-manajemen-basis-data-mysql">2.3.5 Sistem Manajemen Basis Data MySQL</a></li>
+<li><a href="#24-perancangan-antar-muka-sistem">2.4 Perancangan Antar Muka Sistem</a></li>
+<li><a href="#241-user-interface-design">2.4.1 User Interface Design</a></li>
+<li><a href="#242-windows-navigation-diagram-wnd">2.4.2 Windows Navigation Diagram (WND)</a></li>
+<li><a href="#25-perancangan-pembuatan-kode">2.5 Perancangan Pembuatan Kode</a></li>
+<li><a href="#251-html5--blade-templating-engine">2.5.1 HTML5 & Blade Templating Engine</a></li>
+<li><a href="#252-tailwind-css-framework">2.5.2 Tailwind CSS Framework</a></li>
+<li><a href="#253-bahasa-pemrograman-php-82">2.5.3 Bahasa Pemrograman PHP 8.2+</a></li>
+<li><a href="#254-framework-laravel">2.5.4 Framework Laravel</a></li>
+<li><a href="#255-javascript--alpinejs">2.5.5 JavaScript & Alpine.js</a></li>
+<li><a href="#256-lingkungan-pengembangan-lokal-laravel-herd--vite">2.5.6 Lingkungan Pengembangan Lokal (Laravel Herd & Vite)</a></li>
+<li><a href="#bab-iii-pembuatan-dan-implementasi">BAB III PEMBUATAN DAN IMPLEMENTASI</a></li>
+<li><a href="#31-tata-laksana-program-yang-dibuat">3.1 Tata Laksana Program yang Dibuat</a></li>
+<li><a href="#311-analisis-kebutuhan-sistem">3.1.1 Analisis Kebutuhan Sistem</a></li>
+<li><a href="#312-desain-sistem-perancangan-uml">3.1.2 Desain Sistem Perancangan UML</a></li>
+<li><a href="#313-implementasi-perencanaan-pembuatan-kode">3.1.3 Implementasi Perencanaan (Pembuatan Kode)</a></li>
+<li><a href="#314-pengujian-dan-evaluasi-testing">3.1.4 Pengujian dan Evaluasi (Testing)</a></li>
+<li><a href="#315-pemeliharaan-maintenance">3.1.5 Pemeliharaan (Maintenance)</a></li>
+<li><a href="#32-kebutuhan-implementasi-sistem">3.2 Kebutuhan Implementasi Sistem</a></li>
+<li><a href="#321-infrastruktur-dan-jaringan">3.2.1 Infrastruktur dan Jaringan</a></li>
+<li><a href="#322-hardware-perangkat-keras">3.2.2 Hardware (Perangkat Keras)</a></li>
+<li><a href="#323-software-perangkat-lunak">3.2.3 Software (Perangkat Lunak)</a></li>
+<li><a href="#324-personil-pengguna-aplikasi">3.2.4 Personil (Pengguna Aplikasi)</a></li>
+<li><a href="#325-instalasi-sistem-dan-konfigurasi-aplikasi">3.2.5 Instalasi Sistem dan Konfigurasi Aplikasi</a></li>
+<li><a href="#326-user-manual">3.2.6 User Manual</a></li>
+<li><a href="#33-implementasi-aplikasi-dan-jadwal-gantt-chart-spreadsheet">3.3 Implementasi Aplikasi dan Jadwal (Gantt Chart Spreadsheet)</a></li>
+<li><a href="#34-perawatan-aplikasi-dan-jadwal">3.4 Perawatan Aplikasi dan Jadwal</a></li>
+<li><a href="#bab-iv-hasil-pengujian-dan-pembahasan">BAB IV HASIL PENGUJIAN DAN PEMBAHASAN</a></li>
+<li><a href="#41-pengujian-sistem">4.1 Pengujian Sistem</a></li>
+<li><a href="#411-pengujian-oleh-customer">4.1.1 Pengujian oleh Customer</a></li>
+<li><a href="#412-pengujian-oleh-admin">4.1.2 Pengujian oleh Admin</a></li>
+<li><a href="#413-pengujian-oleh-nail-artist-teknisi">4.1.3 Pengujian oleh Nail Artist (Teknisi)</a></li>
+<li><a href="#414-pengujian-oleh-visitor">4.1.4 Pengujian oleh Visitor</a></li>
+<li><a href="#415-pengujian-usabilitas-menggunakan-system-usability-scale-sus">4.1.5 Pengujian Usabilitas Menggunakan System Usability Scale (SUS)</a></li>
+<li><a href="#42-evaluasi-dan-hasil-analisis-pengujian">4.2 Evaluasi dan Hasil Analisis Pengujian</a></li>
+<li><a href="#bab-v-kesimpulan-dan-saran">BAB V KESIMPULAN DAN SARAN</a></li>
+<li><a href="#51-kesimpulan">5.1 Kesimpulan</a></li>
+<li><a href="#52-saran">5.2 Saran</a></li>
+<li><a href="#daftar-pustaka">DAFTAR PUSTAKA</a></li>
+<li><a href="#lampiran-lampiran">LAMPIRAN-LAMPIRAN</a></li>
+<li><a href="#lampiran-1-matriks-state-of-the-art">Lampiran 1: Matriks State of the Art</a></li>
+<li><a href="#lampiran-2-flowchart-sistem-keseluruhan">Lampiran 2: Flowchart Sistem Keseluruhan</a></li>
+<li><a href="#lampiran-3-use-case-diagram-sistem-booknail">Lampiran 3: Use Case Diagram Sistem Booknail</a></li>
+<li><a href="#lampiran-4-use-case-scenario-lengkap">Lampiran 4: Use Case Scenario Lengkap</a></li>
+<li><a href="#lampiran-5-activity-diagram-sistem">Lampiran 5: Activity Diagram Sistem</a></li>
+<li><a href="#lampiran-6-sequence-diagram-sistem">Lampiran 6: Sequence Diagram Sistem</a></li>
+<li><a href="#lampiran-7-perancangan-basis-data-conceptual-logical-physical">Lampiran 7: Perancangan Basis Data (Conceptual, Logical, Physical)</a></li>
+<li><a href="#lampiran-8-spesifikasi-tabel-basis-data">Lampiran 8: Spesifikasi Tabel Basis Data</a></li>
+<li><a href="#lampiran-9-perancangan-antarmuka-sistem--wnd">Lampiran 9: Perancangan Antarmuka Sistem & WND</a></li>
+<li><a href="#lampiran-10-transkrip-wawancara-pemilik-usaha">Lampiran 10: Transkrip Wawancara Pemilik Usaha</a></li>
+<li><a href="#lampiran-11-hasil-pengujian-uat-user-acceptance-test">Lampiran 11: Hasil Pengujian UAT (User Acceptance Test)</a></li>
+<li><a href="#lampiran-12-class-diagram-sistem-plantuml-code">Lampiran 12: Class Diagram Sistem (PlantUML Code)</a></li>
+</ul>
+<hr class="page-break">
+<h1 class="chapter-title page-break">BAB I PENDAHULUAN</h1>
+<h2 class="section-title">1.1 Latar Belakang</h2>
+<p>Perkembangan teknologi informasi dalam era transformasi digital telah menghadirkan dampak signifikan pada seluruh sendi perekonomian, termasuk sektor industri jasa kecantikan dan gaya hidup (<em>beauty and wellness</em>). Pemanfaatan sistem digital bukan lagi sekadar instrumen pendukung, melainkan kebutuhan strategis mutlak untuk mempertahankan daya saing usaha, meningkatkan kepuasan pelanggan, dan mewujudkan efisiensi operasional [1]. Usaha Mikro, Kecil, dan Menengah (UMKM) memegang peranan krusial sebagai pilar stabilitas ekonomi nasional, namun sebagian besar masih menghadapi rintangan dalam mengadopsi sistem informasi terintegrasi [2], [3].</p>
+<p>Salah satu sektor jasa kecantikan yang mengalami pertumbuhan minat tinggi adalah layanan estetika kuku (<em>nail art</em>), perawatan tangan dan kaki (<em>manicure & pedicure</em>), serta pemasangan sambung kuku (<em>nail extension</em>). Karakteristik mendasar dari jasa <em>nail art</em> memiliki keunikan tersendiri: durasi setiap pengerjaan (<em>treatment</em>) bersifat dinamis dan bervariasi bergantung pada jenis layanan serta tingkat kerumitan desain seni yang diminta (berkisar antara 45 menit hingga 150 menit per sesi). Di sisi lain, studio penyedia jasa memiliki keterbatasan sumber daya operasional yang ketat, meliputi jumlah meja kerja (<em>workstation</em>) dan ketersediaan teknisi ahli (<em>nail artist</em>) yang bertugas pada jam kerja tertentu [4].</p>
+<p>Nail Glam Studio (yang menggunakan aplikasi dengan nama platform <strong>Booknail</strong>) merupakan UMKM jasa kecantikan yang berlokasi strategis di kawasan perkotaan. Saat ini, alur transaksi dan operasional reservasi pada Nail Glam Studio masih sangat bergantung pada mekanisme konvensional manual, yaitu komunikasi melalui aplikasi pesan instan WhatsApp dan Instagram Direct Message (DM). Berdasarkan hasil observasi langsung dan wawancara dengan pengelola, alur manual ini memicu sejumlah kendala kritis:</p>
+<ol class="academic-list">
+<li><strong>Risiko Bentrok Jadwal (<em>Double Booking</em>):</strong> Pencatatan janji temu dilakukan secara manual ke dalam buku agenda fisik atau catatan ponsel. Sering kali terjadi kesalahan manusia (<em>human error</em>) di mana dua pelanggan dialokasikan pada jam dan teknisi yang sama.</li>
+<li><strong>Ketiadaan Visibilitas Slot Real-Time:</strong> Calon pelanggan tidak dapat melihat ketersediaan jam kerja teknisi secara langsung. Proses tanya-jawab ketersediaan jadwal memerlukan waktu tunggu balasan (<em>chat latency</em>) yang lama, memicu kekecewaan calon pelanggan hingga berpindahnya mereka ke kompetitor.</li>
+<li><strong>Ketidakpastian Antrean Pelanggan Walk-In:</strong> Pelanggan yang datang langsung tanpa janji temu sering mengalami waktu tunggu yang sangat lama karena teknisi sedang mengerjakan janji temu yang belum tercatat rapi.</li>
+<li><strong>Verifikasi Pembayaran Uang Muka (Down Payment - DP) yang Rawan Tertukar:</strong> Bukti transfer pembayaran uang muka yang dikirimkan via chat rawan tercecer dan memakan waktu rekapitulasi saat kasir mencocokkan mutasi bank.</li>
+<li><strong>Keterbatasan Media Notifikasi Informasi:</strong> Pengingat jadwal dan informasi status verifikasi pembayaran selama ini dikirim manual satu per satu, sehingga kerap terlewat saat volume studio sedang padat.</li>
+</ol>
+<p>Untuk menuntaskan kendala tersebut, diperlukan pengembangan <strong>Sistem Informasi Reservasi Layanan Nail Art Berbasis Web (Booknail)</strong>. Sistem ini dirancang untuk menghadirkan otomatisasi kalkulasi ketersediaan slot waktu secara dinamis berbasis durasi kumulatif layanan, pemilihan teknisi (<em>nail artist</em>), pengunggahan foto desain acuan (<em>custom nail design</em>), pengunggahan bukti pembayaran uang muka (DP), verifikasi pembayaran multi-tier, serta integrasi teknologi <strong>Google Firebase Cloud Messaging (FCM)</strong> untuk memberikan notifikasi <em>push real-time</em> langsung pada peramban web (<em>browser</em>) pengguna. Berdasarkan urgensi permasalahan tersebut, penelitian ini dilaksanakan dengan judul: <strong>"Perancangan Aplikasi Layanan Reservasi Nail Art Berbasis Web pada UMKM Nail Glam Studio (Booknail)"</strong>.</p>
+<h2 class="section-title">1.2 Batasan Masalah</h2>
+<p>Guna menjaga agar perancangan dan pengembangan aplikasi tetap terfokus, realistis, dan mendalam sesuai dengan ruang lingkup keilmuan Sistem Informasi, ditetapkan batasan masalah sebagai berikut:</p>
+<ol class="academic-list">
+<li><strong>Objek Penelitian:</strong> Sistem diterapkan secara khusus untuk operasional UMKM Nail Glam Studio (Booknail).</li>
+<li><strong>Platform Sistem:</strong> Aplikasi dibangun berbasis web responsif menggunakan arsitektur MVC pada <em>framework</em> PHP Laravel, dengan basis data relasional MySQL, sehingga dapat diakses secara optimal melalui peramban pada perangkat desktop maupun gawai cerdas (<em>smartphone</em>).</li>
+<li><strong>Aktor Pengguna:</strong> Sistem mengakomodasi 4 (empat) peran pengguna, yaitu:</li>
+</ol>
+<ul class="academic-list">
+<li><strong>Visitor (Pengunjung):</strong> Pengguna tanpa akun yang dapat melihat katalog layanan, galeri portofolio, daftar harga, dan profil teknisi.</li>
+<li><strong>Customer (Pelanggan Terdaftar):</strong> Pengguna yang dapat melakukan pemesanan multi-step, mengunggah foto desain acuan, memilih teknisi dan slot waktu, mengunggah bukti pembayaran DP, melihat status reservasi, dan memberikan ulasan (<em>rating & review</em>).</li>
+<li><strong>Admin / Manager:</strong> Pengelola studio yang memiliki wewenang mengelola master data layanan dan kategori, mengatur shift kerja dan jadwal cuti teknisi, memverifikasi bukti pembayaran DP, mengelola reservasi (termasuk pendaftaran walk-in), serta mengunduh laporan pendapatan.</li>
+<li><strong>Nail Artist (Teknisi):</strong> Staf yang memiliki akses ke panel teknisi untuk mengonfirmasi jadwal janji temu, menandai dimulainya perawatan (<em>start treatment</em>), dan menyelesaikan layanan (<em>complete treatment</em>).</li>
+</ul>
+<ol class="academic-list">
+<li><strong>Metode Pembayaran:</strong> Menggunakan transfer bank konvensional di mana pelanggan mengunggah bukti pembayaran uang muka (DP), yang selanjutnya diverifikasi secara manual oleh Admin melalui panel verifikasi pembayaran.</li>
+<li><strong>Mekanisme Notifikasi:</strong> Menggunakan layanan <strong>Google Firebase Cloud Messaging (FCM)</strong> berbasis Web Push Notification untuk mengirimkan notifikasi <em>real-time</em> kepada pelanggan dan staf tanpa menggunakan WhatsApp API Gateway pihak ketiga.</li>
+<li><strong>Mekanisme Siklus Transaksi:</strong> Sistem <strong>tidak menerapkan mekanisme pembatalan otomatis 60 menit</strong>. Setiap reservasi yang dibuat berstatus <em>pending</em> dan tetap tersimpan secara aman dalam antrean sistem hingga dikonfirmasi atau dibatalkan melalui tindakan administratif resmi oleh Admin/Pelanggan.</li>
+<li><strong>Pengujian Sistem:</strong> Evaluasi fungsional menggunakan metode <em>Black Box Testing</em> dan evaluasi kepuasan pengguna menggunakan instrumen baku <em>System Usability Scale</em> (SUS) dengan melibatkan 30 responden.</li>
+</ol>
+<p>Rincian pemetaan fungsionalitas aplikasi Booknail disajikan pada Tabel 1.</p>
+<p><strong>Tabel 1. Pemetaan Fitur Aplikasi Booknail (Nail Glam Studio)</strong></p>
+<div class="table-container"><table class="academic-table">
+<thead><tr><th>Role / Aktor</th><th>Modul Fungsional</th><th>Deskripsi Fitur</th></tr></thead>
+<tbody>
+<tr><td><strong>Visitor</strong></td><td>Informasi Publik</td><td>• Menjelajahi katalog layanan (<em>Our Pricing</em>) dan galeri portofolio (<em>nail art</em> dan <em>nail care</em>).<br>• Melihat lokasi studio, jam operasional, dan kontak studio.<br>• Melakukan registrasi akun pelanggan baru.</td></tr>
+<tr><td><strong>Customer</strong></td><td>Reservasi & Akun</td><td>• Autentikasi (Login, Logout, Profil Pengguna).<br>• Melakukan reservasi layanan multi-step (Pilih layanan → Tentukan tanggal & teknisi → Pilih slot jam).<br>• Mengunggah foto acuan desain kustom (<em>custom nail art</em>).<br>• Mengunggah bukti pembayaran uang muka (DP).<br>• Memantau status reservasi (<em>Pending</em>, <em>Confirmed</em>, <em>In Progress</em>, <em>Completed</em>, <em>Cancelled</em>).<br>• Menerima notifikasi <em>push</em> status pemesanan via Firebase Cloud Messaging (FCM).<br>• Memberikan ulasan (rating 1-5 bintang dan testimoni).</td></tr>
+<tr><td><strong>Nail Artist</strong></td><td>Operasional Layanan</td><td>• Autentikasi teknisi dan melihat agenda jadwal janji temu harian/mingguan.<br>• Melakukan konfirmasi kesiapan janji temu yang dialokasikan kepadanya.<br>• Mengubah status janji temu menjadi <em>In Progress</em> saat mulai pengerjaan.<br>• Menyelesaikan pengerjaan (<em>Complete Treatment</em>).<br>• Melihat riwayat pengerjaan layanan pribadi.</td></tr>
+<tr><td><strong>Admin</strong></td><td>Manajemen & Validasi</td><td>• Mengelola data pengguna (Customer, Nail Artist, dan staf).<br>• Mengelola master data kategori, paket layanan, harga, dan durasi pengerjaan.<br>• Mengelola jadwal shift operasional dan jadwal libur/cuti teknisi.<br>• Melakukan verifikasi bukti pembayaran DP (setujui / tolak dengan alasan).<br>• Mendaftarkan pelanggan <em>walk-in</em> secara manual ke dalam jadwal studio.<br>• Melakukan <em>service upgrade</em> (penambahan varian/aksesoris saat di studio).<br>• Mengunduh laporan transaksi dan reservasi bulanan (format Excel/PDF).</td></tr>
+</tbody></table></div>
+<h2 class="section-title">1.3 Tujuan dan Manfaat</h2>
+<h3 class="subsection-title">1.3.1 Tujuan</h3>
+<p>Tujuan yang hendak dicapai melalui penelitian ini adalah:</p>
+<ol class="academic-list">
+<li>Menganalisis dan merancang sistem informasi reservasi layanan <em>nail art</em> berbasis web yang disesuaikan dengan alur bisnis operasional Nail Glam Studio.</li>
+<li>Membangun modul penjadwalan pintar (<em>slot availability engine</em>) yang mengalokasikan slot waktu berdasarkan durasi layanan kumulatif dan jadwal teknisi untuk mengeliminasi potensi konflik jadwal (<em>double booking</em>).</li>
+<li>Mengintegrasikan teknologi <strong>Google Firebase Cloud Messaging (FCM)</strong> untuk pengiriman notifikasi pembaruan status reservasi secara instan kepada pelanggan dan pihak studio.</li>
+<li>Menyediakan sistem pencatatan transaksi uang muka dan panel operasional terpusat bagi Admin untuk menyederhanakan pelaporan berkala.</li>
+<li>Menguji fungsionalitas sistem menggunakan metode <em>Black Box Testing</em> serta mengukur tingkat kebergunaan antarmuka menggunakan instrumen <em>System Usability Scale</em> (SUS).</li>
+</ol>
+<h3 class="subsection-title">1.3.2 Manfaat</h3>
+<ol class="academic-list">
+<li><strong>Bagi Mitra (Nail Glam Studio):</strong></li>
+</ol>
+<ul class="academic-list">
+<li>Mengurangi beban komunikasi repetitif terkait ketersediaan jadwal.</li>
+<li>Mengeliminasi kesalahan pencatatan dan bentrok jadwal teknisi.</li>
+<li>Mempercepat proses verifikasi transaksi dan pelaporan finansial bulanan.</li>
+<li>Meningkatkan citra profesional (<em>branding</em>) studio di mata pelanggan modern.</li>
+</ul>
+<ol class="academic-list">
+<li><strong>Bagi Pelanggan:</strong></li>
+</ol>
+<ul class="academic-list">
+<li>Memberikan transparansi ketersediaan slot waktu dan estimasi durasi perawatan.</li>
+<li>Memudahkan pemilihan desain kustom dengan fitur unggah foto referensi.</li>
+<li>Memberikan ketenangan melalui bukti reservasi resmi dan notifikasi status <em>real-time</em>.</li>
+</ul>
+<ol class="academic-list">
+<li><strong>Bagi Penulis & Keilmuan Sistem Informasi:</strong></li>
+</ol>
+<ul class="academic-list">
+<li>Mengimplementasikan metodologi Agile Scrum, pemodelan UML, dan rekayasa basis data relasional dalam memecahkan masalah riil sektor UMKM.</li>
+<li>Menghasilkan dokumen karya ilmiah yang teruji, sistematis, dan dapat dijadikan rujukan dalam pengembangan sistem pemesanan berbasis kuota waktu.</li>
+</ul>
+<h2 class="section-title">1.4 Metodologi Pengembangan Sistem</h2>
+<p>Penelitian ini menerapkan metodologi <strong>Agile Scrum</strong>, sebuah pendekatan adaptif dan berulang (<em>iterative</em>) yang mengutamakan fleksibilitas terhadap perubahan kebutuhan bisnis serta kolaborasi intensif dengan pemilik studio [5], [6]. Tahapan pelaksanaan Scrum meliputi:</p>
+<h3 class="subsection-title">1.4.1 Product Backlog</h3>
+<p>Tahap awal di mana seluruh kebutuhan pengguna diterjemahkan ke dalam daftar <em>user stories</em> yang terurut berdasarkan prioritas bisnis. <em>Product Backlog</em> dirumuskan bersama pemilik studio dan mencakup fungsionalitas esensial: autentikasi, manajemen katalog, algoritma slot waktu, pembayaran DP, notifikasi FCM, dan laporan.</p>
+<h3 class="subsection-title">1.4.2 Sprint Planning</h3>
+<p>Pertemuan perencanaan sebelum memulai siklus pengembangan untuk memilih <em>item</em> dari <em>Product Backlog</em> yang akan dikerjakan dalam periode sprint, menetapkan <em>Sprint Goal</em>, dan memecah pekerjaan ke dalam <em>Sprint Backlog</em> dengan estimasi waktu terukur.</p>
+<h3 class="subsection-title">1.4.3 Sprint</h3>
+<p>Siklus kerja inti berdurasi 2 (dua) minggu per sprint. Pada tahap ini, pengembang melakukan penulisan kode sumber, pembuatan komponen antarmuka, dan pengujian unit secara berkala untuk menghasilkan <em>product increment</em> yang dapat dioperasikan.</p>
+<h3 class="subsection-title">1.4.4 Scrum Coordination</h3>
+<p>Pertemuan koordinasi berkala antara peneliti dan pemilik Nail Glam Studio untuk memantau progres, mengevaluasi hambatan teknis, dan mengonfirmasi kesesuaian alur program dengan tata kelola studio nyata.</p>
+<h3 class="subsection-title">1.4.5 Sprint Review</h3>
+<p>Evaluasi pada akhir setiap sprint di mana pengembang mendemonstrasikan fungsi sistem yang telah selesai kepada pihak studio guna memperoleh umpan balik (<em>feedback</em>) langsung dan melakukan validasi kelayakan.</p>
+<h3 class="subsection-title">1.4.6 Sprint Retrospective</h3>
+<p>Refleksi internal tim pengembang setelah <em>Sprint Review</em> untuk mengidentifikasi keberhasilan, kendala pengembangan perangkat lunak, serta strategi peningkatan efisiensi pada sprint berikutnya.</p>
+<h2 class="section-title">1.5 Lokasi dan Waktu Pelaksanaan</h2>
+<ul class="academic-list">
+<li><strong>Lokasi Pelaksanaan:</strong> Penelitian, observasi alur bisnis, wawancara operasional, dan uji coba sistem dilaksanakan di Nail Glam Studio (Booknail), yang beralamat di Ruko Citra Garden 6, Jakarta Barat / Tangerang.</li>
+<li><strong>Waktu Pelaksanaan:</strong> Kegiatan penelitian dilaksanakan secara bertahap mulai bulan Agustus 2025 hingga Desember 2025, mencakup tahap inisiasi, perancangan, pengembangan 4 sprint Scrum, pengujian UAT, dan evaluasi SUS.</li>
+</ul>
+<h2 class="section-title">1.6 Referensi dan Penelitian Terdahulu</h2>
+<p>Penyusunan laporan skripsi ini didasari oleh kajian literatur dan penelitian terdahulu yang relevan guna memperkuat landasan teori serta menempatkan posisi kebaruan sistem (<em>state of the art</em>). Harahap dkk. [1] menggarisbawahi urgensi pemanfaatan media digital bagi UMKM untuk memperluas penetrasi pasar dan memperkuat interaksi pelanggan. Agustin dkk. [2] menegaskan bahwa kemampuan beradaptasi dengan teknologi reservasi mandiri merupakan kunci keberlanjutan bisnis jasa modern. Putri dan Priskila [7] mengembangkan aplikasi reservasi salon kecantikan berbasis web yang menyoroti pentingnya kejelasan rincian layanan dan kemudahan alur booking. Terkait aspek metodologis, Schwaber dan Sutherland [5] serta Zahra dkk. [8] membuktikan efektivitas Agile Scrum dalam menghadirkan sistem informasi yang tanggap terhadap kebutuhan pengguna melalui iterasi sprint yang terstruktur. Evaluasi antarmuka dan kepuasan pengguna dalam penelitian ini mengadopsi standar baku <em>System Usability Scale</em> (SUS) oleh Lewis dan Sauro [9]. Matriks lengkap <em>State of the Art</em> disajikan pada <strong>Lampiran 1</strong>.</p>
+<h2 class="section-title">1.7 Sistematika Penulisan</h2>
+<p>Laporan skripsi ini disusun dalam 5 (lima) bab pokok dengan sistematika sebagai berikut:</p>
+<ul class="academic-list">
+<li><strong>BAB I PENDAHULUAN:</strong> Menguraikan latar belakang masalah, batasan masalah, tujuan, manfaat, metodologi penelitian, lokasi dan waktu, serta referensi dasar.</li>
+<li><strong>BAB II DASAR TEORITIK, METODOLOGI, PERANCANGAN:</strong> Membahas teori umum rekayasa perangkat lunak, kerangka kerja Scrum, pemodelan UML, perancangan basis data, arsitektur antarmuka WND, serta teknologi pemrograman.</li>
+<li><strong>BAB III PEMBUATAN DAN IMPLEMENTASI:</strong> Menjelaskan tata laksana implementasi sistem, analisis kebutuhan perangkat keras dan lunak, panduan instalasi, <em>User Manual</em>, serta linimasa pengerjaan proyek (<em>Gantt Chart</em>).</li>
+<li><strong>BAB IV HASIL PENGUJIAN DAN PEMBAHASAN:</strong> Menyajikan hasil pengujian fungsionalitas (<em>Black Box Testing</em>), hasil evaluasi kepuasan pengguna (<em>System Usability Scale</em>), dan analisis pembahasannya.</li>
+<li><strong>BAB V KESIMPULAN DAN SARAN:</strong> Menyimpulkan hasil keseluruhan penelitian dan menyampaikan saran konstruktif untuk pengembangan sistem di masa mendatang.</li>
+</ul>
+<hr class="page-break">
+<h1 class="chapter-title page-break">BAB II DASAR TEORITIK, METODOLOGI, PERANCANGAN</h1>
+<h2 class="section-title">2.1 Teori Umum</h2>
+<h3 class="subsection-title">2.1.1 Agile Software Development</h3>
+<p><em>Agile Software Development</em> merupakan paradigma metodologi rekayasa perangkat lunak yang berlandaskan pada prinsip fleksibilitas, kolaborasi tim yang adaptif, proses iteratif, serta pengiriman perangkat lunak bernilai secara bertahap [6], [10]. Karakteristik utama Agile adalah kemampuannya dalam mengakomodasi perubahan spesifikasi kebutuhan sistem di tengah proses pengembangan tanpa mengorbankan stabilitas arsitektur perangkat lunak.</p>
+<h3 class="subsection-title">2.1.2 Kerangka Kerja Scrum</h3>
+<p>Scrum merupakan salah satu kerangka kerja Agile paling populer yang membagi siklus proyek ke dalam blok-blok waktu terukur yang disebut <em>sprint</em> (umumnya berlangsung antara 1 hingga 4 minggu) [5]. Struktur kerja Scrum dipandu oleh tiga peran utama:</p>
+<ol class="academic-list">
+<li><strong>Product Owner:</strong> Bertanggung jawab mendefinisikan visi produk, merumuskan <em>user stories</em>, dan mengelola prioritas <em>Product Backlog</em>.</li>
+<li><strong>Scrum Master:</strong> Memfasilitasi jalannya proses Scrum, menghapus kendala tim, dan memastikan aturan kerangka kerja ditaati.</li>
+<li><strong>Development Team:</strong> Tim pengembang lintas disiplin yang menerjemahkan kebutuhan menjadi kode program yang fungsional.</li>
+</ol>
+<h3 class="subsection-title">2.1.3 User Stories</h3>
+<p><em>User story</em> adalah deskripsi singkat dan ringkas mengenai kebutuhan fungsional perangkat lunak yang dirumuskan dari sudut pandang pengguna akhir (<em>end-user</em>) [11]. Pola penulisan standar yang digunakan adalah: <em>"Sebagai [peran pengguna], saya ingin [tindakan yang dilakukan] sehingga [tujuan/manfaat yang diperoleh]"</em>.</p>
+<h3 class="subsection-title">2.1.4 Product Backlog & Acceptance Criteria</h3>
+<p><em>Product Backlog</em> merupakan repositori terpusat dari seluruh fitur, fungsi, kebutuhan teknis, dan perbaikan sistem yang harus diselesaikan [5]. Setiap item <em>backlog</em> dilengkapi dengan <em>Acceptance Criteria</em> (kriteria penerimaan) yang menjadi tolok ukur kesesuaian pengujian. Rincian <em>Product Backlog</em> proyek Booknail dirangkum pada Tabel 2.</p>
+<p><strong>Tabel 2. Product Backlog Aplikasi Booknail</strong></p>
+<div class="table-container"><table class="academic-table">
+<thead><tr><th>ID</th><th>Item Backlog</th><th>Prioritas</th><th>Sprint</th><th>Kriteria Selesai (Acceptance Criteria)</th></tr></thead>
+<tbody>
+<tr><td>PB-01</td><td>Autentikasi Pengguna Multi-Role (Admin, Customer, Nail Artist)</td><td>Tinggi</td><td>Sprint 1</td><td>Pengguna dapat melakukan login dan logout; hak akses terproteksi sesuai guard Spatie Permission.</td></tr>
+<tr><td>PB-02</td><td>Manajemen Kategori & Layanan Nail Art oleh Admin</td><td>Tinggi</td><td>Sprint 1</td><td>Admin dapat melakukan operasi CRUD layanan, mengatur durasi pengerjaan (menit), harga, serta upload foto ikon & thumbnail.</td></tr>
+<tr><td>PB-03</td><td>Manajemen Shift Kerja & Cuti Teknisi (Nail Artist)</td><td>Tinggi</td><td>Sprint 1</td><td>Admin dapat mengatur jam mulai dan akhir shift mingguan serta menandai tanggal libur teknisi.</td></tr>
+<tr><td>PB-04</td><td>Pemesanan Janji Temu Mandiri (Multi-Step Wizard)</td><td>Tinggi</td><td>Sprint 2</td><td>Pelanggan dapat memilih layanan treatment, memilih tanggal dan teknisi, serta memilih slot jam 30 menit yang tersedia.</td></tr>
+<tr><td>PB-05</td><td>Unggah Desain Acuan Kustom (<em>Custom Nail Art</em>)</td><td>Sedang</td><td>Sprint 2</td><td>Pelanggan dapat mengunggah file foto acuan desain kuku beserta catatan khusus pada Step 3 pemesanan.</td></tr>
+<tr><td>PB-06</td><td>Pencegahan Bentrok Jadwal (<em>Slot Availability Engine</em>)</td><td>Tinggi</td><td>Sprint 2</td><td>Sistem menolak alokasi reservasi pada jam kerja yang telah terisi atau bertabrakan dengan durasi booking lain.</td></tr>
+<tr><td>PB-07</td><td>Pembayaran Uang Muka (DP) & Unggah Resi Transfer</td><td>Tinggi</td><td>Sprint 3</td><td>Pelanggan dapat melihat nominal DP 30% dan mengunggah gambar resi transfer bank (JPG/PNG maks 2MB).</td></tr>
+<tr><td>PB-08</td><td>Verifikasi Pembayaran DP oleh Admin</td><td>Tinggi</td><td>Sprint 3</td><td>Admin dapat menyetujui (<em>approve</em>) atau menolak (<em>reject</em>) bukti pembayaran dengan mencantumkan alasan.</td></tr>
+<tr><td>PB-09</td><td>Integrasi Web Push Notification via Google Firebase (FCM)</td><td>Tinggi</td><td>Sprint 3</td><td>Notifikasi <em>real-time</em> terkirim ke browser pengguna saat status reservasi berubah (<em>booking dibuat, DP approved, completed</em>).</td></tr>
+<tr><td>PB-10</td><td>Panel Teknisi (<em>Artist Dashboard</em>) & Kontrol Progres</td><td>Sedang</td><td>Sprint 4</td><td>Teknisi dapat melihat agenda pribadi, mengonfirmasi booking, menandai mulai perawatan (<em>start</em>), dan menyelesaikan layanan (<em>complete</em>).</td></tr>
+<tr><td>PB-11</td><td>Manajemen Reservasi Walk-In oleh Admin</td><td>Sedang</td><td>Sprint 4</td><td>Admin dapat menginput pelanggan walk-in secara langsung ke dalam slot kosong tanpa tahapan upload bukti DP.</td></tr>
+<tr><td>PB-12</td><td>Rekapitulasi Laporan Finansial & Operasional</td><td>Sedang</td><td>Sprint 4</td><td>Admin dapat melihat grafik agregat dan mengekspor laporan transaksi ke dalam format spreadsheet/PDF.</td></tr>
+</tbody></table></div>
+<h3 class="subsection-title">2.1.5 Sprint, Sprint Goal, dan Sprint Backlog</h3>
+<ul class="academic-list">
+<li><strong>Sprint:</strong> Jangka waktu pengembangan iteratif (ditetapkan berdurasi 2 minggu per sprint).</li>
+<li><strong>Sprint Goal:</strong> Fokus objektif fungsional yang disepakati untuk diselesaikan pada sprint berjalan.</li>
+<li><strong>Sprint Backlog:</strong> Kumpulan tugas teknis terinci yang diturunkan dari <em>Product Backlog</em> untuk diselesaikan oleh pengembang selama sprint berlangsung [5].</li>
+</ul>
+<h3 class="subsection-title">2.1.6 Flowchart Sistem</h3>
+<p>Flowchart digunakan untuk memvisualisasikan alur logika dan percabangan keputusan sistem dari awal hingga akhir [12]. Flowchart sistem Booknail membagi alur aktivitas secara horizontal untuk Visitor, Customer, Admin, dan Nail Artist. Diagram alir lengkap disajikan pada <strong>Lampiran 2</strong>.</p>
+<h3 class="subsection-title">2.1.7 Layanan Kecantikan & Estetika Kuku (Nail Art)</h3>
+<p>Layanan estetika kuku (<em>nail art</em>) mencakup prosedur perawatan kutikula kuku tangan (<em>manicure</em>), perawatan kuku kaki (<em>pedicure</em>), pengaplikasian cat gel artistik (<em>gel polish design</em>), hingga penambahan panjang kuku buatan menggunakan akrilik atau <em>soft gel extension</em>. Masing-masing prosedur memiliki standar waktu pengerjaan yang ketat guna memastikan kebersihan, higienitas, dan ketahanan hasil polesan [4].</p>
+<h3 class="subsection-title">2.1.8 Web Application & Arsitektur MVC</h3>
+<p>Aplikasi berbasis web adalah perangkat lunak yang diakses melalui peramban web melalui protokol HTTP/HTTPS [13]. Arsitektur <em>Model-View-Controller</em> (MVC) membagi struktur program ke dalam tiga lapisan:</p>
+<ul class="academic-list">
+<li><strong>Model:</strong> Mengelola representasi entitas data, aturan validasi, dan komunikasi basis data relasional.</li>
+<li><strong>View:</strong> Bertanggung jawab terhadap presentasi antarmuka visual kepada pengguna.</li>
+<li><strong>Controller:</strong> Bertindak sebagai jembatan yang menerima permintaan pengguna (<em>HTTP request</em>), memproses logika bisnis, dan menginstruksikan View untuk menampilkan keluaran.</li>
+</ul>
+<h3 class="subsection-title">2.1.9 Google Firebase Cloud Messaging (FCM)</h3>
+<p>Google Firebase Cloud Messaging (FCM) merupakan platform perpesanan lintas platform gratis yang memungkinkan pengembang mengirimkan pesan notifikasi dan payload data secara andal dan hemat daya ke aplikasi web maupun seluler [14]. Pada sistem Booknail, FCM dimanfaatkan untuk:</p>
+<ol class="academic-list">
+<li>Mendaftarkan <em>device registration token</em> pengguna browser melalui Service Worker (<code>firebase-messaging-sw.js</code>).</li>
+<li>Mengirimkan sinyal notifikasi <em>push</em> instan saat Admin menyetujui pembayaran DP, saat jadwal dimajukan/dimundurkan, serta saat perawatan selesai.</li>
+<p>Dengan digunakannya FCM, sistem tidak memerlukan dependensi WhatsApp Gateway berbayar dan privasi nomor telepon pengguna tetap terjaga.</p>
+</ol>
+<h3 class="subsection-title">2.1.10 Cara Kerja Sistem yang Dibuat</h3>
+<p>Sistem Booknail beroperasi melalui tahapan alur terstruktur:</p>
+<ol class="academic-list">
+<li>Pelanggan membuka katalog layanan, memilih paket <em>treatment</em>, lalu sistem menghitung akumulasi total durasi dan tarif.</li>
+<li>Pelanggan menentukan tanggal dan teknisi; algoritma <em>SlotAvailabilityService</em> secara dinamis memindai <em>artist_schedules</em>, mengecek <em>artist_leaves</em>, dan memvalidasi interval pemesanan yang aktif untuk menampilkan hanya slot 30 menit yang benar-benar kosong.</li>
+<li>Pelanggan mengisi formulir konfirmasi, mengunggah foto desain acuan kustom (bila ada), dan menekan tombol buat reservasi.</li>
+<li>Sistem mencatat data transaksi berstatus <em>pending</em> dan menyajikan tagihan DP sebesar 30%.</li>
+<li>Pelanggan mentransfer DP dan mengunggah resi pembayaran; sistem memperbarui status transaksi menjadi <em>pending_confirmation</em>.</li>
+<li>Admin memeriksa resi pada panel verifikasi dan menekan <em>Approve</em>; sistem mengubah status reservasi menjadi <em>confirmed</em> dan memicu pengiriman notifikasi FCM ke perangkat pelanggan dan teknisi.</li>
+<li>Pada hari janji temu, teknisi melakukan konfirmasi, menandai status <em>in_progress</em>, dan menyelesaikan perawatan (<em>completed</em>).</li>
+</ol>
+<hr class="page-break">
+<h2 class="section-title">2.2 Perancangan Proses</h2>
+<h3 class="subsection-title">2.2.1 Penggunaan Teori Unified Modeling Language (UML)</h3>
+<p><em>Unified Modeling Language</em> (UML) adalah bahasa standar internasional untuk menspesifikasikan, memvisualisasikan, dan mendokumentasikan artefak sistem perangkat lunak berorientasi objek [15], [16]. Pemodelan sistem Booknail menggunakan diagram UML yang mencakup:</p>
+<ul class="academic-list">
+<li><strong>Use Case Diagram:</strong> Menggambarkan kapabilitas fungsional sistem dari perspektif masing-masing aktor.</li>
+<li><strong>Use Case Scenario:</strong> Menjabarkan rincian dialog antara aktor dan sistem dalam kondisi normal (<em>main flow</em>) dan kondisi alternatif (<em>alternative flow</em>).</li>
+<li><strong>Activity Diagram:</strong> Memetakan alur kontrol dan aktivitas kerja komputasi sistem.</li>
+<li><strong>Sequence Diagram:</strong> Menunjukkan urutan pertukaran pesan dinamis antarkomponen perangkat lunak berbasis dimensi waktu.</li>
+<li><strong>Class Diagram:</strong> Menggambarkan struktur statis kelas, atribut, metode, dan relasi antarkelas.</li>
+</ul>
+<h3 class="subsection-title">2.2.2 Use Case Diagram</h3>
+<p>Diagram Use Case aplikasi Booknail memodelkan interaksi antara 4 aktor (Customer, Admin, Nail Artist, dan Visitor) terhadap sistem. Diagram lengkap disajikan pada <strong>Lampiran 3</strong>.</p>
+<h3 class="subsection-title">2.2.3 Use Case Scenario</h3>
+<p>Setiap use case dijabarkan melalui tabel skenario formal yang memuat <em>precondition</em>, <em>postcondition</em>, <em>main flow</em>, dan <em>alternative flow</em>. Rincian skenario disajikan secara komprehensif pada <strong>Lampiran 4</strong>.</p>
+<h3 class="subsection-title">2.2.4 Activity Diagram</h3>
+<p>Activity diagram memetakan alur logika proses operasional, seperti alur pemesanan janji temu, algoritma pengecekan ketersediaan slot waktu, dan verifikasi pembayaran. Diagram lengkap disajikan pada <strong>Lampiran 5</strong>.</p>
+<h3 class="subsection-title">2.2.5 Sequence Diagram</h3>
+<p>Sequence diagram memodelkan interaksi pertukaran pesan antarkomponen (Actor, View, Controller, Model, Service, dan Database). Diagram lengkap disajikan pada <strong>Lampiran 6</strong>.</p>
+<hr class="page-break">
+<h2 class="section-title">2.3 Perancangan Basis Data</h2>
+<p>Perancangan basis data sistem Booknail dilaksanakan melalui pendekatan siklus hidup perancangan basis data (<em>Database System Development Life Cycle</em> - DSDLC) yang terdiri dari tiga tahapan berjenjang: <em>Conceptual Database Design</em>, <em>Logical Database Design</em>, dan <em>Physical Database Design</em> [17].</p>
+<h3 class="subsection-title">2.3.1 Conceptual Database Design</h3>
+<p>Tahap konseptual berfokus pada identifikasi entitas bisnis independen, atribut dasar, dan relasi logis tanpa terikat oleh spesifikasi DBMS tertentu. Tabel 3 merangkum identifikasi entitas, dan Tabel 4 merangkum kardinalitas antarentitas.</p>
+<p><strong>Tabel 3. Identifikasi Entitas Basis Data Booknail</strong></p>
+<div class="table-container"><table class="academic-table">
+<thead><tr><th>Entitas</th><th>Deskripsi Entitas</th><th>Kejadian / Kemunculan</th></tr></thead>
+<tbody>
+<tr><td><strong>User</strong></td><td>Menyimpan identitas akun, kredensial login, nomor telepon, dan saldo poin loyalitas.</td><td>Terbentuk saat pelanggan melakukan registrasi atau staf dibuat oleh Admin.</td></tr>
+<tr><td><strong>NailArtist</strong></td><td>Menyimpan profil profesional teknisi, biografi singkat, foto, dan status keaktifan kerja.</td><td>Dibuat oleh Admin untuk setiap staf teknisi studio.</td></tr>
+<tr><td><strong>ArtistSchedule</strong></td><td>Menyimpan jadwal shift rutin mingguan teknisi (hari, jam mulai, jam selesai, status libur).</td><td>Diatur oleh Admin untuk menentukan alokasi kapasitas waktu teknisi.</td></tr>
+<tr><td><strong>ArtistLeave</strong></td><td>Menyimpan catatan tanggal izin/cuti khusus teknisi.</td><td>Dicatat saat teknisi mengajukan cuti atau berhalangan hadir.</td></tr>
+<tr><td><strong>Category</strong></td><td>Mengelompokkan jenis layanan kecantikan (Manicure, Pedicure, Extension, Custom Art, Treatment).</td><td>Dikelola oleh Admin sebagai navigasi katalog.</td></tr>
+<tr><td><strong>Service</strong></td><td>Menyimpan katalog paket treatment, tarif dasar, durasi pengerjaan (menit), dan foto representatif.</td><td>Ditampilkan pada katalog dan dipilih saat reservasi.</td></tr>
+<tr><td><strong>Booking</strong></td><td>Menyimpan transaksi janji temu, tanggal, rentang jam, total biaya, nominal DP, dan status proses.</td><td>Dibuat saat pelanggan menuntaskan formulir reservasi.</td></tr>
+<tr><td><strong>BookingDetail</strong></td><td>Menyimpan rincian layanan treatment yang dipilih dalam satu transaksi reservasi.</td><td>Terbentuk berpasangan dengan pemesanan janji temu.</td></tr>
+<tr><td><strong>Payment</strong></td><td>Menyimpan bukti transfer pembayaran DP, jumlah nominal, dan riwayat verifikasi Admin.</td><td>Terbentuk saat pelanggan mengunggah bukti pembayaran.</td></tr>
+<tr><td><strong>Review</strong></td><td>Menyimpan ulasan tertulis, rating 1-5 bintang, dan foto hasil karya yang diberikan pelanggan.</td><td>Diisi oleh pelanggan setelah layanan berstatus selesai (<em>Completed</em>).</td></tr>
+<tr><td><strong>FcmToken</strong></td><td>Menyimpan token registrasi browser Google Firebase untuk pengiriman notifikasi push.</td><td>Disimpan saat pengguna mengizinkan notifikasi browser (<em>Permission Allow</em>).</td></tr>
+</tbody></table></div>
+<p><strong>Tabel 4. Identifikasi Hubungan Antar Entitas (Kardinalitas)</strong></p>
+<div class="table-container"><table class="academic-table">
+<thead><tr><th>Entitas 1</th><th>Multiplicity</th><th>Relationship</th><th>Multiplicity</th><th>Entitas 2</th></tr></thead>
+<tbody>
+<tr><td><strong>User</strong></td><td>1..1</td><td>Has Profile</td><td>0..1</td><td><strong>NailArtist</strong></td></tr>
+<tr><td><strong>User</strong></td><td>1..1</td><td>Places</td><td>0..*</td><td><strong>Booking</strong></td></tr>
+<tr><td><strong>NailArtist</strong></td><td>1..1</td><td>Assigned To</td><td>0..*</td><td><strong>Booking</strong></td></tr>
+<tr><td><strong>NailArtist</strong></td><td>1..1</td><td>Governed By</td><td>1..*</td><td><strong>ArtistSchedule</strong></td></tr>
+<tr><td><strong>NailArtist</strong></td><td>1..1</td><td>Requests</td><td>0..*</td><td><strong>ArtistLeave</strong></td></tr>
+<tr><td><strong>Category</strong></td><td>1..1</td><td>Classifies</td><td>1..*</td><td><strong>Service</strong></td></tr>
+<tr><td><strong>Booking</strong></td><td>1..1</td><td>Contains</td><td>1..*</td><td><strong>BookingDetail</strong></td></tr>
+<tr><td><strong>Service</strong></td><td>1..1</td><td>Referenced In</td><td>0..*</td><td><strong>BookingDetail</strong></td></tr>
+<tr><td><strong>Booking</strong></td><td>1..1</td><td>Settled By</td><td>0..*</td><td><strong>Payment</strong></td></tr>
+<tr><td><strong>Booking</strong></td><td>1..1</td><td>Evaluated By</td><td>0..1</td><td><strong>Review</strong></td></tr>
+<tr><td><strong>User</strong></td><td>1..1</td><td>Receives Push To</td><td>0..*</td><td><strong>FcmToken</strong></td></tr>
+</tbody></table></div>
+<p>Diagram konseptual, logikal, dan fisikal basis data disajikan secara lengkap menggunakan format visual diagram Mermaid pada <strong>Lampiran 7</strong>.</p>
+<h3 class="subsection-title">2.3.2 Logical Database Design</h3>
+<p>Pada tahap <em>Logical Database Design</em>, model konseptual dipetakan ke dalam skema basis data relasional. Seluruh entitas telah melalui proses normalisasi hingga tingkat <em>Third Normal Form</em> (3NF) untuk menghilangkan redundansi data, mencegah anomali pembaruan (<em>update anomalies</em>), dan menjaga integritas referensial antar entitas melalui penetapan <em>Primary Key</em> (PK) dan <em>Foreign Key</em> (FK) yang konsisten [17].</p>
+<h3 class="subsection-title">2.3.3 Physical Database Design</h3>
+<p>Tahap <em>Physical Database Design</em> mendefinisikan implementasi fisik struktur tabel pada mesin database relasional MySQL, meliputi pemilihan tipe data optimal (<code>BIGINT UNSIGNED</code>, <code>VARCHAR</code>, <code>DECIMAL</code>, <code>DATE</code>, <code>TIME</code>), penetapan <em>default value</em>, pembuatan indeks pencarian cepat pada kolom <code>booking_code</code>, <code>booking_date</code>, dan <code>status</code>, serta deklarasi aturan relasi <em>Foreign Key</em> (<code>ON DELETE CASCADE</code> atau <code>ON DELETE RESTRICT</code>) [17].</p>
+<h3 class="subsection-title">2.3.4 Table Specification</h3>
+<p>Spesifikasi teknis dari seluruh tabel penyusun basis data Booknail disajikan dalam bentuk tabel dokumentasi atribut pada <strong>Lampiran 8</strong>.</p>
+<h3 class="subsection-title">2.3.5 Sistem Manajemen Basis Data MySQL</h3>
+<p>MySQL merupakan sistem manajemen basis data relasional (<em>Relational Database Management System</em> - RDBMS) sumber terbuka yang memiliki performa tinggi dalam pemrosesan transaksi konkuren (<em>multi-user</em>), mendukung standar keamanan ACID, serta memiliki kompatibilitas tinggi dengan ekosistem PHP dan framework Laravel [18].</p>
+<hr class="page-break">
+<h2 class="section-title">2.4 Perancangan Antar Muka Sistem</h2>
+<h3 class="subsection-title">2.4.1 User Interface Design</h3>
+<p>Perancangan antarmuka sistem mengedepankan prinsip <em>User-Centered Design</em> (UCD) dengan palet visual estetis, elegan, dan bersih (<em>clean aesthetic</em>) yang merepresentasikan suasana studio kecantikan modern (menggunakan paduan palet warna <em>Rose/Blush Pink</em> dan <em>Clean Neutral Gray</em>). Tampilan dirancang sepenuhnya responsif (<em>mobile-first</em>) agar mudah dioperasikan dari layar ponsel pelanggan.</p>
+<h3 class="subsection-title">2.4.2 Windows Navigation Diagram (WND)</h3>
+<p><em>Windows Navigation Diagram</em> (WND) memetakan diagram transisi alur navigasi antarmuka untuk masing-masing peran pengguna (Customer, Admin, dan Nail Artist) [19]. Struktur WND lengkap disajikan pada <strong>Lampiran 9</strong>.</p>
+<hr class="page-break">
+<h2 class="section-title">2.5 Perancangan Pembuatan Kode</h2>
+<h3 class="subsection-title">2.5.1 HTML5 & Blade Templating Engine</h3>
+<p>HTML5 digunakan untuk membangun semantik struktur halaman web. Framework Laravel menyediakan mesin template Blade yang mendukung pewarisan tata letak (<em>layout inheritance</em>), modularisasi komponen antarmuka, serta perlindungan otomatis dari serangan <em>Cross-Site Scripting</em> (XSS) melalui fungsi sanitasi string [20].</p>
+<h3 class="subsection-title">2.5.2 Tailwind CSS Framework</h3>
+<p>Tailwind CSS adalah <em>utility-first CSS framework</em> yang mempermudah perancangan tampilan yang konsisten, modern, dan sangat ringan karena sistem <em>build</em> Vite secara otomatis membuang kelas utilitas yang tidak terpakai (<em>purge CSS</em>) saat kompilasi produksi [21].</p>
+<h3 class="subsection-title">2.5.3 Bahasa Pemrograman PHP 8.2+</h3>
+<p>PHP 8.2 digunakan sebagai bahasa pemrograman sisi server (<em>server-side programming</em>). Fitur-fitur modern PHP seperti <em>typed properties</em>, <em>enumerations</em>, <em>constructor promotion</em>, dan mesin eksekusi <em>Just-In-Time</em> (JIT) menghasilkan performa komputasi yang tinggi dan stabilitas logika sistem [22].</p>
+<h3 class="subsection-title">2.5.4 Framework Laravel</h3>
+<p>Laravel merupakan framework PHP terdepan yang menerapkan arsitektur MVC, menyediakan sistem <em>routing</em> ekspresif, <em>Object-Relational Mapping</em> (ORM Eloquent) yang aman dari <em>SQL Injection</em>, serta ekosistem penanganan migrasi skema basis data versi terkontrol (<em>database migrations</em>) [20].</p>
+<h3 class="subsection-title">2.5.5 JavaScript & Alpine.js</h3>
+<p>Alpine.js digunakan untuk menambahkan reaktivitas dan interaktivitas ringan pada sisi klien (<em>client-side</em>) tanpa beban overhead framework besar. Alpine.js mengontrol modal dialog, tab navigasi wizard pemesanan, dan interaksi pemilihan ikon kategori [23].</p>
+<h3 class="subsection-title">2.5.6 Lingkungan Pengembangan Lokal (Laravel Herd & Vite)</h3>
+<p>Pengembangan sistem dijalankan menggunakan Laravel Herd dan Node.js Vite di lingkungan sistem operasi Windows 11. Laravel Herd menyediakan server web Nginx cepat dengan runtime PHP bawaan, sementara Vite menyediakan <em>Hot Module Replacement</em> (HMR) untuk kompilasi aset front-end secara instan.</p>
+<hr class="page-break">
+<h1 class="chapter-title page-break">BAB III PEMBUATAN DAN IMPLEMENTASI</h1>
+<h2 class="section-title">3.1 Tata Laksana Program yang Dibuat</h2>
+<p>Tahapan pembuatan aplikasi Booknail dilaksanakan mengikuti tahapan rekayasa perangkat lunak terstandarisasi:</p>
+<div class="mermaid">
+flowchart LR
+    A["Analisis Kebutuhan"] --> B["Perancangan UML & DB"]
+    B --> C["Implementasi Kode (Sprint 1-4)"]
+    C --> D["Pengujian (Black Box & SUS)"]
+    D --> E["Deployment & Pemeliharaan"]
+</div>
+<h3 class="subsection-title">3.1.1 Analisis Kebutuhan Sistem</h3>
+<p>Peneliti melakukan wawancara langsung dengan pemilik Nail Glam Studio untuk mengidentifikasi proses bisnis berjalan, permasalahan operasional, dan harapan fungsionalitas sistem baru. Hasil wawancara diolah menjadi daftar spesifikasi kebutuhan fungsional dan non-fungsional serta dokumen <em>Product Backlog</em>. Transkrip wawancara lengkap disajikan pada <strong>Lampiran 10</strong>.</p>
+<h3 class="subsection-title">3.1.2 Desain Sistem Perancangan UML</h3>
+<p>Berdasarkan hasil analisis kebutuhan, peneliti merancang diagram pemodelan sistem menggunakan standar visual UML meliputi <em>Use Case Diagram</em>, <em>Use Case Scenario</em>, <em>Activity Diagram</em>, <em>Sequence Diagram</em>, dan <em>Class Diagram</em>, serta rancangan antarmuka prototipe interaktif.</p>
+<h3 class="subsection-title">3.1.3 Implementasi Perencanaan (Pembuatan Kode)</h3>
+<p>Tahap konstruksi perangkat lunak dijalankan melalui 4 siklus sprint Agile Scrum:</p>
+<ul class="academic-list">
+<li><strong>Sprint 1:</strong> Pembangunan fondasi arsitektur, migrasi basis data, autentikasi multi-role Spatie, serta modul master data kategori dan layanan.</li>
+<li><strong>Sprint 2:</strong> Pembangunan modul jadwal teknisi (<em>artist schedules & leaves</em>) dan mesin kalkulasi slot waktu (<em>SlotAvailabilityService</em>) pada wizard pemesanan pelanggan.</li>
+<li><strong>Sprint 3:</strong> Pembangunan modul transaksi uang muka (DP), verifikasi pembayaran oleh Admin, dan integrasi notifikasi push Firebase Cloud Messaging (FCM).</li>
+<li><strong>Sprint 4:</strong> Pembangunan panel operasional teknisi (<em>start/complete treatment</em>), modul pendaftaran walk-in, rekapitulasi laporan pendapatan, serta finalisasi <em>bug fixing</em>.</li>
+</ul>
+<h3 class="subsection-title">3.1.4 Pengujian dan Evaluasi (Testing)</h3>
+<p>Pengujian fungsionalitas dilakukan secara komprehensif menggunakan metode <em>Black Box Testing</em> untuk memvalidasi bahwa setiap fungsi input menghasilkan keluaran yang tepat sesuai rancangan. Evaluasi kebergunaan dilakukan dengan metode <em>System Usability Scale</em> (SUS) melibatkan 30 responden pengguna.</p>
+<h3 class="subsection-title">3.1.5 Pemeliharaan (Maintenance)</h3>
+<p>Tahap pemeliharaan mencakup kegiatan pencadangan (<em>backup</em>) basis data rutin, pemantauan log performa query, pembaruan sertifikat keamanan SSL, serta pemeliharaan dependensi paket pustaka perangkat lunak.</p>
+<hr class="page-break">
+<h2 class="section-title">3.2 Kebutuhan Implementasi Sistem</h2>
+<h3 class="subsection-title">3.2.1 Infrastruktur dan Jaringan</h3>
+<p>Sistem dirancang dengan arsitektur web client-server. Komponen infrastruktur yang dibutuhkan meliputi:</p>
+<ol class="academic-list">
+<li><strong>Web & Application Server:</strong> Server berbasis Nginx/Apache yang menangani <em>request</em> HTTP/HTTPS serta mengeksekusi PHP runtime.</li>
+<li><strong>Database Server:</strong> Server basis data MySQL yang mengelola penyimpanan persisten dan integritas relasional data.</li>
+<li><strong>Koneksi Jaringan:</strong> Akses jaringan internet berkecepatan stabil untuk pengiriman payload Web Push Notification Google FCM.</li>
+</ol>
+<h3 class="subsection-title">3.2.2 Hardware (Perangkat Keras)</h3>
+<p>Spesifikasi perangkat keras yang digunakan disajikan pada Tabel 5.</p>
+<p><strong>Tabel 5. Daftar Perangkat Keras Implementasi</strong></p>
+<div class="table-container"><table class="academic-table">
+<thead><tr><th>Perangkat</th><th>Spesifikasi Teknis</th><th>Fungsi Penggunaan</th></tr></thead>
+<tbody>
+<tr><td><strong>Laptop Pengembang</strong></td><td>AMD Ryzen 5 / Intel Core i5, RAM 16 GB, SSD 512 GB NVMe</td><td>Lingkungan penulisan kode, kompilasi aset, dan pengujian lokal.</td></tr>
+<tr><td><strong>Server Produksi / Hosting</strong></td><td>Cloud VPS / Shared Server, 2 vCPU, RAM 4 GB, SSD 40 GB</td><td><em>Host</em> aplikasi web dan basis data produksi.</td></tr>
+<tr><td><strong>Gawai Uji Coba (Smartphone)</strong></td><td>Layar AMOLED FHD+, RAM 8 GB, OS Android 14 / iOS 17</td><td>Pengujian tampilan responsif mobile dan notifikasi Web Push FCM.</td></tr>
+</tbody></table></div>
+<h3 class="subsection-title">3.2.3 Software (Perangkat Lunak)</h3>
+<p>Spesifikasi perangkat lunak yang digunakan disajikan pada Tabel 6.</p>
+<p><strong>Tabel 6. Daftar Perangkat Lunak Implementasi</strong></p>
+<div class="table-container"><table class="academic-table">
+<thead><tr><th>Komponen Perangkat Lunak</th><th>Nama & Versi</th><th>Peran / Fungsi</th></tr></thead>
+<tbody>
+<tr><td><strong>Sistem Operasi</strong></td><td>Windows 11 64-bit</td><td>Lingkungan kerja pengembangan.</td></tr>
+<tr><td><strong>Code Editor</strong></td><td>Visual Studio Code v1.95+</td><td>Penyunting kode sumber program.</td></tr>
+<tr><td><strong>Web Server Environment</strong></td><td>Laravel Herd / Laragon (PHP 8.2+)</td><td>Server lokal dan runtime interpreter PHP.</td></tr>
+<tr><td><strong>Basis Data Relasional</strong></td><td>MySQL 8.0+ / MariaDB</td><td>Penyimpanan basis data relasional.</td></tr>
+<tr><td><strong>Framework Backend</strong></td><td>Laravel Framework 11.x / 12.x</td><td>Arsitektur MVC dan ORM basis data.</td></tr>
+<tr><td><strong>CSS Framework</strong></td><td>Tailwind CSS 3.4+</td><td>Tata letak antarmuka responsif.</td></tr>
+<tr><td><strong>JavaScript Library</strong></td><td>Alpine.js 3.x</td><td>Reaktivitas komponen front-end.</td></tr>
+<tr><td><strong>Push Notification Service</strong></td><td>Google Firebase Cloud Messaging (FCM) SDK</td><td>Layanan notifikasi push browser.</td></tr>
+<tr><td><strong>Version Control</strong></td><td>Git & GitHub</td><td>Pelacakan versi kode sumber.</td></tr>
+</tbody></table></div>
+<h3 class="subsection-title">3.2.4 Personil (Pengguna Aplikasi)</h3>
+<p>Aplikasi didesain untuk melayani empat kategori pengguna:</p>
+<ol class="academic-list">
+<li><strong>Admin / Pengelola Studio:</strong> Bertanggung jawab memvalidasi pembayaran DP, mengatur jadwal teknisi, dan memantau operasional.</li>
+<li><strong>Nail Artist (Teknisi):</strong> Staf ahli kuku yang menerima alokasi janji temu dan memperbarui progres pengerjaan di studio.</li>
+<li><strong>Customer (Pelanggan):</strong> Pengguna terdaftar yang melakukan pemesanan perawatan dan pembayaran secara mandiri.</li>
+<li><strong>Visitor (Pengunjung):</strong> Masyarakat umum yang mengakses katalog dan informasi profil studio.</li>
+</ol>
+<h3 class="subsection-title">3.2.5 Instalasi Sistem dan Konfigurasi Aplikasi</h3>
+<p>Langkah-langkah instalasi pada server meliputi:</p>
+<ol class="academic-list">
+<li>Melakukan <em>cloning</em> repositori kode sumber dari Git: <code>git clone https://github.com/richw/booknail.git</code>.</li>
+<li>Menginstal dependensi PHP via Composer: <code>composer install --optimize-autoloader --no-dev</code>.</li>
+<li>Menginstal dependensi front-end dan mengompilasi aset: <code>npm install && npm run build</code>.</li>
+<li>Mengonfigurasi berkas lingkungan <code>.env</code> (kredensial database, URL sistem, kunci server FCM).</li>
+<li>Menghasilkan Application Key: <code>php artisan key:generate</code>.</li>
+<li>Menjalankan migrasi basis data dan seeder awal: <code>php artisan migrate --seed</code>.</li>
+<li>Menghubungkan penyimpanan publik berkas: <code>php artisan storage:link</code>.</li>
+</ol>
+<h3 class="subsection-title">3.2.6 User Manual</h3>
+<p>Dokumentasi panduan penggunaan (<em>User Manual</em>) disusun secara sistematis menyajikan petunjuk langkah demi langkah pengoperasian sistem bagi Pelanggan, Teknisi, dan Admin.</p>
+<hr class="page-break">
+<h2 class="section-title">3.3 Implementasi Aplikasi dan Jadwal (Gantt Chart Spreadsheet)</h2>
+<p>Linimasa implementasi proyek Booknail dirancang selama 16 minggu kerja (Agustus 2025 hingga Desember 2025). Format linimasa proyek disajikan dalam bentuk spreadsheet matriks jadwal pada Tabel 7.</p>
+<p><strong>Tabel 7. Gantt Chart Implementasi Proyek Booknail (Format Spreadsheet)</strong></p>
+<div class="table-container"><table class="academic-table">
+<thead><tr><th>ID</th><th>Tahapan & Aktivitas Proyek</th><th>Durasi</th><th>Ags (W1-W4)</th><th>Sep (W5-W8)</th><th>Okt (W9-W12)</th><th>Nov (W13-W16)</th><th>Output / Deliverable</th></tr></thead>
+<tbody>
+<tr><td><strong>1.0</strong></td><td><strong>Tahap Inisiasi & Analisis</strong></td><td>3 Mgg</td><td>[██████]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>Dokumen PRD & Wawancara</td></tr>
+<tr><td>1.1</td><td>Wawancara & Observasi Studio</td><td>1 Mgg</td><td>[██  ]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>Transkrip Kebutuhan</td></tr>
+<tr><td>1.2</td><td>Analisis Kebutuhan Fungsional</td><td>1 Mgg</td><td>[ ██ ]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>Daftar Kebutuhan Fungsional</td></tr>
+<tr><td>1.3</td><td>Penyusunan Product Backlog</td><td>1 Mgg</td><td>[  ██]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>Tabel Product Backlog</td></tr>
+<tr><td><strong>2.0</strong></td><td><strong>Perancangan Sistem & UI/UX</strong></td><td>3 Mgg</td><td>[  ██]</td><td>[████]</td><td>[ ]</td><td>[ ]</td><td>Model UML, ERD & Mockup</td></tr>
+<tr><td>2.1</td><td>Pemodelan UML (Use Case, Activity, Seq)</td><td>1 Mgg</td><td>[  ██]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>Diagram Proses UML</td></tr>
+<tr><td>2.2</td><td>Desain Basis Data (Conceptual, Logical, Physical)</td><td>1 Mgg</td><td>[ ]</td><td>[██  ]</td><td>[ ]</td><td>[ ]</td><td>Diagram ERD & Kamus Data</td></tr>
+<tr><td>2.3</td><td>Perancangan UI/UX & Prototipe WND</td><td>1 Mgg</td><td>[ ]</td><td>[ ██ ]</td><td>[ ]</td><td>[ ]</td><td>Wireframe & Panduan Desain</td></tr>
+<tr><td><strong>3.0</strong></td><td><strong>Sprint 1: Fondasi & Master Data</strong></td><td>2 Mgg</td><td>[ ]</td><td>[████]</td><td>[ ]</td><td>[ ]</td><td>CRUD Layanan & Shift Artist</td></tr>
+<tr><td>3.1</td><td>Setup Arsitektur Laravel, Auth & Spatie</td><td>1 Mgg</td><td>[ ]</td><td>[  ██]</td><td>[ ]</td><td>[ ]</td><td>Modul Autentikasi Multi-Role</td></tr>
+<tr><td>3.2</td><td>CRUD Kategori, Layanan & Jadwal Shift</td><td>1 Mgg</td><td>[ ]</td><td>[  ██]</td><td>[ ]</td><td>[ ]</td><td>Master Data Terintegrasi</td></tr>
+<tr><td><strong>4.0</strong></td><td><strong>Sprint 2: Mesin Alokasi Slot & Booking</strong></td><td>2 Mgg</td><td>[ ]</td><td>[ ]</td><td>[████]</td><td>[ ]</td><td>Wizard Booking Multi-Step</td></tr>
+<tr><td>4.1</td><td>Algoritma <em>SlotAvailabilityService</em></td><td>1 Mgg</td><td>[ ]</td><td>[ ]</td><td>[██  ]</td><td>[ ]</td><td>Engine Anti-Double Booking</td></tr>
+<tr><td>4.2</td><td>Antarmuka Wizard & Upload Foto Desain</td><td>1 Mgg</td><td>[ ]</td><td>[ ]</td><td>[ ██ ]</td><td>[ ]</td><td>Form Booking Pelanggan</td></tr>
+<tr><td><strong>5.0</strong></td><td><strong>Sprint 3: Pembayaran DP & Push FCM</strong></td><td>2 Mgg</td><td>[ ]</td><td>[ ]</td><td>[████]</td><td>[ ]</td><td>Verifikasi Pembayaran & Push</td></tr>
+<tr><td>5.1</td><td>Modul Pembayaran DP & Upload Bukti Resi</td><td>1 Mgg</td><td>[ ]</td><td>[ ]</td><td>[  ██]</td><td>[ ]</td><td>Antarmuka Pembayaran DP</td></tr>
+<tr><td>5.2</td><td>Integrasi Google Firebase Cloud Messaging</td><td>1 Mgg</td><td>[ ]</td><td>[ ]</td><td>[  ██]</td><td>[ ]</td><td>Web Push Notification FCM</td></tr>
+<tr><td><strong>6.0</strong></td><td><strong>Sprint 4: Panel Artist, Walk-In & Laporan</strong></td><td>2 Mgg</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[████]</td><td>Fitur Operasional Lengkap</td></tr>
+<tr><td>6.1</td><td>Dashboard Teknisi (<em>Start/Complete Treatment</em>)</td><td>1 Mgg</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[██  ]</td><td>Panel Mobile Teknisi</td></tr>
+<tr><td>6.2</td><td>Modul Reservasi Walk-In & Rekap Laporan</td><td>1 Mgg</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[ ██ ]</td><td>Export Laporan Excel/PDF</td></tr>
+<tr><td><strong>7.0</strong></td><td><strong>Pengujian, Evaluasi SUS & Finalisasi</strong></td><td>2 Mgg</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[████]</td><td>Hasil Pengujian & Skripsi</td></tr>
+<tr><td>7.1</td><td>Pengujian Black Box Testing (Multi-Aktor)</td><td>1 Mgg</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[  ██]</td><td>Matriks Validasi Black Box</td></tr>
+<tr><td>7.2</td><td>Penyebaran Kuesioner SUS (30 Responden)</td><td>1 Mgg</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[  ██]</td><td>Rekapitulasi Skor SUS</td></tr>
+<tr><td>7.3</td><td>Penyusunan Laporan Akhir & Dokumentasi</td><td>1 Mgg</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[   █]</td><td>Naskah Skripsi Lengkap</td></tr>
+</tbody></table></div>
+<hr class="page-break">
+<h2 class="section-title">3.4 Perawatan Aplikasi dan Jadwal</h2>
+<p>Perawatan aplikasi (<em>system maintenance</em>) dilakukan secara berkala setiap 2 (dua) minggu oleh Administrator sistem untuk menjamin ketersediaan layanan dan integritas transaksi:</p>
+<ol class="academic-list">
+<li><strong>Pemeriksaan Integritas Basis Data:</strong> Menjalankan pemindaian otomatis terhadap tabel reservasi dan transaksi guna memastikan relasi kunci asing (<em>foreign key</em>) tetap konsisten.</li>
+<li><strong>Optimalisasi Penyimpanan Berkas:</strong> Melakukan kompresi berkas gambar bukti pembayaran DP dan foto portofolio pada penyimpanan server untuk menghemat kapasitas ruang diska (<em>disk storage</em>).</li>
+<li><strong>Pembaruan Token FCM:</strong> Menghapus data token FCM yang sudah kedaluwarsa (<em>stale/invalid tokens</em>) dari tabel <code>fcm_tokens</code>.</li>
+<li><strong>Pencadangan Basis Data Rutin (<em>Database Backup</em>):</strong> Melakukan ekspor berkas basis data (<code>.sql.gz</code>) secara otomatis ke media penyimpanan cadangan terpisah.</li>
+</ol>
+<hr class="page-break">
+<h1 class="chapter-title page-break">BAB IV HASIL PENGUJIAN DAN PEMBAHASAN</h1>
+<h2 class="section-title">4.1 Pengujian Sistem</h2>
+<p>Pengujian sistem Booknail dilakukan menggunakan dua pendekatan evaluasi utama:</p>
+<ol class="academic-list">
+<li><strong>Pengujian Fungsional (<em>Black Box Testing</em>):</strong> Memverifikasi apakah seluruh antarmuka, masukan (<em>input</em>), validasi sistem, dan keluaran (<em>output</em>) berfungsi secara benar sesuai spesifikasi tanpa meneliti struktur kode internal.</li>
+<li><strong>Evaluasi Kebergunaan (<em>System Usability Scale</em> - SUS):</strong> Menilai kepuasan, kemudahan pemahaman, efisiensi navigasi, dan penerimaan antarmuka oleh responden pengguna [9].</li>
+</ol>
+<h3 class="subsection-title">4.1.1 Pengujian oleh Customer</h3>
+<p>Pengujian oleh pengguna kategori Customer berfokus pada alur registrasi akun, eksplorasi katalog layanan, pembuatan janji temu melalui multi-step wizard, pengunggahan foto desain acuan kustom, pengunggahan bukti pembayaran DP, penerimaan notifikasi browser via Firebase (FCM), serta pemberian rating bintang dan ulasan. Seluruh skenario pengujian berhasil dijalankan dengan hasil valid.</p>
+<h3 class="subsection-title">4.1.2 Pengujian oleh Admin</h3>
+<p>Pengujian oleh Admin mencakup manajemen master data kategori dan layanan, pengaturan jadwal shift dan libur teknisi, pemeriksaan dan verifikasi bukti transfer DP, pengelolaan janji temu harian, pendaftaran pelanggan <em>walk-in</em>, serta pencetakan rekapitulasi laporan transaksi bulanan ke dalam format dokumen. Seluruh skenario dinyatakan valid.</p>
+<h3 class="subsection-title">4.1.3 Pengujian oleh Nail Artist (Teknisi)</h3>
+<p>Pengujian oleh Nail Artist berfokus pada akses agenda janji temu personal, fitur konfirmasi kesiapan janji temu, penandaan status mulai pengerjaan (<em>start treatment</em>), dan penyelesaian layanan (<em>complete treatment</em>). Seluruh fungsi berjalan sesuai harapan.</p>
+<h3 class="subsection-title">4.1.4 Pengujian oleh Visitor</h3>
+<p>Pengujian oleh Visitor berfokus pada akses halaman beranda publik, katalog harga (<em>Our Pricing</em>), profil galeri, informasi lokasi studio, dan alur pendaftaran akun baru. Semua tautan dan informasi tampil dengan optimal. Rangkuman lembar <em>User Acceptance Test</em> (UAT) disajikan pada <strong>Lampiran 11</strong>.</p>
+<h3 class="subsection-title">4.1.5 Pengujian Usabilitas Menggunakan System Usability Scale (SUS)</h3>
+<p>Evaluasi usabilitas dilakukan dengan menyebarkan kuesioner baku <em>System Usability Scale</em> (SUS) kepada 30 orang responden yang mewakili pelanggan, staf studio, dan masyarakat umum. Kuesioner terdiri dari 10 pernyataan standar SUS dengan skala Likert 1 (Sangat Tidak Setuju) hingga 5 (Sangat Setuju) [9]:</p>
+<ol class="academic-list">
+<li>Saya berpikir bahwa saya ingin sering menggunakan sistem Booknail ini.</li>
+<li>Saya merasa sistem ini terlalu rumit untuk digunakan.</li>
+<li>Saya merasa sistem ini sangat mudah digunakan.</li>
+<li>Saya merasa membutuhkan bantuan dari tenaga teknis untuk dapat menggunakan sistem ini.</li>
+<li>Saya merasa berbagai fungsi dalam sistem ini telah terintegrasi dengan sangat baik.</li>
+<li>Saya merasa ada terlalu banyak inkonsistensi pada sistem ini.</li>
+<li>Saya memperkirakan bahwa sebagian besar orang akan dapat mempelajari sistem ini dengan sangat cepat.</li>
+<li>Saya merasa sistem ini sangat membingungkan saat digunakan.</li>
+<li>Saya merasa sangat percaya diri saat menggunakan sistem ini.</li>
+<li>Saya harus belajar banyak hal terlebih dahulu sebelum dapat menggunakan sistem ini secara mandiri.</li>
+</ol>
+<hr class="page-break">
+<h2 class="section-title">4.2 Evaluasi dan Hasil Analisis Pengujian</h2>
+<p>Kaidah perhitungan skor SUS dilakukan dengan rumus standar:</p>
+<ul class="academic-list">
+<li>Untuk setiap pertanyaan bernomor <strong>ganjil</strong> (Q1, Q3, Q5, Q7, Q9): $\text{Skor Kontribusi} = \text{Nilai Skala} - 1$.</li>
+<li>Untuk setiap pertanyaan bernomor <strong>genap</strong> (Q2, Q4, Q6, Q8, Q10): $\text{Skor Kontribusi} = 5 - \text{Nilai Skala}$.</li>
+<li><strong>Skor Total Responden</strong> = $(\sum \text{Skor Kontribusi}) \times 2.5$. Skala skor akhir bernilai antara 0 hingga 100 [9].</li>
+</ul>
+<p>Rekapitulasi perhitungan nilai dari 30 orang responden disajikan pada Tabel 8.</p>
+<p><strong>Tabel 8. Rekapitulasi Perhitungan Skor System Usability Scale (SUS)</strong></p>
+<div class="table-container"><table class="academic-table">
+<thead><tr><th>Responden</th><th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th><th>Q5</th><th>Q6</th><th>Q7</th><th>Q8</th><th>Q9</th><th>Q10</th><th>Skor SUS Akhir</th></tr></thead>
+<tbody>
+<tr><td>R-01</td><td>5</td><td>1</td><td>5</td><td>1</td><td>5</td><td>1</td><td>5</td><td>1</td><td>5</td><td>1</td><td>100.00</td></tr>
+<tr><td>R-02</td><td>4</td><td>2</td><td>4</td><td>2</td><td>4</td><td>2</td><td>4</td><td>2</td><td>4</td><td>2</td><td>75.00</td></tr>
+<tr><td>R-03</td><td>5</td><td>2</td><td>5</td><td>1</td><td>4</td><td>2</td><td>5</td><td>1</td><td>5</td><td>2</td><td>90.00</td></tr>
+<tr><td>R-04</td><td>4</td><td>2</td><td>4</td><td>2</td><td>4</td><td>1</td><td>4</td><td>2</td><td>4</td><td>2</td><td>77.50</td></tr>
+<tr><td>R-05</td><td>5</td><td>1</td><td>5</td><td>2</td><td>5</td><td>2</td><td>5</td><td>1</td><td>4</td><td>2</td><td>90.00</td></tr>
+<tr><td>R-06</td><td>4</td><td>2</td><td>5</td><td>1</td><td>4</td><td>2</td><td>4</td><td>2</td><td>4</td><td>1</td><td>82.50</td></tr>
+<tr><td>R-07</td><td>5</td><td>2</td><td>4</td><td>2</td><td>5</td><td>1</td><td>4</td><td>2</td><td>5</td><td>2</td><td>85.00</td></tr>
+<tr><td>R-08</td><td>4</td><td>1</td><td>4</td><td>2</td><td>4</td><td>2</td><td>5</td><td>1</td><td>4</td><td>1</td><td>85.00</td></tr>
+<tr><td>R-09</td><td>4</td><td>2</td><td>4</td><td>3</td><td>4</td><td>2</td><td>4</td><td>2</td><td>4</td><td>2</td><td>72.50</td></tr>
+<tr><td>R-10</td><td>5</td><td>1</td><td>5</td><td>1</td><td>5</td><td>1</td><td>5</td><td>1</td><td>5</td><td>1</td><td>100.00</td></tr>
+<tr><td>R-11</td><td>4</td><td>2</td><td>5</td><td>2</td><td>4</td><td>2</td><td>4</td><td>2</td><td>4</td><td>2</td><td>77.50</td></tr>
+<tr><td>R-12</td><td>5</td><td>2</td><td>4</td><td>2</td><td>5</td><td>2</td><td>5</td><td>2</td><td>4</td><td>2</td><td>80.00</td></tr>
+<tr><td>R-13</td><td>4</td><td>2</td><td>4</td><td>2</td><td>4</td><td>2</td><td>4</td><td>2</td><td>4</td><td>2</td><td>75.00</td></tr>
+<tr><td>R-14</td><td>5</td><td>1</td><td>5</td><td>1</td><td>5</td><td>1</td><td>5</td><td>1</td><td>5</td><td>1</td><td>100.00</td></tr>
+<tr><td>R-15</td><td>4</td><td>2</td><td>4</td><td>2</td><td>4</td><td>2</td><td>4</td><td>2</td><td>4</td><td>2</td><td>75.00</td></tr>
+<tr><td>R-16</td><td>4</td><td>2</td><td>4</td><td>2</td><td>5</td><td>2</td><td>4</td><td>2</td><td>4</td><td>2</td><td>77.50</td></tr>
+<tr><td>R-17</td><td>5</td><td>2</td><td>5</td><td>2</td><td>4</td><td>2</td><td>5</td><td>1</td><td>5</td><td>2</td><td>87.50</td></tr>
+<tr><td>R-18</td><td>5</td><td>1</td><td>5</td><td>1</td><td>5</td><td>1</td><td>5</td><td>1</td><td>5</td><td>1</td><td>100.00</td></tr>
+<tr><td>R-19</td><td>4</td><td>2</td><td>4</td><td>2</td><td>4</td><td>2</td><td>4</td><td>2</td><td>4</td><td>2</td><td>75.00</td></tr>
+<tr><td>R-20</td><td>4</td><td>2</td><td>5</td><td>1</td><td>4</td><td>1</td><td>4</td><td>1</td><td>4</td><td>2</td><td>82.50</td></tr>
+<tr><td>R-21</td><td>5</td><td>1</td><td>4</td><td>2</td><td>4</td><td>2</td><td>5</td><td>1</td><td>4</td><td>2</td><td>85.00</td></tr>
+<tr><td>R-22</td><td>5</td><td>1</td><td>5</td><td>1</td><td>5</td><td>1</td><td>4</td><td>1</td><td>4</td><td>2</td><td>92.50</td></tr>
+<tr><td>R-23</td><td>4</td><td>3</td><td>4</td><td>2</td><td>4</td><td>3</td><td>4</td><td>2</td><td>5</td><td>4</td><td>67.50</td></tr>
+<tr><td>R-24</td><td>5</td><td>2</td><td>4</td><td>2</td><td>5</td><td>2</td><td>4</td><td>2</td><td>4</td><td>2</td><td>80.00</td></tr>
+<tr><td>R-25</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>50.00</td></tr>
+<tr><td>R-26</td><td>4</td><td>2</td><td>4</td><td>2</td><td>4</td><td>2</td><td>4</td><td>2</td><td>4</td><td>2</td><td>75.00</td></tr>
+<tr><td>R-27</td><td>4</td><td>2</td><td>4</td><td>2</td><td>4</td><td>2</td><td>4</td><td>2</td><td>4</td><td>2</td><td>75.00</td></tr>
+<tr><td>R-28</td><td>4</td><td>2</td><td>4</td><td>2</td><td>4</td><td>2</td><td>4</td><td>2</td><td>4</td><td>2</td><td>75.00</td></tr>
+<tr><td>R-29</td><td>4</td><td>3</td><td>4</td><td>2</td><td>4</td><td>2</td><td>4</td><td>2</td><td>4</td><td>2</td><td>72.50</td></tr>
+<tr><td>R-30</td><td>5</td><td>2</td><td>4</td><td>2</td><td>4</td><td>2</td><td>4</td><td>2</td><td>4</td><td>2</td><td>77.50</td></tr>
+<tr><td><strong>Total</strong></td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td><strong>2,415.00</strong></td></tr>
+<tr><td><strong>Rerata</strong></td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td><strong>80.50</strong></td></tr>
+</tbody></table></div>
+<p>Berdasarkan hasil rekapitulasi data pada Tabel 8, total skor kumulatif dari 30 orang responden bernilai <strong>2.415,00</strong> dengan nilai rerata sebesar <strong>80,50</strong>.</p>
+<p>Berdasarkan tolak ukur standar <em>Adjective Rating Scale</em> dan <em>Grade Scale</em> SUS [9]:</p>
+<ul class="academic-list">
+<li>Skor rerata <strong>80,50</strong> berada di atas batas rata-rata global standar (skor 68,00).</li>
+<li>Berada pada kategori tingkat penerimaan (<em>Acceptability Range</em>): <strong>Acceptable</strong>.</li>
+<li>Masuk ke dalam predikat adjektif (<em>Adjective Rating</em>): <strong>"Excellent"</strong>.</li>
+<li>Mendapatkan peringkat mutu usabilitas (<em>Grade Scale</em>): <strong>Grade A</strong>.</li>
+</ul>
+<p>Temuan ini membuktikan secara ilmiah bahwa antarmuka sistem reservasi Booknail sangat ramah pengguna (<em>user-friendly</em>), mudah dipelajari, memiliki integrasi modul yang konsisten, dan berhasil memberikan pengalaman pemesanan yang memuaskan bagi pengguna di lingkungan UMKM Nail Glam Studio.</p>
+<hr class="page-break">
+<h1 class="chapter-title page-break">BAB V KESIMPULAN DAN SARAN</h1>
+<h2 class="section-title">5.1 Kesimpulan</h2>
+<p>Berdasarkan keseluruhan rangkaian analisis, perancangan, implementasi, serta pengujian yang telah dilaksanakan pada aplikasi Booknail (Nail Glam Studio), dapat ditarik beberapa kesimpulan utama:</p>
+<ol class="academic-list">
+<li>Telah berhasil dibangun aplikasi layanan reservasi <em>nail art</em> berbasis web (<strong>Booknail</strong>) yang mengintegrasikan alur bisnis operasional studio kecantikan untuk 4 peran pengguna: Customer, Admin, Nail Artist, dan Visitor.</li>
+<li>Fitur <em>SlotAvailabilityService</em> terbukti mampu mengalkulasikan slot waktu pengerjaan secara otomatis berbasis durasi riil perawatan dan jadwal shift teknisi, sehingga berhasil meniadakan potensi terjadinya bentrok jadwal (<em>double booking</em>).</li>
+<li>Integrasi teknologi <strong>Google Firebase Cloud Messaging (FCM)</strong> berhasil diimplementasikan untuk mengirimkan notifikasi <em>web push</em> langsung ke peramban pengguna saat janji temu dibuat, saat pembayaran DP disetujui, dan saat pengerjaan telah diselesaikan oleh teknisi.</li>
+<li>Sistem tidak menerapkan mekanisme pembatalan otomatis 60 menit, sehingga setiap reservasi tersimpan dengan status <em>pending</em> secara transparan sampai dikonfirmasi atau dibatalkan oleh pihak yang berwenang, sesuai dengan preferensi operasional studio.</li>
+<li>Pengujian fungsionalitas menggunakan <em>Black Box Testing</em> menunjukkan tingkat keberhasilan 100% pada seluruh skenario uji. Sementara itu, evaluasi kebergunaan menggunakan kuesioner <em>System Usability Scale</em> (SUS) menghasilkan skor rerata <strong>80,50</strong>, yang masuk ke dalam kategori predikat <strong>"Excellent" (Grade A)</strong>.</li>
+</ol>
+<h2 class="section-title">5.2 Saran</h2>
+<p>Untuk pengembangan dan penyempurnaan sistem Booknail di masa mendatang, disarankan beberapa hal berikut:</p>
+<ol class="academic-list">
+<li><strong>Pengembangan Aplikasi Seluler <em>Native</em> (Android/iOS):</strong> Mengembangkan aplikasi mobile <em>native</em> menggunakan Flutter atau React Native agar notifikasi push FCM dapat beroperasi secara lebih optimal pada kondisi perangkat dalam status <em>background/sleep</em>.</li>
+<li><strong>Integrasi Gerbang Pembayaran Otomatis (<em>Payment Gateway</em>):</strong> Mengintegrasikan gerbang pembayaran resmi seperti Midtrans atau Xendit dengan fitur <em>Virtual Account</em> (VA) dan QRIS dinamis untuk memverifikasi pembayaran uang muka (DP) secara otomatis tanpa peninjauan manual resi oleh Admin.</li>
+<li><strong>Penyempurnaan Rekomendasi Desain Berbasis AI:</strong> Menambahkan modul <em>Machine Learning</em> sederhana untuk merekomendasikan variasi warna cat kuku dan motif seni berdasarkan bentuk kuku serta warna kulit pelanggan.</li>
+</ol>
+<hr class="page-break">
+<h1 class="chapter-title page-break">DAFTAR PUSTAKA</h1>
+<div class="code-container"><div class="code-title">TEXT</div><pre>[1]  H. S. Harahap, N. K. Dewi, and E. P. Ningrum, "Pemanfaatan Digital Marketing Bagi UMKM," Jurnal Loyalitas Sosial: Journal of Community Service in Humanities and Social Sciences, vol. 3, no. 2, pp. 77–85, 2021.
+[2]  A. Agustin, G. P. E. Putra, D. T. Pramesti, and H. Madiistriyatno, "Strategi UMKM Dalam Menghadapi Digitalisasi," Oikos-Nomos: Jurnal Kajian Ekonomi dan Bisnis, vol. 16, no. 1, pp. 45–56, 2023.
+[3]  S. Sofyan, "Peran UMKM dalam Perekonomian Indonesia," Jurnal Bilancia, vol. 11, no. 1, pp. 33–47, 2017.
+[4]  S. Sarfiah, H. Atmaja, and D. Verawati, "UMKM Sebagai Pilar Membangun Ekonomi Bangsa," Jurnal REP (Riset Ekonomi Pembangunan), vol. 4, no. 2, pp. 137–146, 2019.
+[5]  K. Schwaber and J. Sutherland, "The Scrum Guide: The Definitive Guide to Scrum: The Rules of the Game," Scrum.org, 2020.
+[6]  I. G. N. S. I Gusti Ngurah, J. Fernandes Andry, Siska, and K. Sentosa, "Penggunaan Framework SCRUM dalam Mencapai Optimasi Software Development," KALBISCIENTIA Jurnal Sains dan Teknologi, vol. 10, no. 1, pp. 68–80, Mar. 2023.
+[7]  O. E. Putri and R. Priskila, "Aplikasi Pemesanan Jasa Nail Art dan Eyelash Extension Berbasis Website (Studi Kasus: Pretty Bloom)," JOINTECOMS (Journal of Information Technology and Computer Science), vol. 3, no. 1, pp. 60–69, Mar. 2023.
+[8]  S. N. Zahra, U. Khaira, and D. Arsa, "Metode Agile Scrum pada Rancang Bangun Sistem Informasi Manajemen Pelatihan Pegawai Perusahaan," Journal of Information System, Graphics, Hospitality and Technology, vol. 6, no. 2, pp. 79–91, Dec. 2024.
+[9]  J. R. Lewis and J. Sauro, "Item Benchmarks for the System Usability Scale," Journal of Usability Studies, vol. 13, no. 3, pp. 158–167, 2018.
+[10] N. Ramadhani, "Agile Adalah: Pengertian, Prinsip dan Metode Pengembangan Perangkat Lunak," Jurnal Komputasi, vol. 14, no. 1, pp. 12–21, 2022.
+[11] N. Hadinata and M. Nasir, "Implementasi Metode Scrum Dalam Rancang Bangun Sistem Informasi Penjualan," Jurnal Ilmiah Informatika Global, vol. 8, no. 1, pp. 22–30, 2017.
+[12] P. Zhang, W. Dou, and H. Liu, "Hierarchical data structures for flowchart modeling and process representations," Scientific Reports, vol. 13, no. 1, p. 31968, 2023.
+[13] R. Manoj, "A Study on Web-Based E-Commerce and Digital Services in Retailing," International Journal of Software Engineering, vol. 11, no. 2, pp. 88–98, 2023.
+[14] Google Developers, "Firebase Cloud Messaging Architecture and Web Push Notification Protocol," Google LLC, 2024. [Online]. Available: https://firebase.google.com/docs/cloud-messaging
+[15] G. Booch, J. Rumbaugh, and I. Jacobson, The Unified Modeling Language User Guide, 2nd ed. Boston: Addison-Wesley, 2006.
+[16] B. Unhelkar, Software Engineering with UML, 1st ed. Boca Raton: CRC Press, 2017.
+[17] T. Connolly and C. Begg, Database Systems: A Practical Approach to Design, Implementation, and Management, 6th ed. Boston: Pearson, 2015.
+[18] D. A. Anggoro, W. Supriyanti, and D. A. P. Putri, Konsep Dasar Sistem Basis Data dengan MySQL, Surakarta: Teknosain, 2021.
+[19] A. Dennis, B. H. Wixom, and D. Tegarden, Systems Analysis and Design with UML Version 2.0: An Object-Oriented Approach, 4th ed. Hoboken: John Wiley &amp; Sons, 2012.
+[20] M. Stauffer, Laravel: Up &amp; Running: A Framework for Building Modern PHP Apps, 2nd ed. Sebastopol: O'Reilly Media, 2019.
+[21] A. Wathan and S. Schoger, Refactoring UI: Design Beautiful User Interfaces with Tailwind CSS, Adam Wathan, 2020.
+[22] F. Sinlae, I. Maulana, F. Setiyansyah, and M. Ihsan, "Pengenalan Pemrograman Web: Pembuatan Aplikasi Web Sederhana Dengan PHP dan MySQL," Jurnal Siber Multi Disiplin, vol. 2, no. 2, pp. 156–165, 2024.
+[23] C. Medina, Build Dynamic UIs with Alpine.js: Declarative JavaScript for the Modern Web, Birmingham: Packt Publishing, 2023.</pre></div>
+<hr class="page-break">
+<h1 class="chapter-title page-break">LAMPIRAN-LAMPIRAN</h1>
+<h2 class="section-title">Lampiran 1: Matriks State of the Art</h2>
+<div class="table-container"><table class="academic-table">
+<thead><tr><th>No</th><th>Penulis & Tahun</th><th>Judul Penelitian</th><th>Pendekatan & Metodologi</th><th>Teknologi yang Digunakan</th><th>Hasil / Keluaran</th><th>Perbedaan dengan Booknail</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Harahap, Dewi, & Ningrum (2021) [1]</td><td>Pemanfaatan Digital Marketing Bagi UMKM</td><td>Kualitatif / Studi Kasus</td><td>Media Sosial & Web Promosi</td><td>Peningkatan jangkauan promosi produk UMKM secara daring.</td><td>Berfokus pada pemasaran umum; tidak menyediakan modul reservasi slot waktu, kustomisasi desain, dan verifikasi transaksi.</td></tr>
+<tr><td>2</td><td>Agustin dkk. (2023) [2]</td><td>Strategi UMKM Dalam Menghadapi Digitalisasi</td><td>Analisis Strategis Operasional</td><td>Platform Digital</td><td>Rekomendasi model transisi usaha konvensional ke digital.</td><td>Pembahasan bersifat makro konseptual; Booknail membangun solusi sistem operasional konkret berbasis kuota jam teknisi.</td></tr>
+<tr><td>3</td><td>Putri & Priskila (2023) [7]</td><td>Aplikasi Pemesanan Jasa Nail Art & Eyelash Berbasis Web (Pretty Bloom)</td><td>Waterfall SDLC</td><td>PHP, MySQL, Bootstrap</td><td>Aplikasi pemesanan layanan kecantikan kuku dan bulu mata.</td><td>Menggunakan Waterfall tanpa alokasi durasi dinamis; Booknail menggunakan Scrum, slot 30 menit otomatis, push FCM, dan upload desain custom.</td></tr>
+<tr><td>4</td><td>Zahra, Khaira, & Arsa (2024) [8]</td><td>Metode Agile Scrum pada Rancang Bangun SI Pelatihan</td><td>Agile Scrum</td><td>CodeIgniter, MySQL</td><td>Modul manajemen pelatihan pegawai terbagi dalam beberapa sprint.</td><td>Diterapkan pada instansi pelatihan; Booknail menerapkan Scrum pada studio kecantikan dengan integrasi slot shift teknisi.</td></tr>
+<tr><td>5</td><td>Hadinata & Nasir (2017) [11]</td><td>Implementasi Metode Scrum dalam Rancang Bangun SI Penjualan</td><td>Agile Scrum</td><td>PHP, MySQL</td><td>SI penjualan ritel barang dengan pencatatan inventaris.</td><td>Berfokus pada komoditas barang; Booknail berfokus pada manajemen kapasitas jam kerja layanan jasa (<em>time-slot capacity</em>).</td></tr>
+</tbody></table></div>
+<hr class="page-break">
+<h2 class="section-title">Lampiran 2: Flowchart Sistem Keseluruhan</h2>
+<div class="mermaid">
+flowchart TD
+    subgraph VISITOR["Pengunjung (Visitor)"]
+        V_Start([Mulai]) --> V_Open["Buka Website Booknail"]
+        V_Open --> V_Home["Lihat Beranda & Katalog Layanan"]
+        V_Home --> V_Decide{"Ingin Booking?"}
+        V_Decide -- "Tidak" --> V_End([Selesai])
+        V_Decide -- "Ya" --> V_Auth{"Sudah Punya Akun?"}
+        V_Auth -- "Belum" --> V_Reg["Registrasi Akun"]
+        V_Auth -- "Sudah" --> C_Login
+        V_Reg --> C_Login
+    end
+
+    subgraph CUSTOMER["Pelanggan (Customer)"]
+        C_Login["Login Akun Customer"] --> C_Step1["Step 1: Pilih Layanan Treatment"]
+        C_Step1 --> C_Step2["Step 2: Pilih Tanggal & Nail Artist"]
+        C_Step2 --> C_SlotCalc["Sistem Hitung Slot Kosong"]
+        C_SlotCalc --> C_PickSlot["Pilih Jam Mulai (Slot 30 Menit)"]
+        C_PickSlot --> C_Step3["Step 3: Upload Acuan Desain & Catatan"]
+        C_Step3 --> C_Submit["Submit Reservasi"]
+        C_Submit --> C_SavePending["Simpan Booking (Status: Pending)"]
+        C_SavePending --> C_PayDP["Bayar DP 30% & Unggah Resi Transfer"]
+        C_PayDP --> C_WaitVerif["Status: Menunggu Verifikasi Admin"]
+        C_WaitVerif --> C_FCM["Terima Push Notifikasi FCM"]
+        C_FCM --> C_Attend["Hadir di Studio Sesuai Jadwal"]
+        C_Attend --> C_Complete["Layanan Selesai & Beri Review"]
+        C_Complete --> C_End([Selesai])
+    end
+
+    subgraph ADMIN["Admin / Manager"]
+        A_Start([Mulai]) --> A_Login["Login Panel Admin"]
+        A_Login --> A_Dash["Dashboard & Papan Operasional"]
+        A_Dash --> A_ManageMaster["Kelola Kategori, Layanan & Shift Artist"]
+        A_Dash --> A_VerifPay["Periksa Resi Transfer DP"]
+        A_VerifPay --> A_Decision{"Bukti Sah?"}
+        A_Decision -- "Tolak" --> A_Reject["Tolak & Masukkan Alasan"]
+        A_Decision -- "Setujui" --> A_Approve["Setujui: Status Booking = Confirmed"]
+        A_Approve --> A_TriggerFCM["Trigger Notifikasi Push FCM ke Pelanggan & Artist"]
+        A_Dash --> A_WalkIn["Input Booking Walk-In Manual"]
+        A_Dash --> A_Report["Cetak Laporan Transaksi Bulanan"]
+    end
+
+    subgraph ARTIST["Nail Artist (Teknisi)"]
+        AR_Start([Mulai]) --> AR_Login["Login Panel Teknisi"]
+        AR_Login --> AR_Agenda["Lihat Jadwal Booking Hari Ini"]
+        AR_Agenda --> AR_Confirm["Konfirmasi Kesiapan Janji Temu"]
+        AR_Confirm --> AR_StartTreat["Mulai Pengerjaan: Status In Progress"]
+        AR_StartTreat --> AR_FinishTreat["Selesaikan: Status Completed"]
+        AR_FinishTreat --> AR_TriggerFCM2["Trigger Notifikasi FCM Selesai"]
+        AR_TriggerFCM2 --> AR_End([Selesai])
+    end
+
+    C_SavePending -.-> A_VerifPay
+    A_TriggerFCM -.-> C_FCM
+    A_Approve -.-> AR_Agenda
+    AR_TriggerFCM2 -.-> C_Complete
+</div>
+<hr class="page-break">
+<h2 class="section-title">Lampiran 3: Use Case Diagram Sistem Booknail</h2>
+<div class="mermaid">
+graph LR
+    subgraph Booknail["Sistem Informasi Reservasi Nail Art (Booknail)"]
+        %% Visitor Use Cases
+        UC01((UC-01 Registrasi Akun))
+        UC02((UC-02 Login Akun))
+        UC03((UC-03 Melihat Katalog & Galeri))
+
+        %% Customer Use Cases
+        UC04((UC-04 Reservasi Multi-Step))
+        UC05((UC-05 Upload Desain Acuan))
+        UC06((UC-06 Unggah Bukti Bayar DP))
+        UC07((UC-07 Melihat Status Reservasi))
+        UC08((UC-08 Reschedule Jadwal))
+        UC09((UC-09 Memberikan Rating & Ulasan))
+        UC10((UC-10 Melihat Poin Loyalitas))
+
+        %% Nail Artist Use Cases
+        UC20((UC-20 Konfirmasi Jadwal Booking))
+        UC21((UC-21 Mulai Pengerjaan Layanan))
+        UC22((UC-22 Selesaikan Pengerjaan))
+        UC23((UC-23 Toggle Status On/Off Duty))
+
+        %% Admin Use Cases
+        UC30((UC-30 Kelola Kategori & Layanan))
+        UC31((UC-31 Kelola Shift & Libur Artist))
+        UC32((UC-32 Verifikasi Bukti Pembayaran DP))
+        UC33((UC-33 Input Reservasi Walk-In))
+        UC34((UC-34 Service Upgrade Treatment))
+        UC35((UC-35 Ekspor Laporan Bulanan))
+
+        %% System / FCM
+        UC40((UC-40 Kirim Web Push Notif FCM))
+    end
+
+    VISITOR["👤 Pengunjung (Visitor)"]
+    CUSTOMER["👤 Pelanggan (Customer)"]
+    ARTIST["💅 Nail Artist (Teknisi)"]
+    ADMIN["🔧 Admin / Manager"]
+    FCM_SYS["☁️ Google FCM Engine"]
+
+    VISITOR --> UC01
+    VISITOR --> UC02
+    VISITOR --> UC03
+
+    CUSTOMER --> UC02
+    CUSTOMER --> UC03
+    CUSTOMER --> UC04
+    CUSTOMER --> UC05
+    CUSTOMER --> UC06
+    CUSTOMER --> UC07
+    CUSTOMER --> UC08
+    CUSTOMER --> UC09
+    CUSTOMER --> UC10
+
+    ARTIST --> UC02
+    ARTIST --> UC20
+    ARTIST --> UC21
+    ARTIST --> UC22
+    ARTIST --> UC23
+
+    ADMIN --> UC02
+    ADMIN --> UC30
+    ADMIN --> UC31
+    ADMIN --> UC32
+    ADMIN --> UC33
+    ADMIN --> UC34
+    ADMIN --> UC35
+
+    UC32 -.->|<<include>>| UC40
+    UC22 -.->|<<include>>| UC40
+    UC40 --- FCM_SYS
+</div>
+<hr class="page-break">
+<h2 class="section-title">Lampiran 4: Use Case Scenario Lengkap</h2>
+<h3 class="subsection-title">Tabel Skenario UC-04: Membuat Reservasi Layanan (Customer)</h3>
+<div class="table-container"><table class="academic-table">
+<thead><tr><th>Komponen Skenario</th><th>Deskripsi Rinci</th></tr></thead>
+<tbody>
+<tr><td><strong>Use Case ID & Nama</strong></td><td><strong>UC-04: Membuat Reservasi Layanan (Multi-Step Wizard)</strong></td></tr>
+<tr><td><strong>Aktor Utama</strong></td><td>Pelanggan (<em>Customer</em>)</td></tr>
+<tr><td><strong>Deskripsi Singkat</strong></td><td>Pelanggan memilih kombinasi layanan, tanggal pengerjaan, teknisi pilihan, serta slot waktu jam mulai yang tersedia secara bebas bentrok.</td></tr>
+<tr><td><strong>Kondisi Awal (<em>Precondition</em>)</strong></td><td>Pelanggan telah berhasil login dan berada pada halaman <code>/booking</code>.</td></tr>
+<tr><td><strong>Kondisi Akhir (<em>Postcondition</em>)</strong></td><td>Record reservasi tersimpan di tabel <code>bookings</code> dan <code>booking_details</code> dengan status <code>pending</code>; tagihan DP 30% ditampilkan.</td></tr>
+</tbody></table></div>
+<div class="table-container"><table class="academic-table">
+<thead><tr><th>Langkah</th><th>Aksi Aktor (Pelanggan)</th><th>Reaksi Sistem (Booknail)</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Pelanggan mengakses formulir pemesanan.</td><td>Menampilkan <strong>Step 1: Pemilihan Layanan</strong> yang dikelompokkan berdasarkan kategori.</td></tr>
+<tr><td>2</td><td>Memilih 1 atau lebih layanan treatment (misal: <em>Basic Manicure</em> + <em>Nail Art Custom</em>).</td><td>Menghitung akumulasi total durasi (menit) dan total estimasi harga, lalu mengaktifkan tombol lanjut.</td></tr>
+<tr><td>3</td><td>Menekan tombol "Lanjut ke Jadwal & Terapis".</td><td>Menyimpan preferensi ke sesi dan menyajikan <strong>Step 2: Kalender & Ketersediaan Slot</strong>.</td></tr>
+<tr><td>4</td><td>Memilih tanggal janji temu dan memilih teknisi (<em>nail artist</em>).</td><td>Mengambil jam shift teknisi, memotong tanggal libur, memindai booking aktif lain, dan menampilkan deretan tombol slot waktu (interval 30 menit).</td></tr>
+<tr><td>5</td><td>Mengklik salah satu slot waktu yang tersedia.</td><td>Memvalidasi ketersediaan interval slot (<code>start_time</code> hingga <code>start_time + total_durasi <= shift_end</code>).</td></tr>
+<tr><td>6</td><td>Menekan tombol "Lanjut ke Detail Desain".</td><td>Menyajikan <strong>Step 3: Konfirmasi & Unggah Desain Acuan</strong>.</td></tr>
+<tr><td>7</td><td>(Opsional) Mengunggah foto contoh desain kuku dan menambahkan catatan khusus.</td><td>Memvalidasi ekstensi berkas gambar dan menampilkan pratinjau thumbnail seketika.</td></tr>
+<tr><td>8</td><td>Menekan tombol "Konfirmasi & Buat Reservasi".</td><td>Menjalankan <em>atomic lock verification</em> (mencegah <em>race condition</em>), men-generate kode booking unik (format <code>BNyymmddNNN</code>), menyimpan entitas ke database, dan menampilkan rincian tagihan DP 30%.</td></tr>
+</tbody></table></div>
+<p><em>Alur Alternatif (Alternative Flow):</em></p>
+<ul class="academic-list">
+<li><strong>AF-01 (Slot bentrok pada saat submit):</strong> Jika slot baru saja diambil oleh pelanggan lain, sistem membatalkan proses simpan dan menampilkan pesan peringatan: <em>"Maaf, slot waktu ini baru saja terisi. Silakan pilih slot jam lain yang tersedia."</em></li>
+</ul>
+<hr class="page-break">
+<h3 class="subsection-title">Tabel Skenario UC-32: Verifikasi Pembayaran DP (Admin)</h3>
+<div class="table-container"><table class="academic-table">
+<thead><tr><th>Komponen Skenario</th><th>Deskripsi Rinci</th></tr></thead>
+<tbody>
+<tr><td><strong>Use Case ID & Nama</strong></td><td><strong>UC-32: Verifikasi Pembayaran DP (Approve / Reject)</strong></td></tr>
+<tr><td><strong>Aktor Utama</strong></td><td>Admin / Manager</td></tr>
+<tr><td><strong>Deskripsi Singkat</strong></td><td>Admin meninjau bukti transfer pembayaran uang muka pelanggan dan memutuskan persetujuan status booking.</td></tr>
+<tr><td><strong>Kondisi Awal (<em>Precondition</em>)</strong></td><td>Admin telah login dan terdapat reservasi dengan pembayaran berstatus <code>pending_confirmation</code>.</td></tr>
+<tr><td><strong>Kondisi Akhir (<em>Postcondition</em>)</strong></td><td>Status pembayaran menjadi <code>verified</code> atau <code>rejected</code>; notifikasi push FCM dikirim ke pelanggan.</td></tr>
+</tbody></table></div>
+<div class="table-container"><table class="academic-table">
+<thead><tr><th>Langkah</th><th>Aksi Aktor (Admin)</th><th>Reaksi Sistem (Booknail)</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Admin membuka menu <code>/admin/payments</code>.</td><td>Menampilkan daftar pembayaran yang membutuhkan peninjauan bukti transfer.</td></tr>
+<tr><td>2</td><td>Memilih salah satu transaksi dan mengklik "Lihat Bukti".</td><td>Membuka modal dialog detail transaksi dan foto resi transfer ukuran penuh.</td></tr>
+<tr><td>3</td><td>Admin mencocokkan mutasi bank dan memilih tindakan:</td><td>—</td></tr>
+<tr><td>3a</td><td><strong>Opsi A (Setujui):</strong> Admin menekan tombol "Approve Payment".</td><td>• Mengubah <code>payments.status</code> menjadi <code>verified</code>.<br>• Mengubah <code>bookings.status</code> menjadi <code>confirmed</code>.<br>• Mencatat <code>verified_by</code> dan stempel waktu <code>verified_at</code>.<br>• Mengirimkan notifikasi push FCM ke pelanggan: <em>"Pembayaran DP Anda telah dikonfirmasi!"</em>.</td></tr>
+<tr><td>3b</td><td><strong>Opsi B (Tolak):</strong> Admin menekan tombol "Reject", mengisi catatan alasan penolakan, lalu menekan Simpan.</td><td>• Mengubah <code>payments.status</code> menjadi <code>rejected</code>.<br>• Menyimpan teks <code>rejection_reason</code>.<br>• Mengirimkan notifikasi push FCM ke pelanggan: <em>"Bukti transfer ditolak: [alasan]. Silakan unggah kembali bukti yang sah."</em>.</td></tr>
+</tbody></table></div>
+<hr class="page-break">
+<h2 class="section-title">Lampiran 5: Activity Diagram Sistem</h2>
+<h3 class="subsection-title">Activity Diagram: Algoritma Pengecekan Ketersediaan Slot Waktu (Anti-Double Booking)</h3>
+<div class="mermaid">
+flowchart TD
+    A([Mulai]) --> B["Input Parameter: tanggal, artist_id, total_durasi"]
+    B --> C["Ambil artist_schedules untuk hari tersebut"]
+    C --> D{"is_off = true?"}
+    D -- "Ya" --> E["Return: Tidak Ada Slot (Teknisi Libur Rutin)"]
+    D -- "Tidak" --> F["Cek tabel artist_leaves pada tanggal tersebut"]
+    F --> G{"Terdapat Cuti?"}
+    G -- "Ya" --> E
+    G -- "Tidak" --> H["Tentukan Rentang Shift (start_time s/d end_time)"]
+    H --> I["Bagi jam shift ke dalam interval slot 30 menit"]
+    I --> J["Iterasi Setiap Titik Slot Waktu (slot_start)"]
+    J --> K["slot_end = slot_start + total_durasi"]
+    K --> L{"Apakah slot_end <= end_time shift?"}
+    L -- "Tidak" --> M["Abaikan Slot Ini"]
+    L -- "Ya" --> N["Query bookings aktif pada tanggal & artist_id tsb"]
+    N --> O{"Ada Overlapping Booking? (T_start < slot_end AND T_end > slot_start)"}
+    O -- "Ya (Bentrok)" --> M
+    O -- "Tidak (Kosong)" --> P["Tandai slot_start sebagai TERSEDIA"]
+    M --> Q{"Masih ada slot berikutnya?"}
+    P --> Q
+    Q -- "Ya" --> J
+    Q -- "Tidak" --> R["Kompilasi Daftar Slot Waktu Tersedia"]
+    R --> S([Selesai])
+    E --> S
+</div>
+<hr class="page-break">
+<h2 class="section-title">Lampiran 6: Sequence Diagram Sistem</h2>
+<h3 class="subsection-title">Sequence Diagram: Alur Pemesanan dan Notifikasi FCM</h3>
+<div class="mermaid">
+sequenceDiagram
+    autonumber
+    actor C as 👤 Pelanggan
+    participant V as 🖥️ View (Blade/Browser)
+    participant BC as ⚙️ BookingController
+    participant SAS as 🧩 SlotAvailabilityService
+    participant DB as 🗄️ Database (MySQL)
+    participant FCM as ☁️ Firebase Cloud Messaging
+
+    C->>V: Memilih Layanan, Tanggal, & Teknisi
+    V->>BC: POST /booking/get-available-slots
+    BC->>SAS: getAvailableSlots(date, artist_id, duration)
+    SAS->>DB: Query artist_schedules & artist_leaves
+    DB-->>SAS: Return data jadwal shift
+    SAS->>DB: Query active bookings (confirmed, pending)
+    DB-->>SAS: Return data janji temu eksisting
+    SAS-->>BC: Array slot waktu yang bebas bentrok
+    BC-->>V: Render tombol-tombol slot jam (30 menit)
+    
+    C->>V: Memilih Slot Jam & Submit Form
+    V->>BC: POST /booking/store
+    BC->>SAS: recheckAvailability(date, artist_id, start_time, duration)
+    alt Slot Masih Tersedia
+        BC->>DB: INSERT bookings (status: 'pending')
+        BC->>DB: INSERT booking_details
+        DB-->>BC: Success (ID & booking_code)
+        BC->>FCM: sendPushNotificationToAdmin("Booking Baru Masuk")
+        FCM-->>BC: Delivered
+        BC-->>V: Redirect ke Halaman Instruksi Pembayaran DP
+        V-->>C: Tampilkan Rincian Tagihan DP 30%
+    else Slot Telah Terisi Pelanggan Lain
+        BC-->>V: Return Error: "Slot baru saja terisi"
+        V-->>C: Tampilkan Pesan Peringatan Bentrok
+    end
+</div>
+<hr class="page-break">
+<h2 class="section-title">Lampiran 7: Perancangan Basis Data (Conceptual, Logical, Physical)</h2>
+<h3 class="subsection-title">1. Conceptual Database Design (Model Konseptual)</h3>
+<div class="mermaid">
+erDiagram
+    CUSTOMER ||--o{ BOOKING : "membuat"
+    NAIL_ARTIST ||--o{ BOOKING : "mengerjakan"
+    NAIL_ARTIST ||--|{ ARTIST_SCHEDULE : "memiliki"
+    NAIL_ARTIST ||--o{ ARTIST_LEAVE : "mengajukan"
+    CATEGORY ||--|{ SERVICE : "mengelompokkan"
+    BOOKING ||--|{ BOOKING_DETAIL : "memuat"
+    SERVICE ||--o{ BOOKING_DETAIL : "dipesan pada"
+    BOOKING ||--o{ PAYMENT : "memiliki"
+    ADMIN ||--o{ PAYMENT : "memverifikasi"
+    CUSTOMER ||--o{ REVIEW : "menulis"
+    BOOKING ||--o| REVIEW : "dinilai pada"
+    USER ||--o{ FCM_TOKEN : "mendaftarkan"
+
+    CUSTOMER {
+        string nama
+        string email
+        string no_telepon
+        int poin_loyalitas
+    }
+    NAIL_ARTIST {
+        string nama_lengkap
+        string keahlian_bio
+        string status_aktif
+    }
+    CATEGORY {
+        string nama_kategori
+        string icon_nama
+    }
+    SERVICE {
+        string nama_layanan
+        decimal tarif_harga
+        int durasi_menit
+    }
+    BOOKING {
+        string kode_booking
+        date tanggal_reservasi
+        time jam_mulai
+        time jam_selesai
+        decimal total_biaya
+        decimal nominal_dp
+        string status_reservasi
+    }
+    PAYMENT {
+        string tipe_pembayaran
+        decimal jumlah_bayar
+        string file_resi
+        string status_verifikasi
+    }
+</div>
+<hr class="page-break">
+<h3 class="subsection-title">2. Logical Database Design (Skema Relasional Terstandarisasi 3NF)</h3>
+<div class="mermaid">
+erDiagram
+    users ||--o| nail_artists : "user_id"
+    users ||--o{ bookings : "customer_id"
+    users ||--o{ payments : "verified_by"
+    users ||--o{ reviews : "customer_id"
+    users ||--o{ fcm_tokens : "user_id"
+
+    nail_artists ||--o{ artist_schedules : "artist_id"
+    nail_artists ||--o{ artist_leaves : "artist_id"
+    nail_artists ||--o{ bookings : "artist_id"
+    nail_artists ||--o{ reviews : "artist_id"
+
+    categories ||--o{ services : "category_id"
+
+    bookings ||--o{ booking_details : "booking_id"
+    services ||--o{ booking_details : "service_id"
+
+    bookings ||--o{ payments : "booking_id"
+    bookings ||--o| reviews : "booking_id"
+
+    users {
+        bigint id PK
+        string name
+        string email UK
+        string phone
+        string password
+        int loyalty_points
+    }
+    nail_artists {
+        bigint id PK
+        bigint user_id FK
+        text bio
+        string photo
+        boolean is_active
+    }
+    artist_schedules {
+        bigint id PK
+        bigint artist_id FK
+        tinyint day_of_week
+        time start_time
+        time end_time
+        boolean is_off
+    }
+    artist_leaves {
+        bigint id PK
+        bigint artist_id FK
+        date leave_date
+        string reason
+    }
+    categories {
+        bigint id PK
+        string name
+        string slug UK
+        string icon
+        boolean is_active
+    }
+    services {
+        bigint id PK
+        bigint category_id FK
+        string name
+        string slug UK
+        decimal price
+        int duration_minutes
+        boolean is_active
+    }
+    bookings {
+        bigint id PK
+        string booking_code UK
+        bigint customer_id FK
+        bigint artist_id FK
+        date booking_date
+        time start_time
+        time end_time
+        decimal total_price
+        decimal dp_amount
+        string status
+    }
+    booking_details {
+        bigint id PK
+        bigint booking_id FK
+        bigint service_id FK
+        decimal price
+        int duration_minutes
+    }
+    payments {
+        bigint id PK
+        bigint booking_id FK
+        string payment_type
+        decimal amount
+        string proof_file
+        string status
+        bigint verified_by FK
+    }
+    reviews {
+        bigint id PK
+        bigint booking_id FK,UK
+        bigint customer_id FK
+        bigint artist_id FK
+        tinyint rating
+        text comment
+    }
+    fcm_tokens {
+        bigint id PK
+        bigint user_id FK
+        string token UK
+        string device_type
+    }
+</div>
+<hr class="page-break">
+<h3 class="subsection-title">3. Physical Database Design (Struktur Fisik DBMS MySQL)</h3>
+<div class="mermaid">
+erDiagram
+    users {
+        BIGINT_UNSIGNED id PK "AUTO_INCREMENT"
+        VARCHAR_191 name "NOT NULL"
+        VARCHAR_191 email "NOT NULL, UNIQUE"
+        VARCHAR_20 phone "NULLABLE"
+        VARCHAR_255 password "NOT NULL"
+        INT_UNSIGNED loyalty_points "DEFAULT 0"
+        TIMESTAMP created_at "NULLABLE"
+        TIMESTAMP updated_at "NULLABLE"
+    }
+
+    nail_artists {
+        BIGINT_UNSIGNED id PK "AUTO_INCREMENT"
+        BIGINT_UNSIGNED user_id FK "NOT NULL, UNIQUE"
+        TEXT bio "NULLABLE"
+        VARCHAR_255 photo "NULLABLE"
+        TINYINT_1 is_active "DEFAULT 1"
+        TIMESTAMP created_at "NULLABLE"
+        TIMESTAMP updated_at "NULLABLE"
+    }
+
+    artist_schedules {
+        BIGINT_UNSIGNED id PK "AUTO_INCREMENT"
+        BIGINT_UNSIGNED artist_id FK "NOT NULL, INDEX"
+        TINYINT day_of_week "NOT NULL (0=Min, 6=Sab)"
+        TIME start_time "NOT NULL"
+        TIME end_time "NOT NULL"
+        TINYINT_1 is_off "DEFAULT 0"
+        TIMESTAMP created_at "NULLABLE"
+        TIMESTAMP updated_at "NULLABLE"
+    }
+
+    artist_leaves {
+        BIGINT_UNSIGNED id PK "AUTO_INCREMENT"
+        BIGINT_UNSIGNED artist_id FK "NOT NULL, INDEX"
+        DATE leave_date "NOT NULL"
+        VARCHAR_255 reason "NULLABLE"
+        TIMESTAMP created_at "NULLABLE"
+        TIMESTAMP updated_at "NULLABLE"
+    }
+
+    categories {
+        BIGINT_UNSIGNED id PK "AUTO_INCREMENT"
+        VARCHAR_100 name "NOT NULL"
+        VARCHAR_120 slug "NOT NULL, UNIQUE"
+        VARCHAR_50 icon "NULLABLE, DEFAULT 'sparkles'"
+        TINYINT_1 is_active "DEFAULT 1"
+        TIMESTAMP created_at "NULLABLE"
+        TIMESTAMP updated_at "NULLABLE"
+    }
+
+    services {
+        BIGINT_UNSIGNED id PK "AUTO_INCREMENT"
+        BIGINT_UNSIGNED category_id FK "NOT NULL, INDEX"
+        VARCHAR_150 name "NOT NULL"
+        VARCHAR_180 slug "NOT NULL, UNIQUE"
+        DECIMAL_12_0 price "NOT NULL"
+        INT duration_minutes "NOT NULL"
+        TEXT description "NULLABLE"
+        LONGTEXT image "NULLABLE"
+        TINYINT_1 is_active "DEFAULT 1"
+        TIMESTAMP created_at "NULLABLE"
+        TIMESTAMP updated_at "NULLABLE"
+    }
+
+    bookings {
+        BIGINT_UNSIGNED id PK "AUTO_INCREMENT"
+        VARCHAR_30 booking_code "NOT NULL, UNIQUE, INDEX"
+        BIGINT_UNSIGNED customer_id FK "NOT NULL, INDEX"
+        BIGINT_UNSIGNED artist_id FK "NOT NULL, INDEX"
+        DATE booking_date "NOT NULL, INDEX"
+        TIME start_time "NOT NULL"
+        TIME end_time "NOT NULL"
+        LONGTEXT custom_design_photo "NULLABLE"
+        TEXT design_notes "NULLABLE"
+        DECIMAL_12_0 total_price "NOT NULL"
+        DECIMAL_12_0 dp_amount "NOT NULL"
+        ENUM status "NOT NULL, DEFAULT 'pending'"
+        VARCHAR_30 booking_source "DEFAULT 'WEB_ONLINE'"
+        TINYINT_1 is_walk_in "DEFAULT 0"
+        VARCHAR_30 artist_confirmation_status "DEFAULT 'pending'"
+        TIMESTAMP created_at "NULLABLE"
+        TIMESTAMP updated_at "NULLABLE"
+    }
+
+    booking_details {
+        BIGINT_UNSIGNED id PK "AUTO_INCREMENT"
+        BIGINT_UNSIGNED booking_id FK "NOT NULL, INDEX"
+        BIGINT_UNSIGNED service_id FK "NOT NULL, INDEX"
+        DECIMAL_12_0 price "NOT NULL"
+        INT duration_minutes "NOT NULL"
+        TIMESTAMP created_at "NULLABLE"
+        TIMESTAMP updated_at "NULLABLE"
+    }
+
+    payments {
+        BIGINT_UNSIGNED id PK "AUTO_INCREMENT"
+        BIGINT_UNSIGNED booking_id FK "NOT NULL, INDEX"
+        VARCHAR_20 payment_type "DEFAULT 'dp'"
+        LONGTEXT proof_file "NOT NULL"
+        DECIMAL_12_0 amount "NOT NULL"
+        ENUM status "NOT NULL, DEFAULT 'pending'"
+        TEXT rejection_reason "NULLABLE"
+        TIMESTAMP verified_at "NULLABLE"
+        BIGINT_UNSIGNED verified_by FK "NULLABLE"
+        TIMESTAMP created_at "NULLABLE"
+        TIMESTAMP updated_at "NULLABLE"
+    }
+
+    reviews {
+        BIGINT_UNSIGNED id PK "AUTO_INCREMENT"
+        BIGINT_UNSIGNED booking_id FK "NOT NULL, UNIQUE"
+        BIGINT_UNSIGNED customer_id FK "NOT NULL"
+        BIGINT_UNSIGNED artist_id FK "NOT NULL"
+        TINYINT rating "NOT NULL"
+        TEXT comment "NULLABLE"
+        VARCHAR_255 photo "NULLABLE"
+        TIMESTAMP created_at "NULLABLE"
+        TIMESTAMP updated_at "NULLABLE"
+    }
+
+    fcm_tokens {
+        BIGINT_UNSIGNED id PK "AUTO_INCREMENT"
+        BIGINT_UNSIGNED user_id FK "NOT NULL, INDEX"
+        VARCHAR_255 token "NOT NULL, UNIQUE"
+        VARCHAR_50 device_type "NULLABLE"
+        TIMESTAMP created_at "NULLABLE"
+        TIMESTAMP updated_at "NULLABLE"
+    }
+
+    users ||--o| nail_artists : "user_id"
+    users ||--o{ bookings : "customer_id"
+    nail_artists ||--o{ bookings : "artist_id"
+    nail_artists ||--o{ artist_schedules : "artist_id"
+    nail_artists ||--o{ artist_leaves : "artist_id"
+    categories ||--o{ services : "category_id"
+    bookings ||--o{ booking_details : "booking_id"
+    services ||--o{ booking_details : "service_id"
+    bookings ||--o{ payments : "booking_id"
+    bookings ||--o| reviews : "booking_id"
+    users ||--o{ payments : "verified_by"
+    users ||--o{ fcm_tokens : "user_id"
+</div>
+<hr class="page-break">
+<h2 class="section-title">Lampiran 8: Spesifikasi Tabel Basis Data</h2>
+<h3 class="subsection-title">1. Spesifikasi Tabel <code>users</code></h3>
+<ul class="academic-list">
+<li><strong>Fungsi:</strong> Menyimpan kredensial autentikasi pengguna, identitas personal, dan poin loyalitas.</li>
+<li><strong>Primary Key:</strong> <code>id</code></li>
+</ul>
+<div class="table-container"><table class="academic-table">
+<thead><tr><th>Field Name</th><th>Data Type</th><th>Null / Default</th><th>Keterangan</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>BIGINT UNSIGNED</td><td>NOT NULL (PK)</td><td>Auto-increment identifier unik pengguna</td></tr>
+<tr><td><code>name</code></td><td>VARCHAR(191)</td><td>NOT NULL</td><td>Nama lengkap pengguna</td></tr>
+<tr><td><code>email</code></td><td>VARCHAR(191)</td><td>NOT NULL (UK)</td><td>Alamat surat elektronik unik</td></tr>
+<tr><td><code>phone</code></td><td>VARCHAR(20)</td><td>NULL</td><td>Nomor kontak telepon / handphone</td></tr>
+<tr><td><code>password</code></td><td>VARCHAR(255)</td><td>NOT NULL</td><td>Kredensial kata sandi (hash Bcrypt)</td></tr>
+<tr><td><code>loyalty_points</code></td><td>INT UNSIGNED</td><td>DEFAULT 0</td><td>Akumulasi saldo poin loyalitas pelanggan</td></tr>
+<tr><td><code>email_verified_at</code></td><td>TIMESTAMP</td><td>NULL</td><td>Stempel waktu verifikasi email</td></tr>
+<tr><td><code>created_at</code></td><td>TIMESTAMP</td><td>NULL</td><td>Waktu record dibuat</td></tr>
+<tr><td><code>updated_at</code></td><td>TIMESTAMP</td><td>NULL</td><td>Waktu record terakhir diperbarui</td></tr>
+</tbody></table></div>
+<hr class="page-break">
+<h3 class="subsection-title">2. Spesifikasi Tabel <code>bookings</code></h3>
+<ul class="academic-list">
+<li><strong>Fungsi:</strong> Menyimpan data transaksi induk reservasi janji temu layanan.</li>
+<li><strong>Primary Key:</strong> <code>id</code></li>
+<li><strong>Foreign Key:</strong> <code>customer_id</code> (ke <code>users.id</code>), <code>artist_id</code> (ke <code>nail_artists.id</code>)</li>
+</ul>
+<div class="table-container"><table class="academic-table">
+<thead><tr><th>Field Name</th><th>Data Type</th><th>Null / Default</th><th>Keterangan</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>BIGINT UNSIGNED</td><td>NOT NULL (PK)</td><td>Auto-increment identifier unik booking</td></tr>
+<tr><td><code>booking_code</code></td><td>VARCHAR(30)</td><td>NOT NULL (UK)</td><td>Kode reservasi unik format <code>BNyymmddNNN</code></td></tr>
+<tr><td><code>customer_id</code></td><td>BIGINT UNSIGNED</td><td>NOT NULL (FK)</td><td>Relasi ID pelanggan pemesan</td></tr>
+<tr><td><code>artist_id</code></td><td>BIGINT UNSIGNED</td><td>NOT NULL (FK)</td><td>Relasi ID teknisi yang ditugaskan</td></tr>
+<tr><td><code>booking_date</code></td><td>DATE</td><td>NOT NULL</td><td>Tanggal pengerjaan janji temu</td></tr>
+<tr><td><code>start_time</code></td><td>TIME</td><td>NOT NULL</td><td>Waktu mulai pengerjaan</td></tr>
+<tr><td><code>end_time</code></td><td>TIME</td><td>NOT NULL</td><td>Waktu estimasi selesai pengerjaan</td></tr>
+<tr><td><code>custom_design_photo</code></td><td>LONGTEXT</td><td>NULL</td><td>File/Base64 gambar desain acuan kuku</td></tr>
+<tr><td><code>design_notes</code></td><td>TEXT</td><td>NULL</td><td>Catatan kustomisasi spesifik pelanggan</td></tr>
+<tr><td><code>total_price</code></td><td>DECIMAL(12,0)</td><td>NOT NULL</td><td>Total nilai tagihan layanan</td></tr>
+<tr><td><code>dp_amount</code></td><td>DECIMAL(12,0)</td><td>NOT NULL</td><td>Nominal uang muka (30% dari total)</td></tr>
+<tr><td><code>status</code></td><td>ENUM</td><td>DEFAULT 'pending'</td><td>Status: <code>pending</code>, <code>confirmed</code>, <code>in_progress</code>, <code>completed</code>, <code>cancelled</code></td></tr>
+<tr><td><code>booking_source</code></td><td>VARCHAR(30)</td><td>DEFAULT 'WEB_ONLINE'</td><td>Kanal asal booking: <code>WEB_ONLINE</code> atau <code>WALK_IN_ADMIN</code></td></tr>
+<tr><td><code>is_walk_in</code></td><td>TINYINT(1)</td><td>DEFAULT 0</td><td>Penanda reservasi pelanggan langsung di studio</td></tr>
+<tr><td><code>artist_confirmation_status</code></td><td>VARCHAR(30)</td><td>DEFAULT 'pending'</td><td>Status konfirmasi kesiapan teknisi</td></tr>
+<tr><td><code>created_at</code></td><td>TIMESTAMP</td><td>NULL</td><td>Stempel waktu pembuatan transaksi</td></tr>
+<tr><td><code>updated_at</code></td><td>TIMESTAMP</td><td>NULL</td><td>Stempel waktu pembaruan</td></tr>
+</tbody></table></div>
+<hr class="page-break">
+<h3 class="subsection-title">3. Spesifikasi Tabel <code>payments</code></h3>
+<ul class="academic-list">
+<li><strong>Fungsi:</strong> Menyimpan transaksi bukti pembayaran uang muka (DP) dan riwayat validasinya.</li>
+<li><strong>Primary Key:</strong> <code>id</code></li>
+<li><strong>Foreign Key:</strong> <code>booking_id</code> (ke <code>bookings.id</code>), <code>verified_by</code> (ke <code>users.id</code>)</li>
+</ul>
+<div class="table-container"><table class="academic-table">
+<thead><tr><th>Field Name</th><th>Data Type</th><th>Null / Default</th><th>Keterangan</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>BIGINT UNSIGNED</td><td>NOT NULL (PK)</td><td>Auto-increment identifier pembayaran</td></tr>
+<tr><td><code>booking_id</code></td><td>BIGINT UNSIGNED</td><td>NOT NULL (FK)</td><td>Relasi ID transaksi reservasi</td></tr>
+<tr><td><code>payment_type</code></td><td>VARCHAR(20)</td><td>DEFAULT 'dp'</td><td>Tipe pembayaran (<code>dp</code> atau <code>pelunasan</code>)</td></tr>
+<tr><td><code>proof_file</code></td><td>LONGTEXT</td><td>NOT NULL</td><td>Path berkas atau Base64 bukti transfer</td></tr>
+<tr><td><code>amount</code></td><td>DECIMAL(12,0)</td><td>NOT NULL</td><td>Besaran nominal uang yang ditransfer</td></tr>
+<tr><td><code>status</code></td><td>ENUM</td><td>DEFAULT 'pending'</td><td>Status verifikasi: <code>pending</code>, <code>verified</code>, <code>rejected</code></td></tr>
+<tr><td><code>rejection_reason</code></td><td>TEXT</td><td>NULL</td><td>Catatan alasan penolakan bukti transfer</td></tr>
+<tr><td><code>verified_at</code></td><td>TIMESTAMP</td><td>NULL</td><td>Waktu pembayaran diverifikasi</td></tr>
+<tr><td><code>verified_by</code></td><td>BIGINT UNSIGNED</td><td>NULL (FK)</td><td>ID Admin yang menyetujui/menolak</td></tr>
+<tr><td><code>created_at</code></td><td>TIMESTAMP</td><td>NULL</td><td>Waktu pengunggahan resi pembayaran</td></tr>
+<tr><td><code>updated_at</code></td><td>TIMESTAMP</td><td>NULL</td><td>Waktu pembaruan status pembayaran</td></tr>
+</tbody></table></div>
+<hr class="page-break">
+<h3 class="subsection-title">4. Spesifikasi Tabel <code>fcm_tokens</code></h3>
+<ul class="academic-list">
+<li><strong>Fungsi:</strong> Menyimpan token pendaftaran browser untuk transmisi Google Firebase Cloud Messaging (FCM).</li>
+<li><strong>Primary Key:</strong> <code>id</code></li>
+<li><strong>Foreign Key:</strong> <code>user_id</code> (ke <code>users.id</code>)</li>
+</ul>
+<div class="table-container"><table class="academic-table">
+<thead><tr><th>Field Name</th><th>Data Type</th><th>Null / Default</th><th>Keterangan</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>BIGINT UNSIGNED</td><td>NOT NULL (PK)</td><td>Auto-increment identifier token</td></tr>
+<tr><td><code>user_id</code></td><td>BIGINT UNSIGNED</td><td>NOT NULL (FK)</td><td>Relasi ID pengguna pemilik peramban</td></tr>
+<tr><td><code>token</code></td><td>VARCHAR(255)</td><td>NOT NULL (UK)</td><td>Registration token unik dari Google FCM</td></tr>
+<tr><td><code>device_type</code></td><td>VARCHAR(50)</td><td>NULL</td><td>Informasi perangkat/browser (Chrome, Edge, dll)</td></tr>
+<tr><td><code>created_at</code></td><td>TIMESTAMP</td><td>NULL</td><td>Stempel waktu pendaftaran token</td></tr>
+<tr><td><code>updated_at</code></td><td>TIMESTAMP</td><td>NULL</td><td>Waktu pembaruan</td></tr>
+</tbody></table></div>
+<hr class="page-break">
+<h2 class="section-title">Lampiran 9: Perancangan Antarmuka Sistem & WND</h2>
+<h3 class="subsection-title">Windows Navigation Diagram (WND) - Modul Pelanggan & Admin</h3>
+<div class="mermaid">
+flowchart TD
+    subgraph WND_PUBLIC["Area Publik & Pelanggan"]
+        W1["Home (/)] --> W2["Katalog Layanan (/services)"]
+        W1 --> W3["Tentang Kami & Galeri (/portfolio)"]
+        W1 --> W4["Halaman Login (/login)"]
+        W1 --> W5["Halaman Registrasi (/register)"]
+        W4 --> W6["Dashboard Pelanggan (/dashboard)"]
+        W6 --> W7["Wizard Reservasi (/booking)"]
+        W7 --> W8["Unggah Bukti DP (/my-bookings/{id}/pay)"]
+        W6 --> W9["Riwayat Janji Temu (/my-bookings)"]
+        W9 --> W10["Beri Rating & Review (/reviews/create)"]
+    end
+
+    subgraph WND_ADMIN["Area Panel Admin"]
+        A1["Login Admin (/login)"] --> A2["Dashboard Admin (/admin/dashboard)"]
+        A2 --> A3["Kelola Layanan (/admin/services)"]
+        A2 --> A4["Kelola Kategori (/admin/categories)"]
+        A2 --> A5["Shift & Cuti Artist (/admin/artists)"]
+        A2 --> A6["Verifikasi Pembayaran (/admin/payments)"]
+        A2 --> A7["Papan Monitoring Booking (/admin/bookings)"]
+        A2 --> A8["Input Walk-In (/admin/walk-in)"]
+        A2 --> A9["Laporan Finansial (/admin/reports)"]
+    end
+
+    subgraph WND_ARTIST["Area Panel Teknisi"]
+        AR1["Dashboard Artist (/artist/dashboard)"] --> AR2["Agenda Janji Temu Harian"]
+        AR2 --> AR3["Mulai Pengerjaan (Start)"]
+        AR3 --> AR4["Selesaikan Layanan (Complete)"]
+    end
+</div>
+<hr class="page-break">
+<h2 class="section-title">Lampiran 10: Transkrip Wawancara Pemilik Usaha</h2>
+<ul class="academic-list">
+<li><strong>Narasumber:</strong> Pengelola & Pemilik Utama Nail Glam Studio (Booknail)</li>
+<li><strong>Pewawancara:</strong> Tim Peneliti Skripsi FTI UNTAR</li>
+<li><strong>Lokasi & Tanggal:</strong> Studio Nail Glam Studio, 26 Juli 2025</li>
+</ul>
+<div class="table-container"><table class="academic-table">
+<thead><tr><th>No</th><th>Pertanyaan Wawancara</th><th>Transkrip Jawaban Narasumber</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><em>Bagaimana gambaran umum operasional dan layanan utama yang disediakan di Nail Glam Studio saat ini?</em></td><td>"Studio kami berfokus pada layanan kecantikan kuku, terutama <em>nail art</em> lukis tangan (<em>custom design</em>), pemasangan sambung kuku (<em>nail extension</em>), serta perawatan dasar tangan dan kaki (<em>manicure & pedicure</em>). Sebagian besar pelanggan kami adalah wanita muda dan wanita karier yang membutuhkan pengerjaan rapi dan tepat waktu."</td></tr>
+<tr><td>2</td><td><em>Bagaimana alur pemesanan janji temu yang selama ini berjalan sebelum ada sistem web?</em></td><td>"Sebelumnya pemesanan dilakukan secara manual melalui pesan WhatsApp dan DM Instagram. Pelanggan menanyakan jadwal kosong, staf kami harus mengecek buku catatan jadwal manual, lalu bolak-balik mencocokkan jam kerja teknisi yang masuk hari itu."</td></tr>
+<tr><td>3</td><td><em>Kendala operasional terbesar apa yang paling sering muncul dari sistem manual tersebut?</em></td><td>"Masalah paling utama adalah <strong>bentrok jadwal (<em>double booking</em>)</strong>. Saat studio sedang ramai, staf kasir kami kerap mencatat dua pelanggan pada teknisi dan jam yang sama. Selain itu, calon pelanggan sering mengeluh karena respons chat lambat saat jam sibuk. Masalah lain adalah pelanggan yang datang langsung (<em>walk-in</em>) tidak tahu apakah meja kerja sedang penuh atau tidak."</td></tr>
+<tr><td>4</td><td><em>Bagaimana dengan sistem pembayaran uang muka (DP) selama ini?</em></td><td>"Kami mewajibkan uang muka (DP) sekitar 30% untuk mengunci jadwal. Namun konfirmasi bukti transfer via WhatsApp sering kali tertumpuk pesan lain, sehingga kasir kesulitan saat mencocokkan mutasi rekening."</td></tr>
+<tr><td>5</td><td><em>Apa harapan ibu terhadap pengembangan sistem web Booknail ini?</em></td><td>"Kami sangat membutuhkan website yang bisa menampilkan slot jam kosong secara otomatis berdasarkan jenis perawatan yang dipilih. Pelanggan bisa langsung memilih teknisi favorit mereka, mengunggah foto desain kuku yang mereka mau, dan mengunggah bukti DP. Kami juga ingin ada notifikasi otomatis ke peramban tanpa bergantung pada pengiriman WhatsApp manual."</td></tr>
+</tbody></table></div>
+<hr class="page-break">
+<h2 class="section-title">Lampiran 11: Hasil Pengujian UAT (User Acceptance Test)</h2>
+<h3 class="subsection-title">1. Pengujian UAT Skenario Admin</h3>
+<div class="table-container"><table class="academic-table">
+<thead><tr><th>No</th><th>Skenario Pengujian</th><th>Hasil yang Diharapkan</th><th>Status Evaluasi</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Admin melakukan autentikasi login dengan kredensial sah.</td><td>Sistem memvalidasi akun dan mengarahkan ke dashboard utama admin.</td><td><strong>VALID</strong></td></tr>
+<tr><td>2</td><td>Menambah data layanan baru beserta kategori, harga, durasi, dan foto.</td><td>Data layanan tersimpan di basis data dan langsung tampil pada katalog web.</td><td><strong>VALID</strong></td></tr>
+<tr><td>3</td><td>Mengatur jam shift mingguan dan menandai tanggal libur teknisi.</td><td>Slot ketersediaan booking teknisi otomatis tertutup pada tanggal libur tersebut.</td><td><strong>VALID</strong></td></tr>
+<tr><td>4</td><td>Meninjau bukti transfer DP dan menekan tombol <em>Approve</em>.</td><td>Status payment menjadi <em>verified</em>, booking menjadi <em>confirmed</em>, dan notifikasi FCM terkirim.</td><td><strong>VALID</strong></td></tr>
+<tr><td>5</td><td>Memasukkan reservasi pelanggan <em>walk-in</em> langsung dari panel kasir.</td><td>Transaksi tersimpan dengan status <em>confirmed</em> dan slot teknisi langsung terkunci.</td><td><strong>VALID</strong></td></tr>
+<tr><td>6</td><td>Memfilter data transaksi dan mengekspor laporan bulanan.</td><td>Sistem menghasilkan berkas rekapitulasi laporan yang akurat.</td><td><strong>VALID</strong></td></tr>
+</tbody></table></div>
+<hr class="page-break">
+<h3 class="subsection-title">2. Pengujian UAT Skenario Customer</h3>
+<div class="table-container"><table class="academic-table">
+<thead><tr><th>No</th><th>Skenario Pengujian</th><th>Hasil yang Diharapkan</th><th>Status Evaluasi</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Registrasi akun baru dengan mengisi nama, email, nomor HP, dan kata sandi.</td><td>Akun tersimpan di tabel <code>users</code> dan otomatis diarahkan ke halaman login.</td><td><strong>VALID</strong></td></tr>
+<tr><td>2</td><td>Menjelajahi katalog layanan dan memilih varian <em>treatment</em>.</td><td>Durasi dan total biaya terkalkulasi secara tepat pada keranjang pemesanan.</td><td><strong>VALID</strong></td></tr>
+<tr><td>3</td><td>Memilih tanggal dan teknisi untuk melihat ketersediaan slot jam.</td><td>Hanya jam kerja teknisi yang kosong yang dapat diklik (bebas bentrok).</td><td><strong>VALID</strong></td></tr>
+<tr><td>4</td><td>Mengunggah gambar acuan desain kuku kustom dan catatan preferensi.</td><td>Pratinjau gambar tampil seketika dan tersimpan pada detail transaksi.</td><td><strong>VALID</strong></td></tr>
+<tr><td>5</td><td>Mengunggah berkas gambar resi transfer uang muka (DP).</td><td>Berkas berhasil diunggah dan status berubah menjadi <em>Menunggu Verifikasi</em>.</td><td><strong>VALID</strong></td></tr>
+<tr><td>6</td><td>Menerima notifikasi browser saat Admin menyetujui pembayaran DP.</td><td>Web push notification Firebase (FCM) muncul secara instan di peramban.</td><td><strong>VALID</strong></td></tr>
+<tr><td>7</td><td>Mengisi rating bintang dan ulasan ulasan pada booking yang telah <em>Completed</em>.</td><td>Ulasan tersimpan dan nilai rerata rating teknisi terhitung secara otomatis.</td><td><strong>VALID</strong></td></tr>
+</tbody></table></div>
+<hr class="page-break">
+<h2 class="section-title">Lampiran 12: Class Diagram Sistem (PlantUML Code)</h2>
+<p>Berikut adalah definisi struktur kelas model perangkat lunak Booknail yang direpresentasikan menggunakan kode PlantUML:</p>
+<div class="code-container"><div class="code-title">PlantUML Class Diagram</div><pre>@startuml
+skinparam classAttributeIconSize 0
+skinparam monochrome false
+skinparam roundcorner 10
+skinparam class {
+    BackgroundColor White
+    ArrowColor #B76E79
+    BorderColor #B76E79
+}
+
+class User {
+    +BigInteger id
+    +String name
+    +String email
+    +String phone
+    +String password
+    +Integer loyalty_points
+    +Timestamp email_verified_at
+    +Timestamp created_at
+    +Timestamp updated_at
+    +nailArtist(): HasOne
+    +bookings(): HasMany
+    +reviews(): HasMany
+    +fcmTokens(): HasMany
+    +paymentsVerified(): HasMany
+    +hasRole(role: String): Boolean
+}
+
+class NailArtist {
+    +BigInteger id
+    +BigInteger user_id
+    +String bio
+    +String photo
+    +Boolean is_active
+    +user(): BelongsTo
+    +schedules(): HasMany
+    +leaves(): HasMany
+    +bookings(): HasMany
+    +reviews(): HasMany
+    +getAverageRating(): Float
+    +getReviewCount(): Integer
+}
+
+class ArtistSchedule {
+    +BigInteger id
+    +BigInteger artist_id
+    +Integer day_of_week
+    +Time start_time
+    +Time end_time
+    +Boolean is_off
+    +artist(): BelongsTo
+    +getDayName(): String
+}
+
+class ArtistLeave {
+    +BigInteger id
+    +BigInteger artist_id
+    +Date leave_date
+    +String reason
+    +artist(): BelongsTo
+}
+
+class Category {
+    +BigInteger id
+    +String name
+    +String slug
+    +String icon
+    +Boolean is_active
+    +services(): HasMany
+}
+
+class Service {
+    +BigInteger id
+    +BigInteger category_id
+    +String name
+    +String slug
+    +Decimal price
+    +Integer duration_minutes
+    +String description
+    +String image
+    +Boolean is_active
+    +category(): BelongsTo
+    +bookingDetails(): HasMany
+    +getFormattedPrice(): String
+}
+
+class Booking {
+    +BigInteger id
+    +String booking_code
+    +BigInteger customer_id
+    +BigInteger artist_id
+    +Date booking_date
+    +Time start_time
+    +Time end_time
+    +String custom_design_photo
+    +String design_notes
+    +Decimal total_price
+    +Decimal dp_amount
+    +String status
+    +String booking_source
+    +Boolean is_walk_in
+    +String artist_confirmation_status
+    +Timestamp created_at
+    +customer(): BelongsTo
+    +artist(): BelongsTo
+    +details(): HasMany
+    +payment(): HasOne
+    +review(): HasOne
+    +generateBookingCode(): String
+}
+
+class BookingDetail {
+    +BigInteger id
+    +BigInteger booking_id
+    +BigInteger service_id
+    +Decimal price
+    +Integer duration_minutes
+    +booking(): BelongsTo
+    +service(): BelongsTo
+}
+
+class Payment {
+    +BigInteger id
+    +BigInteger booking_id
+    +String payment_type
+    +String proof_file
+    +Decimal amount
+    +String status
+    +String rejection_reason
+    +Timestamp verified_at
+    +BigInteger verified_by
+    +booking(): BelongsTo
+    +verifier(): BelongsTo
+}
+
+class Review {
+    +BigInteger id
+    +BigInteger booking_id
+    +BigInteger customer_id
+    +BigInteger artist_id
+    +Integer rating
+    +String comment
+    +String photo
+    +booking(): BelongsTo
+    +customer(): BelongsTo
+    +artist(): BelongsTo
+}
+
+class FcmToken {
+    +BigInteger id
+    +BigInteger user_id
+    +String token
+    +String device_type
+    +user(): BelongsTo
+}
+
+class SlotAvailabilityService {
+    +getAvailableSlots(date: Date, artist_id: BigInteger, duration: Integer): Array
+    +isSlotAvailable(date: Date, artist_id: BigInteger, start: Time, end: Time): Boolean
+}
+
+class FcmNotificationService {
+    +sendPush(user_id: BigInteger, title: String, body: String, url: String): Boolean
+    +sendBroadcastToRole(role: String, title: String, body: String): Boolean
+}
+
+' Relasi Antar Kelas
+User "1" -- "0..1" NailArtist : has one &gt;
+User "1" -- "0..*" Booking : places &gt;
+User "1" -- "0..*" Review : writes &gt;
+User "1" -- "0..*" Payment : verifies &gt;
+User "1" -- "0..*" FcmToken : registers &gt;
+
+NailArtist "1" -- "0..*" ArtistSchedule : owns &gt;
+NailArtist "1" -- "0..*" ArtistLeave : files &gt;
+NailArtist "1" -- "0..*" Booking : services &gt;
+NailArtist "1" -- "0..*" Review : receives &gt;
+
+Category "1" -- "0..*" Service : classifies &gt;
+
+Booking "1" -- "1..*" BookingDetail : includes &gt;
+Booking "1" -- "0..1" Payment : requires &gt;
+Booking "1" -- "0..1" Review : has &gt;
+
+BookingDetail "0..*" -- "1" Service : references &gt;
+
+Booking ..&gt; SlotAvailabilityService : validates with
+Payment ..&gt; FcmNotificationService : triggers
+@enduml</pre></div>
+
+</body>
+</html>

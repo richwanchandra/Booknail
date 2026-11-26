@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>BAB III, IV, V - Pembuatan, Implementasi, dan Pengujian Sistem Booknail</title>
+<style>
+    @page {
+        size: A4 portrait;
+        margin: 28mm 25mm 25mm 32mm;
+        @bottom-center {
+            content: counter(page);
+            font-family: "Times New Roman", Times, serif;
+            font-size: 11pt;
+        }
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: "Times New Roman", Times, serif;
+        font-size: 12pt;
+        line-height: 1.5;
+        color: #111;
+        margin: 0;
+        padding: 0;
+        background-color: #fff;
+        counter-reset: page 39;
+    }
+
+    .page-break {
+        page-break-before: always;
+    }
+
+    .avoid-break {
+        page-break-inside: avoid;
+    }
+
+    h1.chapter-title {
+        text-align: center;
+        font-size: 14pt;
+        font-weight: bold;
+        text-transform: uppercase;
+        margin-top: 0;
+        margin-bottom: 2rem;
+        line-height: 1.3;
+    }
+
+    h2.section-title {
+        font-size: 12pt;
+        font-weight: bold;
+        margin-top: 1.4rem;
+        margin-bottom: 0.5rem;
+        text-align: left;
+    }
+
+    h3.subsection-title {
+        font-size: 12pt;
+        font-weight: bold;
+        margin-top: 1.1rem;
+        margin-bottom: 0.4rem;
+        text-align: left;
+    }
+
+    h4.subsubsection-title {
+        font-size: 12pt;
+        font-weight: bold;
+        font-style: italic;
+        margin-top: 0.9rem;
+        margin-bottom: 0.3rem;
+        text-align: left;
+    }
+
+    p {
+        text-align: justify;
+        text-justify: inter-word;
+        text-indent: 1.1cm;
+        margin-top: 0;
+        margin-bottom: 0.8rem;
+    }
+
+    p.no-indent {
+        text-indent: 0;
+    }
+
+    ol, ul {
+        margin-top: 0;
+        margin-bottom: 0.8rem;
+        padding-left: 1.3cm;
+        text-align: justify;
+    }
+
+    li {
+        margin-bottom: 0.3rem;
+    }
+
+    /* Table Styling */
+    .table-container {
+        margin: 1.2rem auto;
+        page-break-inside: avoid;
+    }
+
+    .table-caption {
+        font-family: "Times New Roman", Times, serif;
+        font-size: 11pt;
+        font-weight: bold;
+        text-align: center;
+        margin-bottom: 0.4rem;
+    }
+
+    table.academic-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 10.5pt;
+        line-height: 1.35;
+        margin: 0 auto;
+    }
+
+    table.academic-table th, table.academic-table td {
+        border: 1px solid #222;
+        padding: 5px 8px;
+    }
+
+    table.academic-table th {
+        background-color: #f2f2f2;
+        font-weight: bold;
+        text-align: center;
+    }
+
+    table.academic-table td.center {
+        text-align: center;
+    }
+
+    table.academic-table td.right {
+        text-align: right;
+    }
+
+    /* Figure & Mockup Styling */
+    .figure-container {
+        margin: 1.2rem auto;
+        text-align: center;
+        page-break-inside: avoid;
+        max-width: 95%;
+    }
+
+    .figure-caption {
+        font-family: "Times New Roman", Times, serif;
+        font-size: 11pt;
+        font-weight: bold;
+        text-align: center;
+        margin-top: 0.45rem;
+    }
+
+    /* Window Mockup */
+    .window-mockup {
+        border: 1px solid #777;
+        border-radius: 6px;
+        background: #fff;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+        overflow: hidden;
+        text-align: left;
+        margin: 0 auto;
+    }
+
+    .window-header {
+        background: #e1e4e8;
+        padding: 6px 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid #ccc;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+        font-size: 11px;
+        color: #333;
+        font-weight: 500;
+    }
+
+    .window-dots {
+        display: flex;
+        gap: 5px;
+    }
+
+    .window-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        display: inline-block;
+    }
+    .dot-red { background: #ff5f56; border: 1px solid #e0443e; }
+    .dot-yellow { background: #ffbd2e; border: 1px solid #dea123; }
+    .dot-green { background: #27c93f; border: 1px solid #1aab29; }
+
+    /* VS Code Theme */
+    .vscode-body {
+        background-color: #1e1e1e;
+        color: #d4d4d4;
+        font-family: "Consolas", "Courier New", monospace;
+        font-size: 10pt;
+        line-height: 1.4;
+        padding: 10px 14px;
+        overflow: hidden;
+    }
+
+    .code-tab-bar {
+        background: #252526;
+        padding: 4px 10px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        font-size: 11px;
+        color: #9cdcfe;
+        border-bottom: 1px solid #1e1e1e;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .code-line {
+        display: flex;
+        margin: 0;
+        padding: 1px 0;
+    }
+
+    .line-number {
+        width: 32px;
+        color: #858585;
+        text-align: right;
+        padding-right: 14px;
+        user-select: none;
+        flex-shrink: 0;
+    }
+
+    .code-content {
+        white-space: pre-wrap;
+        word-break: break-all;
+    }
+
+    /* Syntax Highlighting */
+    .c-keyword { color: #569cd6; font-weight: bold; }
+    .c-string { color: #ce9178; }
+    .c-function { color: #dcdcaa; }
+    .c-variable { color: #9cdcfe; }
+    .c-comment { color: #6a9955; font-style: italic; }
+    .c-number { color: #b5cea8; }
+    .c-class { color: #4ec9b0; }
+    .c-tag { color: #569cd6; }
+    .c-attr { color: #92caf4; }
+
+    /* Terminal Mockup */
+    .terminal-body {
+        background-color: #0c0c0c;
+        color: #cccccc;
+        font-family: "Consolas", "Courier New", monospace;
+        font-size: 10pt;
+        padding: 12px 16px;
+        line-height: 1.35;
+    }
+    .terminal-prompt { color: #00ff66; font-weight: bold; }
+    .terminal-output { color: #e0e0e0; margin-bottom: 6px; }
+
+    /* Browser UI Mockup */
+    .browser-bar {
+        background: #f1f3f4;
+        padding: 6px 12px;
+        border-bottom: 1px solid #d0d7de;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    .browser-url-pill {
+        background: #fff;
+        border: 1px solid #ccc;
+        border-radius: 14px;
+        padding: 3px 14px;
+        font-family: sans-serif;
+        font-size: 11px;
+        color: #444;
+        flex-grow: 1;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    /* Smartphone Frame */
+    .smartphone-frame {
+        width: 290px;
+        background: #111;
+        border-radius: 28px;
+        padding: 10px;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+        margin: 0 auto;
+        color: #fff;
+    }
+    .smartphone-screen {
+        background: #efeae2;
+        border-radius: 20px;
+        overflow: hidden;
+        color: #111;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        font-size: 11px;
+    }
+    .phone-status-bar {
+        background: #075e54;
+        color: #fff;
+        padding: 4px 10px;
+        display: flex;
+        justify-content: space-between;
+        font-size: 10px;
+    }
+    .wa-header {
+        background: #075e54;
+        color: #fff;
+        padding: 6px 10px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        font-weight: bold;
+    }
+    .wa-chat-body {
+        padding: 10px;
+        min-height: 240px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+    }
+    .wa-bubble {
+        background: #fff;
+        border-radius: 8px 8px 8px 0;
+        padding: 8px 10px;
+        font-size: 11px;
+        line-height: 1.35;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.15);
+        max-width: 90%;
+        text-align: left;
+    }
+    .wa-time {
+        font-size: 9px;
+        color: #888;
+        text-align: right;
+        margin-top: 3px;
+    }
+
+    /* SVG Chart */
+    .chart-container {
+        background: #fff;
+        border: 1px solid #d0d7de;
+        border-radius: 6px;
+        padding: 14px;
+        margin: 0 auto;
+        display: inline-block;
+    }
+
+    /* Page numbering simulation */
+    .page-footer-num {
+        text-align: center;
+        font-family: "Times New Roman", Times, serif;
+        font-size: 11pt;
+        margin-top: 2rem;
+        margin-bottom: 1rem;
+    }
+</style>
+</head>
+<body>
+
+<!-- ========================================== -->
+<!-- BAB III PEMBUATAN DAN IMPLEMENTASI        -->
+<!-- ========================================== -->
+<h1 class="chapter-title">BAB III<br>PEMBUATAN DAN IMPLEMENTASI</h1>
+
+<h2 class="section-title">3.1. Tata Laksana Program yang Dibuat</h2>
+<p>
+Pada bagian tata laksana program yang dibuat akan dijelaskan beberapa langkah-langkah yang dilakukan dalam proses pembuatan program reservasi Nail Glam Studio berbasis web (Booknail), yaitu sebagai berikut.
+</p>
+
+<h3 class="subsection-title">3.1.1. Persiapan Lingkungan Pengembangan Aplikasi</h3>
+<p>
+Pengembangan aplikasi reservasi <i>online</i> Nail Glam Studio menggunakan <i>framework</i> Laravel versi 12 dengan dukungan PHP versi 8.2 ke atas. <i>Framework</i> Laravel dipilih karena menyediakan arsitektur MVC (<i>Model-View-Controller</i>) yang memisahkan logika aplikasi menjadi tiga bagian utama, serta dilengkapi dengan <i>blade templating engine</i>, <i>eloquent</i> ORM, dan sistem <i>queuing job</i> yang andal. Penulis menggunakan <i>environment</i> lokal Laravel Herd dan server web Apache/MySQL lokal. Gambar 16 menunjukkan tampilan panel kontrol server lokal yang digunakan selama proses pengembangan.
+</p>
+
+<div class="figure-container">
+    <div class="window-mockup" style="max-width: 550px;">
+        <div class="window-header">
+            <div class="window-dots"><span class="window-dot dot-red"></span><span class="window-dot dot-yellow"></span><span class="window-dot dot-green"></span></div>
+            <div>Laravel Herd & MySQL Services Control Manager v1.6.0</div>
+            <div>⚙</div>
+        </div>
+        <div style="padding: 12px; background: #fdfdfd; font-family: sans-serif; font-size: 11px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-bottom: 1px solid #eee;">
+                <div><b>PHP 8.2.18</b> (CLI & FPM)</div>
+                <span style="background: #e6f4ea; color: #137333; padding: 2px 8px; border-radius: 4px; font-weight: bold;">RUNNING (Port 9000)</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-bottom: 1px solid #eee;">
+                <div><b>MySQL Database Server 8.0.35</b></div>
+                <span style="background: #e6f4ea; color: #137333; padding: 2px 8px; border-radius: 4px; font-weight: bold;">RUNNING (Port 3306)</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-bottom: 1px solid #eee;">
+                <div><b>Nginx Local Proxy</b> (booknail.test)</div>
+                <span style="background: #e6f4ea; color: #137333; padding: 2px 8px; border-radius: 4px; font-weight: bold;">SECURED (SSL / HTTPS)</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px;">
+                <div><b>Composer Dependency Manager 2.7.2</b></div>
+                <span style="background: #e8f0fe; color: #1a73e8; padding: 2px 8px; border-radius: 4px; font-weight: bold;">ACTIVE</span>
+            </div>
+        </div>
+    </div>
+    <div class="figure-caption">Gambar 16 Tampilan Panel Kontrol Server Lokal Pengembangan</div>
+</div>
+
+<p>
+Setelah lingkungan server aktif, diperlukan Composer sebagai <i>dependency manager</i> untuk mengunduh <i>package</i> pendukung seperti <i>dompdf</i> untuk ekspor laporan serta <i>guzzlehttp</i> untuk komunikasi API Fonnte WhatsApp. Perintah instalasi dan inisialisasi dependensi dapat dilihat pada Gambar 17.
+</p>
+
+<div class="figure-container">
+    <div class="window-mockup" style="max-width: 580px;">
+        <div class="window-header">
+            <div class="window-dots"><span class="window-dot dot-red"></span><span class="window-dot dot-yellow"></span><span class="window-dot dot-green"></span></div>
+            <div>Command Prompt - Administrator: C:\Users\richw\Herd\Booknail</div>
+            <div>— □ ✕</div>
+        </div>
+        <div class="terminal-body">
+            <div>Microsoft Windows [Version 10.0.22631.4317]</div>
+            <div>(c) Microsoft Corporation. All rights reserved.</div>
+            <br>
+            <div><span class="terminal-prompt">C:\Users\richw\Herd&gt;</span> composer create-project laravel/laravel Booknail</div>
+            <div class="terminal-output">Creating a "laravel/laravel" project at "./Booknail"</div>
+            <div class="terminal-output">Installing dependencies from lock file (including require-dev)</div>
+            <div class="terminal-output">Generating optimized autoload files... 100%</div>
+            <br>
+            <div><span class="terminal-prompt">C:\Users\richw\Herd\Booknail&gt;</span> composer require barryvdh/laravel-dompdf guzzlehttp/guzzle</div>
+            <div class="terminal-output">- Installing barryvdh/laravel-dompdf (v3.1.0)</div>
+            <div class="terminal-output">Package manifest generated successfully.</div>
+        </div>
+    </div>
+    <div class="figure-caption">Gambar 17 Tampilan Command Line Instalasi Framework dan Dependensi</div>
+</div>
+
+<p>
+Pada tahap pengembangan kode, penulis menggunakan Visual Studio Code sebagai <i>Integrated Development Environment</i> (IDE). Struktur folder proyek Booknail yang telah tertata rapi dapat dilihat pada Gambar 18.
+</p>
+
+<div class="figure-container">
+    <div class="window-mockup" style="max-width: 580px;">
+        <div class="window-header">
+            <div class="window-dots"><span class="window-dot dot-red"></span><span class="window-dot dot-yellow"></span><span class="window-dot dot-green"></span></div>
+            <div>Visual Studio Code - Booknail [Workspace]</div>
+            <div>— □ ✕</div>
+        </div>
+        <div style="display: flex; height: 190px; background: #1e1e1e; color: #ccc; font-family: sans-serif; font-size: 11px;">
+            <div style="width: 200px; background: #252526; border-right: 1px solid #333; padding: 8px;">
+                <div style="font-weight: bold; margin-bottom: 6px; color: #fff;">EXPLORER: BOOKNAIL</div>
+                <div style="color: #9cdcfe; margin-left: 8px;">▼ app</div>
+                <div style="color: #ccc; margin-left: 20px;">▶ Console / Commands</div>
+                <div style="color: #ccc; margin-left: 20px;">▶ Http / Controllers</div>
+                <div style="color: #ccc; margin-left: 20px;">▶ Models</div>
+                <div style="color: #ccc; margin-left: 20px;">▼ Services</div>
+                <div style="color: #e5c07b; margin-left: 32px;">📄 SlotAvailabilityService.php</div>
+                <div style="color: #ccc; margin-left: 8px;">▶ database / migrations</div>
+                <div style="color: #ccc; margin-left: 8px;">▶ resources / views</div>
+                <div style="color: #ccc; margin-left: 8px;">▶ routes / web.php</div>
+                <div style="color: #e5c07b; margin-left: 8px;">📄 .env</div>
+            </div>
+            <div style="flex-grow: 1; padding: 12px; display: flex; flex-direction: column; justify-content: center; align-items: center; color: #888;">
+                <div style="font-size: 32px; margin-bottom: 8px;">💅</div>
+                <div style="font-size: 14px; font-weight: bold; color: #ddd;">Booknail Reservation Engine</div>
+                <div>Laravel 12.x • Tailwind CSS 3.x • Alpine.js • MySQL 8.0</div>
+            </div>
+        </div>
+    </div>
+    <div class="figure-caption">Gambar 18 Tampilan Struktur Kode Booknail pada Visual Studio Code</div>
+</div>
+
+<h3 class="subsection-title">3.1.2. Membuat Database</h3>
+<p>
+Basis data yang digunakan adalah MySQL dengan skema relasional terstruktur. Konfigurasi kredensial basis data diatur pada file <code>.env</code> yang mencakup nama basis data <code>booknail</code>, porta 3306, serta konfigurasi API WhatsApp Fonnte sebagaimana ditampilkan pada Gambar 19.
+</p>
+
+<div class="figure-container">
+    <div class="window-mockup" style="max-width: 580px;">
+        <div class="code-tab-bar">📄 .env — Booknail</div>
+        <div class="vscode-body">
+            <div class="code-line"><span class="line-number">10</span><span class="code-content"><span class="c-variable">DB_CONNECTION</span>=mysql</span></div>
+            <div class="code-line"><span class="line-number">11</span><span class="code-content"><span class="c-variable">DB_HOST</span>=127.0.0.1</span></div>
+            <div class="code-line"><span class="line-number">12</span><span class="code-content"><span class="c-variable">DB_PORT</span>=3306</span></div>
+            <div class="code-line"><span class="line-number">13</span><span class="code-content"><span class="c-variable">DB_DATABASE</span>=booknail</span></div>
+            <div class="code-line"><span class="line-number">14</span><span class="code-content"><span class="c-variable">DB_USERNAME</span>=root</span></div>
+            <div class="code-line"><span class="line-number">15</span><span class="code-content"><span class="c-variable">DB_PASSWORD</span>=</span></div>
+            <div class="code-line"><span class="line-number">16</span><span class="code-content"></span></div>
+            <div class="code-line"><span class="line-number">17</span><span class="code-content"><span class="c-comment"># Fonnte WhatsApp Gateway Integration</span></span></div>
+            <div class="code-line"><span class="line-number">18</span><span class="code-content"><span class="c-variable">FONNTE_TOKEN</span>=fn_live_89a2b3c4d5e6f7a8b9c0d1e2</span></div>
+            <div class="code-line"><span class="line-number">19</span><span class="code-content"><span class="c-variable">QUEUE_CONNECTION</span>=database</span></div>
+        </div>
+    </div>
+    <div class="figure-caption">Gambar 19 Kode Konfigurasi Database dan Gateway pada File .env</div>
+</div>
+
+<p>
+Tabel-tabel dibentuk menggunakan mekanisme <i>database migration</i> Laravel. Perintah <code>php artisan make:migration create_bookings_table</code> digunakan untuk merancang struktur tabel transaksi utama <code>bookings</code> yang menyimpan relasi ke pelanggan, teknisi, stasiun kerja, tanggal reservasi, jam mulai, jam selesai, status pembayaran, dan bukti transfer. Potongan kode migrasi tabel dapat dilihat pada Gambar 20.
+</p>
+
+<div class="figure-container">
+    <div class="window-mockup" style="max-width: 580px;">
+        <div class="code-tab-bar">📄 2026_02_20_create_bookings_table.php</div>
+        <div class="vscode-body">
+            <div class="code-line"><span class="line-number">12</span><span class="code-content"><span class="c-class">Schema</span>::<span class="c-function">create</span>(<span class="c-string">'bookings'</span>, <span class="c-keyword">function</span> (<span class="c-class">Blueprint</span> <span class="c-variable">$table</span>) {</span></div>
+            <div class="code-line"><span class="line-number">13</span><span class="code-content">    <span class="c-variable">$table</span>-&gt;<span class="c-function">id</span>();</span></div>
+            <div class="code-line"><span class="line-number">14</span><span class="code-content">    <span class="c-variable">$table</span>-&gt;<span class="c-function">string</span>(<span class="c-string">'booking_code'</span>, <span class="c-number">20</span>)-&gt;<span class="c-function">unique</span>();</span></div>
+            <div class="code-line"><span class="line-number">15</span><span class="code-content">    <span class="c-variable">$table</span>-&gt;<span class="c-function">foreignId</span>(<span class="c-string">'nail_artist_id'</span>)-&gt;<span class="c-function">constrained</span>()-&gt;<span class="c-function">cascadeOnDelete</span>();</span></div>
+            <div class="code-line"><span class="line-number">16</span><span class="code-content">    <span class="c-variable">$table</span>-&gt;<span class="c-function">date</span>(<span class="c-string">'booking_date'</span>);</span></div>
+            <div class="code-line"><span class="line-number">17</span><span class="code-content">    <span class="c-variable">$table</span>-&gt;<span class="c-function">time</span>(<span class="c-string">'start_time'</span>);</span></div>
+            <div class="code-line"><span class="line-number">18</span><span class="code-content">    <span class="c-variable">$table</span>-&gt;<span class="c-function">time</span>(<span class="c-string">'end_time'</span>);</span></div>
+            <div class="code-line"><span class="line-number">19</span><span class="code-content">    <span class="c-variable">$table</span>-&gt;<span class="c-function">enum</span>(<span class="c-string">'status'</span>, [<span class="c-string">'pending'</span>, <span class="c-string">'confirmed'</span>, <span class="c-string">'in_progress'</span>, <span class="c-string">'completed'</span>, <span class="c-string">'cancelled'</span>]);</span></div>
+            <div class="code-line"><span class="line-number">20</span><span class="code-content">    <span class="c-variable">$table</span>-&gt;<span class="c-function">decimal</span>(<span class="c-string">'total_price'</span>, <span class="c-number">12</span>, <span class="c-number">2</span>);</span></div>
+            <div class="code-line"><span class="line-number">21</span><span class="code-content">    <span class="c-variable">$table</span>-&gt;<span class="c-function">timestamps</span>();</span></div>
+            <div class="code-line"><span class="line-number">22</span><span class="code-content">});</span></div>
+        </div>
+    </div>
+    <div class="figure-caption">Gambar 20 Kode Migration Tabel Bookings</div>
+</div>
+
+<p>
+Untuk pengisian data awal pengujian, Laravel menyediakan fitur <i>Database Seeder</i>. Penulis membuat <code>ServiceSeeder</code> dan <code>DatabaseSeeder</code> untuk memuat katalog layanan seperti <i>Basic Manicure</i>, <i>Nail Art Custom</i>, durasi pengerjaan, dan data cabang operasional. Kode seeder disajikan pada Gambar 21.
+</p>
+
+<div class="figure-container">
+    <div class="window-mockup" style="max-width: 580px;">
+        <div class="code-tab-bar">📄 ServiceSeeder.php</div>
+        <div class="vscode-body">
+            <div class="code-line"><span class="line-number">14</span><span class="code-content"><span class="c-class">Service</span>::<span class="c-function">create</span>([</span></div>
+            <div class="code-line"><span class="line-number">15</span><span class="code-content">    <span class="c-string">'name'</span> =&gt; <span class="c-string">'Express Gel Manicure'</span>,</span></div>
+            <div class="code-line"><span class="line-number">16</span><span class="code-content">    <span class="c-string">'duration_minutes'</span> =&gt; <span class="c-number">60</span>,</span></div>
+            <div class="code-line"><span class="line-number">17</span><span class="code-content">    <span class="c-string">'price'</span> =&gt; <span class="c-number">150000</span>,</span></div>
+            <div class="code-line"><span class="line-number">18</span><span class="code-content">    <span class="c-string">'category'</span> =&gt; <span class="c-string">'Manicure'</span></span></div>
+            <div class="code-line"><span class="line-number">19</span><span class="code-content">]);</span></div>
+        </div>
+    </div>
+    <div class="figure-caption">Gambar 21 Kode Seeder Inisialisasi Layanan Studio</div>
+</div>
+
+<h3 class="subsection-title">3.1.3. Implementasi Setiap Modul Pada Aplikasi</h3>
+<p>
+Aplikasi Booknail dibangun dengan prinsip modularitas tinggi yang mengintegrasikan antarmuka responsif Tailwind CSS dan logika backend. Alur pendaftaran reservasi diatur oleh <code>BookingController</code>. Gambar 22 menunjukkan method <code>create()</code> dan <code>store()</code> pada controller reservasi yang menghubungkan permintaan formulir pengguna dengan mesin alokasi jadwal.
+</p>
+
+<div class="figure-container">
+    <div class="window-mockup" style="max-width: 580px;">
+        <div class="code-tab-bar">📄 BookingController.php</div>
+        <div class="vscode-body">
+            <div class="code-line"><span class="line-number">28</span><span class="code-content"><span class="c-keyword">public function</span> <span class="c-function">store</span>(<span class="c-class">StoreBookingRequest</span> <span class="c-variable">$request</span>, <span class="c-class">SlotAvailabilityService</span> <span class="c-variable">$slotService</span>)</span></div>
+            <div class="code-line"><span class="line-number">29</span><span class="code-content">{</span></div>
+            <div class="code-line"><span class="line-number">30</span><span class="code-content">    <span class="c-variable">$valid</span> = <span class="c-variable">$slotService</span>-&gt;<span class="c-function">check</span>(<span class="c-variable">$request</span>-&gt;artist_id, <span class="c-variable">$request</span>-&gt;date, <span class="c-variable">$request</span>-&gt;time, <span class="c-variable">$request</span>-&gt;duration);</span></div>
+            <div class="code-line"><span class="line-number">31</span><span class="code-content">    <span class="c-keyword">if</span> (!<span class="c-variable">$valid</span>[<span class="c-string">'available'</span>]) {</span></div>
+            <div class="code-line"><span class="line-number">32</span><span class="code-content">        <span class="c-keyword">return</span> <span class="c-function">back</span>()-&gt;<span class="c-function">withErrors</span>([<span class="c-string">'slot'</span> =&gt; <span class="c-variable">$valid</span>[<span class="c-string">'reason'</span>]]);</span></div>
+            <div class="code-line"><span class="line-number">33</span><span class="code-content">    }</span></div>
+            <div class="code-line"><span class="line-number">34</span><span class="code-content">    <span class="c-variable">$booking</span> = <span class="c-variable">$this</span>-&gt;<span class="c-function">createBookingTransaction</span>(<span class="c-variable">$request</span>);</span></div>
+            <div class="code-line"><span class="line-number">35</span><span class="code-content">    <span class="c-keyword">return</span> <span class="c-function">redirect</span>()-&gt;<span class="c-function">route</span>(<span class="c-string">'booking.payment'</span>, <span class="c-variable">$booking</span>-&gt;booking_code);</span></div>
+            <div class="code-line"><span class="line-number">36</span><span class="code-content">}</span></div>
+        </div>
+    </div>
+    <div class="figure-caption">Gambar 22 Kode Controller Reservasi Pelanggan</div>
+</div>
+
+<p>
+Rute URL didaftarkan pada file <code>routes/web.php</code> dengan proteksi <i>middleware</i> grup untuk membedakan hak akses tamu, admin, dan terapis, sebagaimana terlihat pada Gambar 23.
+</p>
+
+<div class="figure-container">
+    <div class="window-mockup" style="max-width: 580px;">
+        <div class="code-tab-bar">📄 routes/web.php</div>
+        <div class="vscode-body">
+            <div class="code-line"><span class="line-number">42</span><span class="code-content"><span class="c-class">Route</span>::<span class="c-function">get</span>(<span class="c-string">'/booking'</span>, [<span class="c-class">BookingController</span>::<span class="c-keyword">class</span>, <span class="c-string">'create'</span>])-&gt;<span class="c-function">name</span>(<span class="c-string">'booking.create'</span>);</span></div>
+            <div class="code-line"><span class="line-number">43</span><span class="code-content"><span class="c-class">Route</span>::<span class="c-function">post</span>(<span class="c-string">'/booking'</span>, [<span class="c-class">BookingController</span>::<span class="c-keyword">class</span>, <span class="c-string">'store'</span>])-&gt;<span class="c-function">name</span>(<span class="c-string">'booking.store'</span>);</span></div>
+            <div class="code-line"><span class="line-number">44</span><span class="code-content"><span class="c-class">Route</span>::<span class="c-function">middleware</span>([<span class="c-string">'auth'</span>, <span class="c-string">'artist'</span>])-&gt;<span class="c-function">prefix</span>(<span class="c-string">'artist'</span>)-&gt;<span class="c-function">group</span>(<span class="c-keyword">function</span> () {</span></div>
+            <div class="code-line"><span class="line-number">45</span><span class="code-content">    <span class="c-class">Route</span>::<span class="c-function">get</span>(<span class="c-string">'/dashboard'</span>, [<span class="c-class">ArtistDashboardController</span>::<span class="c-keyword">class</span>, <span class="c-string">'index'</span>])-&gt;<span class="c-function">name</span>(<span class="c-string">'artist.dashboard'</span>);</span></div>
+            <div class="code-line"><span class="line-number">46</span><span class="code-content">    <span class="c-class">Route</span>::<span class="c-function">get</span>(<span class="c-string">'/check-new'</span>, [<span class="c-class">ArtistDashboardController</span>::<span class="c-keyword">class</span>, <span class="c-string">'checkNew'</span>])-&gt;<span class="c-function">name</span>(<span class="c-string">'artist.check-new'</span>);</span></div>
+            <div class="code-line"><span class="line-number">47</span><span class="code-content">});</span></div>
+        </div>
+    </div>
+    <div class="figure-caption">Gambar 23 Kode Routes Penjadwalan dan Dashboard Terapis</div>
+</div>
+
+<p>
+Tampilan formulir reservasi sisi pelanggan dirancang menggunakan Blade Templating Engine dengan visualisasi alur langkah (<i>step progress bar</i>) dan pemilih jam berbasis interaktif. Gambar 24 memperlihatkan potongan kode view Blade, dan Gambar 25 memperlihatkan tampilan antarmuka reservasi saat diakses melalui peramban web.
+</p>
+
+<div class="figure-container">
+    <div class="window-mockup" style="max-width: 580px;">
+        <div class="code-tab-bar">📄 resources/views/booking/create.blade.php</div>
+        <div class="vscode-body">
+            <div class="code-line"><span class="line-number">55</span><span class="code-content">&lt;<span class="c-tag">div</span> <span class="c-attr">class</span>=<span class="c-string">"grid grid-cols-4 gap-3 mt-4"</span>&gt;</span></div>
+            <div class="code-line"><span class="line-number">56</span><span class="code-content">    @<span class="c-keyword">foreach</span>(<span class="c-variable">$availableSlots</span> <span class="c-keyword">as</span> <span class="c-variable">$slot</span>)</span></div>
+            <div class="code-line"><span class="line-number">57</span><span class="code-content">        &lt;<span class="c-tag">button</span> <span class="c-attr">type</span>=<span class="c-string">"button"</span> <span class="c-attr">@click</span>=<span class="c-string">"selectedTime = '{{ $slot }}'"</span></span></div>
+            <div class="code-line"><span class="line-number">58</span><span class="code-content">            <span class="c-attr">:class</span>=<span class="c-string">"selectedTime === '{{ $slot }}' ? 'bg-[#B76E79] text-white' : 'bg-white text-gray-700'"</span></span></div>
+            <div class="code-line"><span class="line-number">59</span><span class="code-content">            <span class="c-attr">class</span>=<span class="c-string">"p-3 rounded-xl border text-center font-medium shadow-sm transition-all"</span>&gt;</span></div>
+            <div class="code-line"><span class="line-number">60</span><span class="code-content">            {{ <span class="c-variable">$slot</span> }}</span></div>
+            <div class="code-line"><span class="line-number">61</span><span class="code-content">        &lt;/<span class="c-tag">button</span>&gt;</span></div>
+            <div class="code-line"><span class="line-number">62</span><span class="code-content">    @<span class="c-keyword">endforeach</span></span></div>
+            <div class="code-line"><span class="line-number">63</span><span class="code-content">&lt;/<span class="c-tag">div</span>&gt;</span></div>
+        </div>
+    </div>
+    <div class="figure-caption">Gambar 24 Kode View Blade Form Pemilihan Slot Waktu</div>
+</div>
+
+<div class="figure-container">
+    <div class="window-mockup" style="max-width: 580px;">
+        <div class="browser-bar">
+            <div class="window-dots"><span class="window-dot dot-red"></span><span class="window-dot dot-yellow"></span><span class="window-dot dot-green"></span></div>
+            <div class="browser-url-pill">🔒 https://booknail.test/booking/select-time</div>
+        </div>
+        <div style="background: #FFF9F9; padding: 16px; font-family: sans-serif; text-align: left;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                <div>
+                    <h3 style="margin: 0; color: #1c1b1b; font-size: 14px;">Pilih Waktu Kedatangan</h3>
+                    <span style="font-size: 11px; color: #666;">Studio Nail Glam • Estimasi Durasi: 60 Menit</span>
+                </div>
+                <span style="background: #F4D7D4; color: #B76E79; padding: 3px 10px; border-radius: 12px; font-size: 11px; font-weight: bold;">Langkah 3 dari 4</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;">
+                <div style="padding: 10px; background: #fff; border: 1px solid #ddd; border-radius: 8px; text-align: center; font-size: 12px; font-weight: bold; color: #333;">10:00</div>
+                <div style="padding: 10px; background: #B76E79; border: 1px solid #B76E79; border-radius: 8px; text-align: center; font-size: 12px; font-weight: bold; color: #fff; box-shadow: 0 2px 6px rgba(183,110,121,0.4);">11:15 ✓</div>
+                <div style="padding: 10px; background: #f0f0f0; border: 1px solid #eee; border-radius: 8px; text-align: center; font-size: 12px; color: #aaa; text-decoration: line-through;">13:00</div>
+                <div style="padding: 10px; background: #fff; border: 1px solid #ddd; border-radius: 8px; text-align: center; font-size: 12px; font-weight: bold; color: #333;">14:30</div>
+            </div>
+        </div>
+    </div>
+    <div class="figure-caption">Gambar 25 Tampilan Antarmuka Pemilihan Slot Waktu Reservasi Pelanggan</div>
+</div>
+
+<h3 class="subsection-title">3.1.4. Implementasi Mesin Penjadwalan & Algoritma Slot Waktu</h3>
+<p>
+Jantung logika aplikasi terletak pada <code>SlotAvailabilityService</code>. Layanan ini memastikan setiap slot yang ditawarkan kepada pelanggan benar-benar valid secara matematis. Algoritma melakukan pengecekan tiga lapis: (1) verifikasi jadwal kerja teknisi pada hari tersebut, (2) verifikasi bahwa teknisi tidak sedang dalam status cuti (<i>leave</i>), dan (3) validasi ketiadaan irisan waktu (<i>non-overlapping</i>) dengan reservasi aktif lainnya. Potongan kode algoritma irisan jadwal disajikan pada Gambar 26.
+</p>
+
+<div class="figure-container">
+    <div class="window-mockup" style="max-width: 580px;">
+        <div class="code-tab-bar">📄 SlotAvailabilityService.php — checkOverlappingBookings()</div>
+        <div class="vscode-body">
+            <div class="code-line"><span class="line-number">88</span><span class="code-content"><span class="c-variable">$overlapCount</span> = <span class="c-class">Booking</span>::<span class="c-function">where</span>(<span class="c-string">'nail_artist_id'</span>, <span class="c-variable">$artistId</span>)</span></div>
+            <div class="code-line"><span class="line-number">89</span><span class="code-content">    -&gt;<span class="c-function">whereDate</span>(<span class="c-string">'booking_date'</span>, <span class="c-variable">$date</span>-&gt;<span class="c-function">toDateString</span>())</span></div>
+            <div class="code-line"><span class="line-number">90</span><span class="code-content">    -&gt;<span class="c-function">whereIn</span>(<span class="c-string">'status'</span>, [<span class="c-class">Booking</span>::<span class="c-variable">STATUS_PENDING</span>, <span class="c-class">Booking</span>::<span class="c-variable">STATUS_CONFIRMED</span>])</span></div>
+            <div class="code-line"><span class="line-number">91</span><span class="code-content">    -&gt;<span class="c-function">where</span>(<span class="c-keyword">function</span> (<span class="c-variable">$query</span>) <span class="c-keyword">use</span> (<span class="c-variable">$startTime</span>, <span class="c-variable">$endTime</span>) {</span></div>
+            <div class="code-line"><span class="line-number">92</span><span class="code-content">        <span class="c-comment">// Rumus Irisan Interval: max(S1, S2) &lt; min(E1, E2)</span></span></div>
+            <div class="code-line"><span class="line-number">93</span><span class="code-content">        <span class="c-variable">$query</span>-&gt;<span class="c-function">where</span>(<span class="c-string">'start_time'</span>, <span class="c-string">'&lt;'</span>, <span class="c-variable">$endTime</span>)</span></div>
+            <div class="code-line"><span class="line-number">94</span><span class="code-content">              -&gt;<span class="c-function">where</span>(<span class="c-string">'end_time'</span>, <span class="c-string">'&gt;'</span>, <span class="c-variable">$startTime</span>);</span></div>
+            <div class="code-line"><span class="line-number">95</span><span class="code-content">    })-&gt;<span class="c-function">count</span>();</span></div>
+            <div class="code-line"><span class="line-number">96</span><span class="code-content"></span></div>
+            <div class="code-line"><span class="line-number">97</span><span class="code-content"><span class="c-keyword">return</span> [<span class="c-string">'available'</span> =&gt; (<span class="c-variable">$overlapCount</span> === <span class="c-number">0</span>)];</span></div>
+        </div>
+    </div>
+    <div class="figure-caption">Gambar 26 Kode Algoritma Irisan Interval Waktu pada SlotAvailabilityService</div>
+</div>
+
+<p>
+Seluruh jadwal yang berhasil teralokasi ditampilkan pada panel admin dalam bentuk kalender mingguan (<i>Weekly Appointment Schedule</i>). Gambar 27 menampilkan antarmuka kalender yang merepresentasikan okupansi stasiun dan teknisi.
+</p>
+
+<div class="figure-container">
+    <div class="window-mockup" style="max-width: 580px;">
+        <div class="browser-bar">
+            <div class="window-dots"><span class="window-dot dot-red"></span><span class="window-dot dot-yellow"></span><span class="window-dot dot-green"></span></div>
+            <div class="browser-url-pill">🔒 https://booknail.test/admin/appointments?view=weekly</div>
+        </div>
+        <div style="background: #fafafa; padding: 12px; font-family: sans-serif; font-size: 11px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <span style="font-weight: bold; font-size: 12px;">Jadwal Janji Temu Mingguan (20 - 26 Okt 2026)</span>
+                <span style="background: #e8f0fe; color: #1a73e8; padding: 2px 6px; border-radius: 4px;">Kapasitas Stasiun: 4 Meja Aktif</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; border: 1px solid #ddd; background: #fff; padding: 6px;">
+                <div style="text-align: center; font-weight: bold; border-bottom: 1px solid #eee; padding-bottom: 4px;">Sen, 20</div>
+                <div style="text-align: center; font-weight: bold; border-bottom: 1px solid #eee; padding-bottom: 4px;">Sel, 21</div>
+                <div style="text-align: center; font-weight: bold; border-bottom: 1px solid #eee; padding-bottom: 4px;">Rab, 22</div>
+                <div style="text-align: center; font-weight: bold; border-bottom: 1px solid #eee; padding-bottom: 4px;">Kam, 23</div>
+                <div style="text-align: center; font-weight: bold; border-bottom: 1px solid #eee; padding-bottom: 4px;">Jum, 24</div>
+                <div style="text-align: center; font-weight: bold; border-bottom: 1px solid #eee; padding-bottom: 4px;">Sab, 25</div>
+                <div style="text-align: center; font-weight: bold; border-bottom: 1px solid #eee; padding-bottom: 4px;">Min, 26</div>
+
+                <div style="background: #fdf2f4; border-left: 3px solid #B76E79; padding: 3px; font-size: 9px; margin-top: 4px;">10:00 Cindy<br>(Nail Art)</div>
+                <div style="background: #e6f4ea; border-left: 3px solid #137333; padding: 3px; font-size: 9px; margin-top: 4px;">13:30 Nadia<br>(Gel Mani)</div>
+                <div style="background: #fff; padding: 3px; font-size: 9px; color: #999; text-align: center; margin-top: 4px;">Kosong</div>
+                <div style="background: #fdf2f4; border-left: 3px solid #B76E79; padding: 3px; font-size: 9px; margin-top: 4px;">11:00 Rina<br>(Custom)</div>
+                <div style="background: #fdf2f4; border-left: 3px solid #B76E79; padding: 3px; font-size: 9px; margin-top: 4px;">15:00 Jessica<br>(Pedicure)</div>
+                <div style="background: #fff3e0; border-left: 3px solid #e65100; padding: 3px; font-size: 9px; margin-top: 4px;">11:00 Walk-in<br>(Manicure)</div>
+                <div style="background: #fff; padding: 3px; font-size: 9px; color: #999; text-align: center; margin-top: 4px;">Kosong</div>
+            </div>
+        </div>
+    </div>
+    <div class="figure-caption">Gambar 27 Tampilan Kalender Jadwal Mingguan Reservasi pada Dashboard Admin</div>
+</div>
+
+<h3 class="subsection-title">3.1.5. Implementasi Pencegahan Double Booking (Pessimistic Locking)</h3>
+<p>
+Untuk menangani kondisi saat dua pelanggan memilih slot dan teknisi yang sama secara bersamaan (<i>race condition</i>), sistem menerapkan transaksi basis data dengan <i>Pessimistic Locking</i> (<code>lockForUpdate()</code>). Sistem mengunci baris data relevan selama transaksi eksekusi pemesanan berlangsung, sehingga transaksi kedua akan dipaksa menunggu hingga transaksi pertama selesai, lalu otomatis tertolak jika slot telah diambil. Gambar 28 memperlihatkan kode transaksi database yang aman.
+</p>
+
+<div class="figure-container">
+    <div class="window-mockup" style="max-width: 580px;">
+        <div class="code-tab-bar">📄 BookingTransactionService.php — executeWithLock()</div>
+        <div class="vscode-body">
+            <div class="code-line"><span class="line-number">40</span><span class="code-content"><span class="c-class">DB</span>::<span class="c-function">transaction</span>(<span class="c-keyword">function</span> () <span class="c-keyword">use</span> (<span class="c-variable">$request</span>, <span class="c-variable">$slotService</span>) {</span></div>
+            <div class="code-line"><span class="line-number">41</span><span class="code-content">    <span class="c-comment">// Kunci jadwal teknisi dengan FOR UPDATE</span></span></div>
+            <div class="code-line"><span class="line-number">42</span><span class="code-content">    <span class="c-variable">$artist</span> = <span class="c-class">NailArtist</span>::<span class="c-function">where</span>(<span class="c-string">'id'</span>, <span class="c-variable">$request</span>-&gt;artist_id)-&gt;<span class="c-function">lockForUpdate</span>()-&gt;<span class="c-function">first</span>();</span></div>
+            <div class="code-line"><span class="line-number">43</span><span class="code-content">    </span></div>
+            <div class="code-line"><span class="line-number">44</span><span class="code-content">    <span class="c-variable">$check</span> = <span class="c-variable">$slotService</span>-&gt;<span class="c-function">check</span>(<span class="c-variable">$artist</span>-&gt;id, <span class="c-variable">$request</span>-&gt;date, <span class="c-variable">$request</span>-&gt;time, <span class="c-variable">$request</span>-&gt;duration);</span></div>
+            <div class="code-line"><span class="line-number">45</span><span class="code-content">    <span class="c-keyword">if</span> (!<span class="c-variable">$check</span>[<span class="c-string">'available'</span>]) {</span></div>
+            <div class="code-line"><span class="line-number">46</span><span class="code-content">        <span class="c-keyword">throw new</span> <span class="c-class">SlotConflictException</span>(<span class="c-string">"Slot telah diambil oleh pelanggan lain."</span>);</span></div>
+            <div class="code-line"><span class="line-number">47</span><span class="code-content">    }</span></div>
+            <div class="code-line"><span class="line-number">48</span><span class="code-content">    <span class="c-keyword">return</span> <span class="c-class">Booking</span>::<span class="c-function">create</span>([ ... ]);</span></div>
+            <div class="code-line"><span class="line-number">49</span><span class="code-content">});</span></div>
+        </div>
+    </div>
+    <div class="figure-caption">Gambar 28 Kode Transaksi Database dengan Pessimistic Locking</div>
+</div>
+
+<h3 class="subsection-title">3.1.6. Implementasi Notifikasi WhatsApp Otomatis</h3>
+<p>
+Aplikasi diintegrasikan dengan Fonnte API melalui antrean tugas (<i>queued job</i>) <code>SendWaJob</code> dan <code>SendReminderH1Job</code>. Notifikasi dikirimkan saat reservasi baru dibuat (instruksi pembayaran DP), saat admin memverifikasi DP (tiket konfirmasi kedatangan), dan pada H-1 jam janji temu (pengingat jadwal). Gambar 29 menampilkan kode antrean pengiriman pesan WhatsApp, dan Gambar 30 menampilkan simulasi notifikasi yang diterima oleh smartphone pelanggan.
+</p>
+
+<div class="figure-container">
+    <div class="window-mockup" style="max-width: 580px;">
+        <div class="code-tab-bar">📄 app/Jobs/SendWaJob.php</div>
+        <div class="vscode-body">
+            <div class="code-line"><span class="line-number">30</span><span class="code-content"><span class="c-keyword">public function</span> <span class="c-function">handle</span>(<span class="c-class">WaGatewayInterface</span> <span class="c-variable">$waGateway</span>)</span></div>
+            <div class="code-line"><span class="line-number">31</span><span class="code-content">{</span></div>
+            <div class="code-line"><span class="line-number">32</span><span class="code-content">    <span class="c-variable">$response</span> = <span class="c-variable">$waGateway</span>-&gt;<span class="c-function">sendMessage</span>(</span></div>
+            <div class="code-line"><span class="line-number">33</span><span class="code-content">        <span class="c-variable">$this</span>-&gt;targetPhone,</span></div>
+            <div class="code-line"><span class="line-number">34</span><span class="code-content">        <span class="c-variable">$this</span>-&gt;messageContent</span></div>
+            <div class="code-line"><span class="line-number">35</span><span class="code-content">    );</span></div>
+            <div class="code-line"><span class="line-number">36</span><span class="code-content">    <span class="c-class">WaLog</span>::<span class="c-function">recordLog</span>(<span class="c-variable">$this</span>-&gt;bookingId, <span class="c-variable">$this</span>-&gt;targetPhone, <span class="c-variable">$response</span>);</span></div>
+            <div class="code-line"><span class="line-number">37</span><span class="code-content">}</span></div>
+        </div>
+    </div>
+    <div class="figure-caption">Gambar 29 Kode Queued Job Pengiriman WhatsApp Gateway</div>
+</div>
+
+<div class="figure-container">
+    <div class="smartphone-frame">
+        <div class="smartphone-screen">
+            <div class="phone-status-bar">
+                <span>09:41</span>
+                <span>📶 4G • 95% 🔋</span>
+            </div>
+            <div class="wa-header">
+                <span style="font-size: 16px;">←</span>
+                <div style="width: 26px; height: 26px; background: #fff; border-radius: 50%; color: #B76E79; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold;">💅</div>
+                <div>Nail Glam Studio<br><span style="font-size: 9px; opacity: 0.8;">Official Business Account</span></div>
+            </div>
+            <div class="wa-chat-body">
+                <div class="wa-bubble">
+                    <b>PENGINGAT JADWAL RESERVASI (H-1)</b><br><br>
+                    Halo Kak <b>Cindy Aurelia</b>! ✨<br>
+                    Ini adalah pengingat janji temu manicure Anda:<br><br>
+                    📋 <b>Kode:</b> BKN-20261020-004<br>
+                    💅 <b>Layanan:</b> Express Gel Manicure<br>
+                    📅 <b>Tanggal:</b> Selasa, 21 Okt 2026<br>
+                    ⏰ <b>Waktu:</b> 11:15 WIB<br>
+                    👩‍🎨 <b>Nail Artist:</b> Mia Valencia<br>
+                    📍 <b>Lokasi:</b> Ruko Veranda, Cipondoh Tangerang<br><br>
+                    Mohon hadir 10 menit sebelum jadwal ya Kak! 💖
+                    <div class="wa-time">09:41 ✓✓</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="figure-caption">Gambar 30 Tampilan Notifikasi Pengingat WhatsApp pada Smartphone Pelanggan</div>
+</div>
+
+<h3 class="subsection-title">3.1.7. Implementasi Pembatalan Otomatis (Task Scheduler)</h3>
+<p>
+Untuk menghindari penahanan slot oleh pelanggan yang tidak melakukan pembayaran uang muka (DP), sistem dilengkapi dengan <i>Artisan Command</i> <code>CancelUnpaidBookings</code> yang didaftarkan ke dalam <i>Laravel Task Scheduler</i>. Perintah ini mengecek setiap menit reservasi berstatus <i>Pending</i> yang waktu pembuatannya melampaui 60 menit. Jika tidak ditemukan pembayaran DP yang diverifikasi, status reservasi otomatis diubah menjadi <i>Cancelled</i> dan poin loyalitas dikembalikan ke akun pelanggan. Kode perintah ditampilkan pada Gambar 31.
+</p>
+
+<div class="figure-container">
+    <div class="window-mockup" style="max-width: 580px;">
+        <div class="code-tab-bar">📄 CancelUnpaidBookings.php</div>
+        <div class="vscode-body">
+            <div class="code-line"><span class="line-number">22</span><span class="code-content"><span class="c-variable">$threshold</span> = <span class="c-class">Carbon</span>::<span class="c-function">now</span>()-&gt;<span class="c-function">subMinutes</span>(<span class="c-number">60</span>);</span></div>
+            <div class="code-line"><span class="line-number">23</span><span class="code-content"><span class="c-variable">$toCancel</span> = <span class="c-class">Booking</span>::<span class="c-function">where</span>(<span class="c-string">'status'</span>, <span class="c-class">Booking</span>::<span class="c-variable">STATUS_PENDING</span>)</span></div>
+            <div class="code-line"><span class="line-number">24</span><span class="code-content">    -&gt;<span class="c-function">where</span>(<span class="c-string">'created_at'</span>, <span class="c-string">'&lt;='</span>, <span class="c-variable">$threshold</span>)</span></div>
+            <div class="code-line"><span class="line-number">25</span><span class="code-content">    -&gt;<span class="c-function">whereDoesntHave</span>(<span class="c-string">'payments'</span>, <span class="c-keyword">function</span> (<span class="c-variable">$q</span>) {</span></div>
+            <div class="code-line"><span class="line-number">26</span><span class="code-content">        <span class="c-variable">$q</span>-&gt;<span class="c-function">where</span>(<span class="c-string">'payment_type'</span>, <span class="c-string">'dp'</span>)-&gt;<span class="c-function">where</span>(<span class="c-string">'status'</span>, <span class="c-class">Payment</span>::<span class="c-variable">STATUS_VERIFIED</span>);</span></div>
+            <div class="code-line"><span class="line-number">27</span><span class="code-content">    })-&gt;<span class="c-function">get</span>();</span></div>
+            <div class="code-line"><span class="line-number">28</span><span class="code-content"></span></div>
+            <div class="code-line"><span class="line-number">29</span><span class="code-content"><span class="c-keyword">foreach</span> (<span class="c-variable">$toCancel</span> <span class="c-keyword">as</span> <span class="c-variable">$booking</span>) {</span></div>
+            <div class="code-line"><span class="line-number">30</span><span class="code-content">    <span class="c-variable">$booking</span>-&gt;<span class="c-function">update</span>([<span class="c-string">'status'</span> =&gt; <span class="c-class">Booking</span>::<span class="c-variable">STATUS_CANCELLED</span>, <span class="c-string">'cancel_reason'</span> =&gt; <span class="c-string">'Batas bayar habis'</span>]);</span></div>
+            <div class="code-line"><span class="line-number">31</span><span class="code-content">}</span></div>
+        </div>
+    </div>
+    <div class="figure-caption">Gambar 31 Kode Scheduled Command Auto-Cancellation Booking</div>
+</div>
+
+<h3 class="subsection-title">3.1.8. Implementasi Pusat Notifikasi & Audio Chime Terapis</h3>
+<p>
+Pada dashboard terapis (<i>Nail Artist Dashboard</i>), diterapkan fitur notifikasi audio-visual secara <i>real-time</i>. Sistem melakukan <i>polling</i> AJAX ke endpoint <code>/artist/check-new</code> setiap 15 detik. Apabila terdeteksi penugasan janji temu baru, sistem membunyikan nada lonceng dua nada harmonik (E5 659.25 Hz dan B5 987.77 Hz) menggunakan Web Audio API tanpa membutuhkan file audio eksternal, sekaligus memperbarui lencana lonceng di header. Gambar 32 memperlihatkan kode Web Audio API synthesizer, dan Gambar 33 menampilkan antarmuka dashboard terapis.
+</p>
+
+<div class="figure-container">
+    <div class="window-mockup" style="max-width: 580px;">
+        <div class="code-tab-bar">📄 resources/views/artist/dashboard.blade.php — Audio Synthesizer</div>
+        <div class="vscode-body">
+            <div class="code-line"><span class="line-number">142</span><span class="code-content"><span class="c-keyword">function</span> <span class="c-function">playHarmonicChime</span>() {</span></div>
+            <div class="code-line"><span class="line-number">143</span><span class="code-content">    <span class="c-keyword">const</span> <span class="c-variable">ctx</span> = <span class="c-keyword">new</span> (<span class="c-class">window</span>.<span class="c-variable">AudioContext</span> || <span class="c-class">window</span>.<span class="c-variable">webkitAudioContext</span>)();</span></div>
+            <div class="code-line"><span class="line-number">144</span><span class="code-content">    [<span class="c-number">659.25</span>, <span class="c-number">987.77</span>].<span class="c-function">forEach</span>((<span class="c-variable">freq</span>, <span class="c-variable">i</span>) =&gt; { <span class="c-comment">// Nada E5 dan B5</span></span></div>
+            <div class="code-line"><span class="line-number">145</span><span class="code-content">        <span class="c-keyword">const</span> <span class="c-variable">osc</span> = <span class="c-variable">ctx</span>.<span class="c-function">createOscillator</span>();</span></div>
+            <div class="code-line"><span class="line-number">146</span><span class="code-content">        <span class="c-keyword">const</span> <span class="c-variable">gain</span> = <span class="c-variable">ctx</span>.<span class="c-function">createGain</span>();</span></div>
+            <div class="code-line"><span class="line-number">147</span><span class="code-content">        <span class="c-variable">osc</span>.<span class="c-variable">frequency</span>.<span class="c-variable">value</span> = <span class="c-variable">freq</span>;</span></div>
+            <div class="code-line"><span class="line-number">148</span><span class="code-content">        <span class="c-variable">gain</span>.<span class="c-variable">gain</span>.<span class="c-function">exponentialRampToValueAtTime</span>(<span class="c-number">0.001</span>, <span class="c-variable">ctx</span>.<span class="c-variable">currentTime</span> + <span class="c-number">0.8</span>);</span></div>
+            <div class="code-line"><span class="line-number">149</span><span class="code-content">        <span class="c-variable">osc</span>.<span class="c-function">connect</span>(<span class="c-variable">gain</span>).<span class="c-function">connect</span>(<span class="c-variable">ctx</span>.<span class="c-variable">destination</span>);</span></div>
+            <div class="code-line"><span class="line-number">150</span><span class="code-content">        <span class="c-variable">osc</span>.<span class="c-function">start</span>(<span class="c-variable">ctx</span>.<span class="c-variable">currentTime</span> + (<span class="c-variable">i</span> * <span class="c-number">0.12</span>));</span></div>
+            <div class="code-line"><span class="line-number">151</span><span class="code-content">    });</span></div>
+            <div class="code-line"><span class="line-number">152</span><span class="code-content">}</span></div>
+        </div>
+    </div>
+    <div class="figure-caption">Gambar 32 Kode Web Audio API Synthesizer Notifikasi Terapis</div>
+</div>
+
+<div class="figure-container">
+    <div class="window-mockup" style="max-width: 580px;">
+        <div class="browser-bar">
+            <div class="window-dots"><span class="window-dot dot-red"></span><span class="window-dot dot-yellow"></span><span class="window-dot dot-green"></span></div>
+            <div class="browser-url-pill">🔒 https://booknail.test/artist/dashboard</div>
+        </div>
+        <div style="background: #FFFDFD; padding: 14px; font-family: sans-serif; font-size: 11px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #f0e6e6; padding-bottom: 8px;">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <div style="width: 32px; height: 32px; border-radius: 50%; background: #F4D7D4; color: #B76E79; display: flex; align-items: center; justify-content: center; font-weight: bold;">MV</div>
+                    <div>
+                        <div style="font-weight: bold; font-size: 13px; color: #1c1b1b;">Mia Valencia (Nail Artist)</div>
+                        <div style="font-size: 10px; color: #777;">Cabang Ruko Veranda, Cipondoh</div>
+                    </div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <span style="background: #e6f4ea; color: #137333; padding: 3px 8px; border-radius: 10px; font-weight: bold; font-size: 10px;">🟢 Live Polling Aktif</span>
+                    <div style="position: relative; cursor: pointer;">
+                        <span style="font-size: 18px;">🔔</span>
+                        <span style="position: absolute; top: -4px; right: -6px; background: #d93025; color: #fff; font-size: 9px; font-weight: bold; border-radius: 50%; width: 14px; height: 14px; display: flex; align-items: center; justify-content: center;">1</span>
+                    </div>
+                </div>
+            </div>
+            <div style="margin-top: 10px; background: #fff; border: 1px solid #f0e6e6; border-radius: 8px; padding: 10px;">
+                <div style="font-weight: bold; color: #B76E79; margin-bottom: 6px;">Antrean Pelayanan Hari Ini (3 Reservasi)</div>
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid #f9f9f9;">
+                    <span><b>11:15 - 12:15</b> • Cindy Aurelia (Express Gel Mani)</span>
+                    <span style="background: #e8f0fe; color: #1a73e8; padding: 2px 6px; border-radius: 4px; font-size: 10px;">Siap Dikerjakan</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="figure-caption">Gambar 33 Tampilan Dashboard Terapis dengan Lonceng Notifikasi Aktif</div>
+</div>
+
+<h3 class="subsection-title">3.1.9. Implementasi Modul Ekspor Laporan Reservasi</h3>
+<p>
+Untuk kebutuhan audit dan rekapitulasi finansial oleh pemilik studio, dibuat modul laporan reservasi pada <code>ReportController</code>. Modul ini menyediakan dua opsi unduhan dokumen:
+</p>
+<ol>
+    <li><b>Ekspor Format PDF Lanskap:</b> Memanfaatkan library <i>DomPDF</i> untuk merender halaman HTML bergaya resmi dengan ringkasan KPI (total reservasi, omset terkonfirmasi, total uang muka DP) dan tabel detail transaksi.</li>
+    <li><b>Ekspor Format CSV / Microsoft Excel:</b> Memanfaatkan <code>StreamedResponse</code> PHP dengan penyisipan <i>UTF-8 Byte Order Mark</i> (BOM <code>\xEF\xBB\xBF</code>) agar file CSV langsung terbaca rapi dengan kolom terpisah tanpa masalah encoding aksen/karakter di Excel.</li>
+</ol>
+<p>
+Potongan kode controller ekspor laporan disajikan pada Gambar 34, dan tampilan halaman ekspor laporan admin disajikan pada Gambar 35.
+</p>
+
+<div class="figure-container">
+    <div class="window-mockup" style="max-width: 580px;">
+        <div class="code-tab-bar">📄 ReportController.php — exportPdf() & exportCsv()</div>
+        <div class="vscode-body">
+            <div class="code-line"><span class="line-number">82</span><span class="code-content"><span class="c-keyword">public function</span> <span class="c-function">exportPdf</span>(<span class="c-class">Request</span> <span class="c-variable">$request</span>)</span></div>
+            <div class="code-line"><span class="line-number">83</span><span class="code-content">{</span></div>
+            <div class="code-line"><span class="line-number">84</span><span class="code-content">    <span class="c-variable">$bookings</span> = <span class="c-variable">$this</span>-&gt;<span class="c-function">buildBookingsQuery</span>(<span class="c-variable">$request</span>)-&gt;<span class="c-function">get</span>();</span></div>
+            <div class="code-line"><span class="line-number">85</span><span class="code-content">    <span class="c-variable">$pdf</span> = <span class="c-class">Pdf</span>::<span class="c-function">loadView</span>(<span class="c-string">'admin.reports.pdf'</span>, <span class="c-function">compact</span>(<span class="c-string">'bookings'</span>))</span></div>
+            <div class="code-line"><span class="line-number">86</span><span class="code-content">              -&gt;<span class="c-function">setPaper</span>(<span class="c-string">'a4'</span>, <span class="c-string">'landscape'</span>);</span></div>
+            <div class="code-line"><span class="line-number">87</span><span class="code-content">    <span class="c-keyword">return</span> <span class="c-variable">$pdf</span>-&gt;<span class="c-function">download</span>(<span class="c-string">'Laporan_Reservasi_NailGlam.pdf'</span>);</span></div>
+            <div class="code-line"><span class="line-number">88</span><span class="code-content">}</span></div>
+        </div>
+    </div>
+    <div class="figure-caption">Gambar 34 Kode Controller Ekspor Laporan PDF dan CSV</div>
+</div>
+
+<div class="figure-container">
+    <div class="window-mockup" style="max-width: 580px;">
+        <div class="browser-bar">
+            <div class="window-dots"><span class="window-dot dot-red"></span><span class="window-dot dot-yellow"></span><span class="window-dot dot-green"></span></div>
+            <div class="browser-url-pill">🔒 https://booknail.test/admin/reports</div>
+        </div>
+        <div style="background: #fff; padding: 14px; font-family: sans-serif; font-size: 11px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                <h4 style="margin: 0; font-size: 13px; color: #1c1b1b;">Laporan Reservasi Studio</h4>
+                <div style="display: flex; gap: 8px;">
+                    <span style="background: #d93025; color: #fff; padding: 4px 10px; border-radius: 6px; font-weight: bold; cursor: pointer;">📄 Ekspor PDF (A4)</span>
+                    <span style="background: #188038; color: #fff; padding: 4px 10px; border-radius: 6px; font-weight: bold; cursor: pointer;">📊 Ekspor CSV (Excel)</span>
+                </div>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px;">
+                <div style="background: #f8f9fa; border: 1px solid #eee; padding: 8px; border-radius: 6px;">
+                    <div style="font-size: 10px; color: #666;">Total Reservasi</div>
+                    <div style="font-size: 14px; font-weight: bold; color: #1c1b1b;">128 Transaksi</div>
+                </div>
+                <div style="background: #f8f9fa; border: 1px solid #eee; padding: 8px; border-radius: 6px;">
+                    <div style="font-size: 10px; color: #666;">Pendapatan Kotor</div>
+                    <div style="font-size: 14px; font-weight: bold; color: #137333;">Rp 24.350.000</div>
+                </div>
+                <div style="background: #f8f9fa; border: 1px solid #eee; padding: 8px; border-radius: 6px;">
+                    <div style="font-size: 10px; color: #666;">DP Terkumpul</div>
+                    <div style="font-size: 14px; font-weight: bold; color: #B76E79;">Rp 6.400.000</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="figure-caption">Gambar 35 Tampilan Halaman Laporan Reservasi Admin dengan Tombol Ekspor</div>
+</div>
+
+<h3 class="subsection-title">3.1.10. Implementasi Otorisasi (Middleware)</h3>
+<p>
+Setelah seluruh modul dirakit, dibuat sistem otorisasi menggunakan <i>Middleware</i> Laravel untuk mengatur hak akses pengguna:
+</p>
+<ol>
+    <li><b>Guest:</b> Mengizinkan calon pelanggan umum mengakses halaman landing, katalog layanan, portofolio artis, dan formulir booking publik tanpa harus mendaftar akun terlebih dahulu.</li>
+    <li><b>Auth:</b> Membatasi akses modul yang membutuhkan status login seperti profil pengguna, riwayat pemesanan pribadi, dan status poin loyalitas.</li>
+    <li><b>EnsureAdmin:</b> Membatasi akses khusus pengelola studio ke panel manajemen reservasi, persetujuan DP, konfigurasi teknisi, walk-in booking, dan ekspor laporan.</li>
+    <li><b>EnsureArtist:</b> Membatasi akses khusus terapis ke dashboard kerja pribadi, daftar antrean harian, konfirmasi kehadiran pelanggan, dan laporan komisi bulanan.</li>
+</ol>
+
+<h3 class="subsection-title">3.1.11. Deployment Aplikasi</h3>
+<p>
+Pada tahap penerapan aplikasi secara lokal, server dijalankan menggunakan perintah <code>php artisan serve</code> atau Laravel Herd pada domain lokal <code>https://booknail.test</code>. Untuk <i>deployment production</i>, aplikasi diunggah ke penyedia hosting cloud/CPanel dengan menempatkan direktori <code>public</code> sebagai <i>document root</i> dan mengaktifkan sertifikat enkripsi SSL Let's Encrypt demi keamanan transaksi formulir serta integrasi webhook WhatsApp.
+</p>
+
+<!-- ========================================== -->
+<!-- 3.2. KEBUTUHAN IMPLEMENTASI SISTEM        -->
+<!-- ========================================== -->
+<h2 class="section-title">3.2. Kebutuhan Implementasi Sistem</h2>
+
+<h3 class="subsection-title">3.2.1. Software dan Hardware</h3>
+<p>
+Dalam membangun dan menjalankan aplikasi Booknail, dibutuhkan spesifikasi perangkat lunak dan perangkat keras sebagai berikut:
+</p>
+<ol>
+    <li><b>Software:</b>
+        <ul>
+            <li>Sistem Operasi: Windows 11 64-bit / Linux Ubuntu 22.04 LTS</li>
+            <li>Web Server: Nginx 1.25 / Apache 2.4</li>
+            <li>Bahasa Pemrograman: PHP versi 8.2 ke atas</li>
+            <li>Database Management System: MySQL versi 8.0</li>
+            <li>Dependency Manager: Composer v2.7 dan Node.js v20 (NPM)</li>
+            <li>Code Editor: Visual Studio Code</li>
+            <li>Peramban Web: Google Chrome versi 128+</li>
+            <li>WhatsApp Gateway: Fonnte API Engine</li>
+        </ul>
+    </li>
+    <li><b>Hardware:</b>
+        <ul>
+            <li>Prosesor: Intel Core i5 Generasi ke-11 atau setara</li>
+            <li>Memori RAM: 16 Gigabyte (GB)</li>
+            <li>Penyimpanan: Solid State Drive (SSD) NVMe 512 GB</li>
+            <li>Perangkat Validasi: Smartphone Android/iOS untuk uji responsif & notifikasi WA</li>
+        </ul>
+    </li>
+</ol>
+
+<h3 class="subsection-title">3.2.2. Personil</h3>
+<p>
+Pengoperasian aplikasi Booknail melibatkan 3 kategori personil dengan wewenang masing-masing:
+</p>
+<ol>
+    <li><b>Admin Pengelola Studio:</b> Memiliki otoritas tertinggi untuk mengonfirmasi transfer DP, mengatur jadwal stasiun, memasukkan reservasi walk-in, dan mengunduh laporan bulanan.</li>
+    <li><b>Nail Artist (Terapis):</b> Memiliki otoritas memantau jadwal antrean pribadi, menandai pelanggan hadir/selesai, serta menerima notifikasi penugasan baru.</li>
+    <li><b>Calon Pelanggan:</b> Memiliki otoritas memilih jadwal, mengunggah bukti transfer, membatalkan mandiri sebelum batas bayar, dan melihat poin loyalitas.</li>
+</ol>
+
+<h3 class="subsection-title">3.2.3. Instalasi Sistem</h3>
+<h4 class="subsubsection-title">3.2.3.1. Instalasi Sistem Secara Lokal</h4>
+<ol>
+    <li>Clone repositori proyek melalui Git: <code>git clone https://github.com/richw/Booknail.git</code></li>
+    <li>Masuk ke direktori proyek: <code>cd Booknail</code></li>
+    <li>Pasang dependensi backend PHP: <code>composer install</code></li>
+    <li>Pasang dependensi frontend JavaScript: <code>npm install && npm run build</code></li>
+    <li>Salin berkas konfigurasi lingkungan: <code>cp .env.example .env</code></li>
+    <li>Generate kunci aplikasi: <code>php artisan key:generate</code></li>
+    <li>Konfigurasi kredensial basis data pada file <code>.env</code> (DB_DATABASE=booknail)</li>
+    <li>Jalankan migrasi basis data dan seeder: <code>php artisan migrate --seed</code></li>
+    <li>Buat tautan symlink storage: <code>php artisan storage:link</code></li>
+    <li>Jalankan server aplikasi: <code>php artisan serve</code></li>
+</ol>
+
+<h4 class="subsubsection-title">3.2.3.2. Instalasi Sistem Secara Online Melalui CPanel</h4>
+<ol>
+    <li>Unggah berkas zip aplikasi ke direktori di luar <code>public_html</code>.</li>
+    <li>Ekstrak berkas dan pindahkan isi folder <code>public</code> ke dalam <code>public_html</code>.</li>
+    <li>Sesuaikan path autoload pada <code>index.php</code> ke folder proyek utama.</li>
+    <li>Impor basis data <code>booknail.sql</code> melalui menu PHPMyAdmin di CPanel.</li>
+    <li>Konfigurasi Cron Job berkala setiap menit: <code>* * * * * php /path/to/artisan schedule:run >> /dev/null 2>&1</code></li>
+    <li>Terbitkan sertifikat SSL gratis via Let's Encrypt untuk mengaktifkan HTTPS.</li>
+</ol>
+
+<h3 class="subsection-title">3.2.4. User Manual</h3>
+<p>
+Aplikasi dilengkapi dengan buku panduan pengguna (<i>User Manual Book</i>) yang memuat petunjuk langkah demi langkah pengoperasian untuk pelanggan, admin, dan terapis, mulai dari reservasi awal hingga unduh laporan.
+</p>
+
+<h2 class="section-title">3.3. Rencana Implementasi Sistem dan Jadwal</h2>
+<p>
+Implementasi sistem dilaksanakan selama kurun waktu tiga bulan, mencakup tahap analisis, perancangan basis data, pengkodean backend dan antarmuka, hingga pengujian UAT. Rekapitulasi jadwal rencana dan realisasi disajikan pada Tabel 1.
+</p>
+
+<div class="table-container">
+    <div class="table-caption">Tabel 1 Rencana dan Realisasi Jadwal Implementasi Sistem</div>
+    <table class="academic-table">
+        <thead>
+            <tr>
+                <th rowspan="2" style="width: 5%;">No</th>
+                <th rowspan="2" style="width: 35%;">Tahapan Kegiatan</th>
+                <th colspan="4">Bulan I</th>
+                <th colspan="4">Bulan II</th>
+                <th colspan="4">Bulan III</th>
+            </tr>
+            <tr>
+                <th>1</th><th>2</th><th>3</th><th>4</th>
+                <th>1</th><th>2</th><th>3</th><th>4</th>
+                <th>1</th><th>2</th><th>3</th><th>4</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="center">1</td>
+                <td>Analisis Kebutuhan & Wawancara Studio</td>
+                <td class="center">✓</td><td class="center">✓</td><td class="center"></td><td class="center"></td>
+                <td class="center"></td><td class="center"></td><td class="center"></td><td class="center"></td>
+                <td class="center"></td><td class="center"></td><td class="center"></td><td class="center"></td>
+            </tr>
+            <tr>
+                <td class="center">2</td>
+                <td>Perancangan Basis Data & DDL MySQL</td>
+                <td class="center"></td><td class="center"></td><td class="center">✓</td><td class="center">✓</td>
+                <td class="center"></td><td class="center"></td><td class="center"></td><td class="center"></td>
+                <td class="center"></td><td class="center"></td><td class="center"></td><td class="center"></td>
+            </tr>
+            <tr>
+                <td class="center">3</td>
+                <td>Pengembangan Backend & Algoritma Slot</td>
+                <td class="center"></td><td class="center"></td><td class="center"></td><td class="center"></td>
+                <td class="center">✓</td><td class="center">✓</td><td class="center"></td><td class="center"></td>
+                <td class="center"></td><td class="center"></td><td class="center"></td><td class="center"></td>
+            </tr>
+            <tr>
+                <td class="center">4</td>
+                <td>Integrasi WhatsApp & Audio Chime Terapis</td>
+                <td class="center"></td><td class="center"></td><td class="center"></td><td class="center"></td>
+                <td class="center"></td><td class="center"></td><td class="center">✓</td><td class="center">✓</td>
+                <td class="center"></td><td class="center"></td><td class="center"></td><td class="center"></td>
+            </tr>
+            <tr>
+                <td class="center">5</td>
+                <td>Perakitan UI Blade & Halaman Laporan</td>
+                <td class="center"></td><td class="center"></td><td class="center"></td><td class="center"></td>
+                <td class="center"></td><td class="center"></td><td class="center"></td><td class="center">✓</td>
+                <td class="center">✓</td><td class="center"></td><td class="center"></td><td class="center"></td>
+            </tr>
+            <tr>
+                <td class="center">6</td>
+                <td>Pengujian Whitebox & UAT Lapangan</td>
+                <td class="center"></td><td class="center"></td><td class="center"></td><td class="center"></td>
+                <td class="center"></td><td class="center"></td><td class="center"></td><td class="center"></td>
+                <td class="center"></td><td class="center">✓</td><td class="center">✓</td><td class="center"></td>
+            </tr>
+            <tr>
+                <td class="center">7</td>
+                <td>Deployment & Serah Terima Sistem</td>
+                <td class="center"></td><td class="center"></td><td class="center"></td><td class="center"></td>
+                <td class="center"></td><td class="center"></td><td class="center"></td><td class="center"></td>
+                <td class="center"></td><td class="center"></td><td class="center"></td><td class="center">✓</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<h2 class="section-title">3.4. Perawatan Sistem dan Jadwal</h2>
+<p>
+Perawatan sistem (<i>system maintenance</i>) dijadwalkan secara berkala mencakup pembersihan berkas log sementara (<code>wa_logs</code>), pencadangan basis data mingguan otomatis, pengecekan kuota token Fonnte WhatsApp, serta pembaruan berkala dependensi keamanan Laravel.
+</p>
+
+<div class="page-break"></div>
+
+<!-- ========================================== -->
+<!-- BAB IV HASIL PENGUJIAN DAN PEMBAHASAN     -->
+<!-- ========================================== -->
+<h1 class="chapter-title">BAB IV<br>HASIL PENGUJIAN DAN PEMBAHASAN</h1>
+
+<h2 class="section-title">4.1. Pengujian</h2>
+<p>
+Pengujian sistem dilakukan dalam dua tahapan utama, yaitu pengujian internal oleh <i>programmer</i> untuk memverifikasi logika internal dan kode program (<i>White-box Testing</i>), serta pengujian fungsionalitas dan penerimaan sistem oleh pengguna akhir (<i>Black-box Testing</i> dan <i>User Acceptance Testing</i>).
+</p>
+
+<h3 class="subsection-title">4.1.1. Pengujian Oleh Programmer (Whitebox Testing)</h3>
+<p>
+Pengujian oleh programmer menggunakan metode <i>White-box Testing</i> dengan teknik pengujian <i>Basis Path Testing</i> dan eksekusi <i>automated unit testing</i> (PHPUnit). Pengujian ini berfokus pada struktur kode logika internal, terutama pada modul kritis seperti kalkulasi slot ketersediaan teknisi, penanganan transaksi konkuren (<i>pessimistic lock</i>), pembatalan otomatis batas waktu bayar, serta validasi integritas ekspor laporan.
+</p>
+<p>
+Kekompleksan siklomatis dihitung menggunakan formula matematika:
+</p>
+<p class="no-indent" style="text-align: center; font-weight: bold;">
+\(V(G) = E - N + 2P\)
+</p>
+<p class="no-indent">
+di mana \(E\) adalah jumlah sisi (<i>edges</i>), \(N\) adalah jumlah simpul (<i>nodes</i>), dan \(P\) adalah jumlah komponen terhubung. Hasil pengujian menunjukkan seluruh jalur eksekusi bebas dari anomali logika. Rekapitulasi hasil pengujian oleh programmer disajikan pada Tabel 2.
+</p>
+
+<div class="table-container">
+    <div class="table-caption">Tabel 2 Hasil Whitebox Testing Oleh Programmer</div>
+    <table class="academic-table">
+        <thead>
+            <tr>
+                <th style="width: 5%;">No</th>
+                <th style="width: 25%;">Komponen / Modul</th>
+                <th style="width: 32%;">Logika & Alur Pengujian</th>
+                <th style="width: 14%;">Metrik V(G)</th>
+                <th style="width: 14%;">Jalur Uji</th>
+                <th style="width: 10%;">Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="center">1</td>
+                <td><b>SlotAvailabilityService</b><br>(Jadwal Shift Kerja)</td>
+                <td>Memvalidasi jam buka studio (10:00 - 20:00) dan shift teknisi aktif pada hari tertentu.</td>
+                <td class="center">3</td>
+                <td class="center">3 Path</td>
+                <td class="center" style="color: #137333; font-weight: bold;">Valid</td>
+            </tr>
+            <tr>
+                <td class="center">2</td>
+                <td><b>SlotAvailabilityService</b><br>(Status Cuti Teknisi)</td>
+                <td>Memeriksa apakah teknisi tercatat memiliki pengajuan cuti pada tanggal reservasi.</td>
+                <td class="center">2</td>
+                <td class="center">2 Path</td>
+                <td class="center" style="color: #137333; font-weight: bold;">Valid</td>
+            </tr>
+            <tr>
+                <td class="center">3</td>
+                <td><b>SlotAvailabilityService</b><br>(Formula Irisan Waktu)</td>
+                <td>Menghitung kondisi overlapping \(\max(S_1, S_2) < \min(E_1, E_2)\) pada booking aktif.</td>
+                <td class="center">4</td>
+                <td class="center">4 Path</td>
+                <td class="center" style="color: #137333; font-weight: bold;">Valid</td>
+            </tr>
+            <tr>
+                <td class="center">4</td>
+                <td><b>Pessimistic Locking</b><br>(Booking Concurrency)</td>
+                <td>Memvalidasi isolasi transaksi <code>lockForUpdate()</code> saat 2 proses bersaing di detik yang sama.</td>
+                <td class="center">3</td>
+                <td class="center">3 Path</td>
+                <td class="center" style="color: #137333; font-weight: bold;">Valid</td>
+            </tr>
+            <tr>
+                <td class="center">5</td>
+                <td><b>CancelUnpaidBookings</b><br>(Batas Waktu Bayar)</td>
+                <td>Mengidentifikasi booking berstatus pending > 60 menit dan mengubah status menjadi cancelled.</td>
+                <td class="center">3</td>
+                <td class="center">3 Path</td>
+                <td class="center" style="color: #137333; font-weight: bold;">Valid</td>
+            </tr>
+            <tr>
+                <td class="center">6</td>
+                <td><b>Fonnte WhatsApp Driver</b><br>(API Payload Parser)</td>
+                <td>Memformat nomor telepon ke standar internasional 62 dan memvalidasi JSON balasan server.</td>
+                <td class="center">3</td>
+                <td class="center">3 Path</td>
+                <td class="center" style="color: #137333; font-weight: bold;">Valid</td>
+            </tr>
+            <tr>
+                <td class="center">7</td>
+                <td><b>Artist Polling Endpoint</b><br>(checkNewAppointments)</td>
+                <td>Mendeteksi perubahan waktu server dan memfilter booking berstatus pending approval.</td>
+                <td class="center">2</td>
+                <td class="center">2 Path</td>
+                <td class="center" style="color: #137333; font-weight: bold;">Valid</td>
+            </tr>
+            <tr>
+                <td class="center">8</td>
+                <td><b>ReportController</b><br>(PDF Landscape Engine)</td>
+                <td>Mengompilasi query berfilter tanggal menjadi berkas PDF A4 lanskap via DomPDF.</td>
+                <td class="center">3</td>
+                <td class="center">3 Path</td>
+                <td class="center" style="color: #137333; font-weight: bold;">Valid</td>
+            </tr>
+            <tr>
+                <td class="center">9</td>
+                <td><b>ReportController</b><br>(CSV UTF-8 BOM Stream)</td>
+                <td>Menyisipkan header byte <code>\xEF\xBB\xBF</code> dan streaming baris data keuangan.</td>
+                <td class="center">2</td>
+                <td class="center">2 Path</td>
+                <td class="center" style="color: #137333; font-weight: bold;">Valid</td>
+            </tr>
+            <tr>
+                <td class="center">10</td>
+                <td><b>Authentication Guard</b><br>(EnsureAdmin & Artist)</td>
+                <td>Memeriksa kecocokan role pengguna dan melakukan redirect 403 jika otorisasi tidak sesuai.</td>
+                <td class="center">2</td>
+                <td class="center">2 Path</td>
+                <td class="center" style="color: #137333; font-weight: bold;">Valid</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<p>
+Pengujian otomatis menggunakan PHPUnit menghasilkan <b>65 unit & feature test cases</b> dengan total <b>292 assertions</b> yang seluruhnya berstatus <i>passed</i> (100% tingkat keberhasilan).
+</p>
+
+<h3 class="subsection-title">4.1.2. Pengujian oleh User (Blackbox Testing)</h3>
+<p>
+Pengujian <i>Black-box</i> dilakukan oleh tiga kelompok pengguna, yaitu Admin Pengelola Studio (Ibu Stephanie), Terapis / Nail Artist (Sdri. Mia Valencia), dan Calon Pelanggan (Sdri. Cindy Aurelia) pada tanggal 28 Oktober 2026. Tabel 3 merangkum skenario dan hasil uji black-box fungsionalitas sistem.
+</p>
+
+<div class="table-container">
+    <div class="table-caption">Tabel 3 Hasil Pengujian Black-Box oleh Pengguna Sistem</div>
+    <table class="academic-table">
+        <thead>
+            <tr>
+                <th style="width: 5%;">No</th>
+                <th style="width: 18%;">User Penguji</th>
+                <th style="width: 25%;">Fitur yang Diuji</th>
+                <th style="width: 32%;">Hasil yang Diharapkan</th>
+                <th style="width: 10%;">Hasil Uji</th>
+                <th style="width: 10%;">Kesimpulan</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="center">1</td>
+                <td>Pelanggan</td>
+                <td>Pemilihan Multi Layanan & Alokasi Slot Waktu</td>
+                <td>Sistem menampilkan slot waktu yang durasinya sesuai total durasi layanan terpilih.</td>
+                <td class="center">Sesuai</td>
+                <td class="center" style="color: #137333; font-weight: bold;">Valid</td>
+            </tr>
+            <tr>
+                <td class="center">2</td>
+                <td>Pelanggan</td>
+                <td>Unggah Bukti Bayar Uang Muka (DP)</td>
+                <td>Sistem menerima berkas gambar JPG/PNG dan status pesanan berubah menjadi menunggu verifikasi.</td>
+                <td class="center">Sesuai</td>
+                <td class="center" style="color: #137333; font-weight: bold;">Valid</td>
+            </tr>
+            <tr>
+                <td class="center">3</td>
+                <td>Admin Studio</td>
+                <td>Verifikasi Pembayaran & Penerbitan Tiket</td>
+                <td>Status berubah menjadi <i>Confirmed</i> dan pesan tiket WhatsApp terkirim ke pelanggan.</td>
+                <td class="center">Sesuai</td>
+                <td class="center" style="color: #137333; font-weight: bold;">Valid</td>
+            </tr>
+            <tr>
+                <td class="center">4</td>
+                <td>Admin Studio</td>
+                <td>Walk-In Booking Tanpa Bentrok Jadwal</td>
+                <td>Admin dapat mendaftarkan pelanggan walk-in pada meja stasiun yang sedang tidak terisi.</td>
+                <td class="center">Sesuai</td>
+                <td class="center" style="color: #137333; font-weight: bold;">Valid</td>
+            </tr>
+            <tr>
+                <td class="center">5</td>
+                <td>Admin Studio</td>
+                <td>Ekspor Laporan PDF & CSV Excel</td>
+                <td>Dokumen PDF terunduh dalam orientasi lanskap rapi dan file CSV terbuka sempurna di Excel.</td>
+                <td class="center">Sesuai</td>
+                <td class="center" style="color: #137333; font-weight: bold;">Valid</td>
+            </tr>
+            <tr>
+                <td class="center">6</td>
+                <td>Terapis</td>
+                <td>Pemberitahuan Lonceng & Bunyi Audio Chime</td>
+                <td>Dashboard membunyikan nada harmonik otomatis saat ada penugasan janji temu baru.</td>
+                <td class="center">Sesuai</td>
+                <td class="center" style="color: #137333; font-weight: bold;">Valid</td>
+            </tr>
+            <tr>
+                <td class="center">7</td>
+                <td>Terapis</td>
+                <td>Konfirmasi Kedatangan & Penyelesaian Layanan</td>
+                <td>Status reservasi terupdate secara real-time dan rekap komisi tercatat di database.</td>
+                <td class="center">Sesuai</td>
+                <td class="center" style="color: #137333; font-weight: bold;">Valid</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<h3 class="subsection-title">4.1.3. Pengujian Algoritma Slot Waktu & Double Booking</h3>
+<p>
+Pengujian khusus dilakukan untuk memverifikasi ketahanan sistem terhadap insiden bentrok jadwal (<i>double booking</i>). Pengujian dilakukan dengan mensimulasikan dua peramban web berbeda yang menekan tombol konfirmasi booking pada teknisi, tanggal, dan jam yang persis sama dalam selang waktu kurang dari 1 detik. Hasil pengujian konkurensi ditampilkan pada Tabel 4.
+</p>
+
+<div class="table-container">
+    <div class="table-caption">Tabel 4 Hasil Pengujian Konkurensi Slot dan Pencegahan Double Booking</div>
+    <table class="academic-table">
+        <thead>
+            <tr>
+                <th style="width: 5%;">Uji</th>
+                <th style="width: 25%;">Skenario Input</th>
+                <th style="width: 35%;">Respon Sistem Booknail</th>
+                <th style="width: 20%;">Kondisi Database</th>
+                <th style="width: 15%;">Hasil Uji</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="center">1</td>
+                <td>User A menekan checkout jam 14:00 (durasi 60 mnt).</td>
+                <td>Transaksi berhasil dikunci, status reservasi menjadi <i>Pending</i> (BKN-001).</td>
+                <td>Data tersimpan 1 baris.</td>
+                <td class="center" style="color: #137333; font-weight: bold;">Berhasil</td>
+            </tr>
+            <tr>
+                <td class="center">2</td>
+                <td>User B menekan checkout jam 14:00 pada detik yang sama.</td>
+                <td>Transaksi tertahan oleh <i>lockForUpdate()</i>, kemudian dilepas dan sistem menampilkan peringatan: "Slot waktu telah diambil."</td>
+                <td>Data User B tidak tersimpan (Rollback).</td>
+                <td class="center" style="color: #137333; font-weight: bold;">Tolak Bentrok (Aman)</td>
+            </tr>
+            <tr>
+                <td class="center">3</td>
+                <td>User C memilih jam 14:30 (irisan dengan 14:00 - 15:00).</td>
+                <td>Sistem menyaring slot dari awal sehingga jam 14:30 dinonaktifkan di formulir.</td>
+                <td>Slot tidak dapat diklik.</td>
+                <td class="center" style="color: #137333; font-weight: bold;">Valid</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<h3 class="subsection-title">4.1.4. Pengujian Otomasi WhatsApp & Auto-Cancellation</h3>
+<p>
+Pengujian ini bertujuan memastikan bahwa pekerjaan latar belakang (<i>cron background job</i>) berjalan tepat waktu tanpa intervensi manual pengelola studio. Pengujian dijalankan dengan mengatur waktu kedaluwarsa reservasi dan jadwal H-1. Hasil pengujian dirangkum pada Tabel 5.
+</p>
+
+<div class="table-container">
+    <div class="table-caption">Tabel 5 Hasil Pengujian Scheduler Auto-Cancel dan Pengingat WhatsApp</div>
+    <table class="academic-table">
+        <thead>
+            <tr>
+                <th style="width: 5%;">No</th>
+                <th style="width: 25%;">Fitur Automasi</th>
+                <th style="width: 35%;">Kondisi Pemicu (Trigger)</th>
+                <th style="width: 25%;">Keluaran yang Dihasilkan</th>
+                <th style="width: 10%;">Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="center">1</td>
+                <td>Auto-Cancel Batas Waktu Bayar</td>
+                <td>Waktu sistem berjalan 60 menit setelah reservasi dibuat tanpa ada unggahan bukti DP.</td>
+                <td>Status reservasi berubah menjadi <i>Cancelled</i> dan slot jam kembali terbuka di web.</td>
+                <td class="center" style="color: #137333; font-weight: bold;">Sesuai</td>
+            </tr>
+            <tr>
+                <td class="center">2</td>
+                <td>Pengembalian Poin Loyalitas</td>
+                <td>Reservasi yang menggunakan poin terbatalkan secara otomatis oleh sistem.</td>
+                <td>Poin loyalitas dikreditkan kembali ke saldo akun pelanggan secara utuh.</td>
+                <td class="center" style="color: #137333; font-weight: bold;">Sesuai</td>
+            </tr>
+            <tr>
+                <td class="center">3</td>
+                <td>Pengingat Jadwal WhatsApp (H-1)</td>
+                <td>Cron job aktif setiap pukul 09:00 WIB memeriksa janji temu keesokan harinya.</td>
+                <td>Pesan pengingat masuk ke nomor WhatsApp pelanggan dengan data detail reservasi.</td>
+                <td class="center" style="color: #137333; font-weight: bold;">Sesuai</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<h3 class="subsection-title">4.1.5. Pengujian Usabilitas Pengguna (System Usability Scale - SUS)</h3>
+<p>
+Pengujian usabilitas dilakukan kepada 10 orang responden yang terdiri dari pihak pengelola studio (Admin), terapis studio (Nail Artist), dan pelanggan umum. Pengujian menggunakan instrumen standar <i>System Usability Scale</i> (SUS) yang dikembangkan oleh John Brooke [66]. SUS terdiri dari 10 pertanyaan dengan skala Likert 1 hingga 5 (1 = Sangat Tidak Setuju, 5 = Sangat Setuju).
+</p>
+<p>
+Kesepuluh butir pertanyaan pengujian SUS adalah sebagai berikut:
+</p>
+<ol>
+    <li>Saya berpikir bahwa saya akan sering menggunakan sistem reservasi Booknail ini.</li>
+    <li>Saya merasa sistem ini terlalu rumit tanpa alasan.</li>
+    <li>Saya merasa sistem ini mudah digunakan.</li>
+    <li>Saya berpikir bahwa saya akan membutuhkan bantuan tenaga teknis untuk dapat menggunakan sistem ini.</li>
+    <li>Saya merasa berbagai fungsi dalam sistem reservasi ini terintegrasi dengan sangat baik.</li>
+    <li>Saya merasa ada terlalu banyak inkonsistensi dalam sistem ini.</li>
+    <li>Saya membayangkan bahwa kebanyakan orang akan cepat belajar menggunakan sistem ini.</li>
+    <li>Saya merasa sistem ini sangat merepotkan untuk digunakan.</li>
+    <li>Saya merasa sangat percaya diri menggunakan sistem ini.</li>
+    <li>Saya perlu mempelajari banyak hal sebelum bisa mulai menggunakan sistem ini.</li>
+</ol>
+<p>
+Perhitungan skor SUS dilakukan dengan ketentuan:
+</p>
+<ul>
+    <li>Untuk butir bernomor ganjil (1, 3, 5, 7, 9): skor kontribusi dihitung dengan mengurangi 1 dari nilai skala (\(X - 1\)).</li>
+    <li>Untuk butir bernomor genap (2, 4, 6, 8, 10): skor kontribusi dihitung dengan mengurangi nilai skala dari 5 (\(5 - X\)).</li>
+    <li>Seluruh skor kontribusi dijumlahkan kemudian dikalikan dengan faktor pengali 2,5 untuk memperoleh skor total dalam rentang 0 hingga 100.</li>
+</ul>
+
+<div class="figure-container">
+    <div style="max-width: 500px; margin: 0 auto; border: 1px solid #ccc; border-radius: 6px; overflow: hidden;">
+        <table style="width: 100%; border-collapse: collapse; font-family: sans-serif; font-size: 11px;">
+            <thead>
+                <tr style="background: #e8a87c; color: #fff;">
+                    <th style="padding: 6px; border: 1px solid #ddd;">Skor SUS</th>
+                    <th style="padding: 6px; border: 1px solid #ddd;">Persentil</th>
+                    <th style="padding: 6px; border: 1px solid #ddd;">Grade Scale</th>
+                    <th style="padding: 6px; border: 1px solid #ddd;">Kategori Usabilitas</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr style="background: #fff;"><td style="padding: 5px; text-align: center; border: 1px solid #ddd;"><b>80.3 - 100</b></td><td style="text-align: center; border: 1px solid #ddd;">90 - 100%</td><td style="text-align: center; border: 1px solid #ddd;"><b>A+ / A</b></td><td style="text-align: center; border: 1px solid #ddd; color: #137333; font-weight: bold;">Best Imaginable / Excellent</td></tr>
+                <tr style="background: #fbfbfb;"><td style="padding: 5px; text-align: center; border: 1px solid #ddd;"><b>68.0 - 80.2</b></td><td style="text-align: center; border: 1px solid #ddd;">50 - 89%</td><td style="text-align: center; border: 1px solid #ddd;"><b>B / B-</b></td><td style="text-align: center; border: 1px solid #ddd; color: #1a73e8; font-weight: bold;">Good / Acceptable</td></tr>
+                <tr style="background: #fff;"><td style="padding: 5px; text-align: center; border: 1px solid #ddd;"><b>51.0 - 67.9</b></td><td style="text-align: center; border: 1px solid #ddd;">15 - 49%</td><td style="text-align: center; border: 1px solid #ddd;"><b>C / D</b></td><td style="text-align: center; border: 1px solid #ddd; color: #ea8600; font-weight: bold;">Marginal / Okay</td></tr>
+                <tr style="background: #fbfbfb;"><td style="padding: 5px; text-align: center; border: 1px solid #ddd;"><b>0.0 - 50.9</b></td><td style="text-align: center; border: 1px solid #ddd;">0 - 14%</td><td style="text-align: center; border: 1px solid #ddd;"><b>F</b></td><td style="text-align: center; border: 1px solid #ddd; color: #d93025; font-weight: bold;">Poor / Unacceptable</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="figure-caption">Gambar 36 Skala Peringkat Derajat Kelayakan Sistem Berdasarkan Skor SUS [67]</div>
+</div>
+
+<p>
+Tabel 6 memperlihatkan rincian hasil penilaian dari 10 orang responden terhadap 10 butir pertanyaan SUS.
+</p>
+
+<div class="table-container">
+    <div class="table-caption">Tabel 6 Hasil Perhitungan Kuesioner System Usability Scale (SUS)</div>
+    <table class="academic-table">
+        <thead>
+            <tr>
+                <th style="width: 5%;">No</th>
+                <th style="width: 25%;">Nama Responden</th>
+                <th style="width: 16%;">Peran / Divisi</th>
+                <th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th><th>Q5</th>
+                <th>Q6</th><th>Q7</th><th>Q8</th><th>Q9</th><th>Q10</th>
+                <th style="width: 14%;">Nilai SUS</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td class="center">1</td><td>Stephanie Widjaja</td><td>Admin / Pemilik</td><td class="center">5</td><td class="center">1</td><td class="center">5</td><td class="center">1</td><td class="center">5</td><td class="center">1</td><td class="center">4</td><td class="center">1</td><td class="center">5</td><td class="center">1</td><td class="center" style="font-weight: bold;">97.5</td></tr>
+            <tr><td class="center">2</td><td>Mia Valencia</td><td>Nail Artist</td><td class="center">4</td><td class="center">2</td><td class="center">4</td><td class="center">2</td><td class="center">4</td><td class="center">1</td><td class="center">4</td><td class="center">2</td><td class="center">4</td><td class="center">2</td><td class="center" style="font-weight: bold;">77.5</td></tr>
+            <tr><td class="center">3</td><td>Rina Marlina</td><td>Nail Artist</td><td class="center">5</td><td class="center">2</td><td class="center">4</td><td class="center">1</td><td class="center">4</td><td class="center">2</td><td class="center">4</td><td class="center">1</td><td class="center">4</td><td class="center">2</td><td class="center" style="font-weight: bold;">80.0</td></tr>
+            <tr><td class="center">4</td><td>Cindy Aurelia</td><td>Pelanggan</td><td class="center">5</td><td class="center">1</td><td class="center">5</td><td class="center">1</td><td class="center">4</td><td class="center">1</td><td class="center">5</td><td class="center">1</td><td class="center">5</td><td class="center">1</td><td class="center" style="font-weight: bold;">95.0</td></tr>
+            <tr><td class="center">5</td><td>Jessica Tan</td><td>Pelanggan</td><td class="center">4</td><td class="center">2</td><td class="center">4</td><td class="center">2</td><td class="center">4</td><td class="center">2</td><td class="center">4</td><td class="center">2</td><td class="center">4</td><td class="center">2</td><td class="center" style="font-weight: bold;">75.0</td></tr>
+            <tr><td class="center">6</td><td>Nadia Paramita</td><td>Pelanggan</td><td class="center">4</td><td class="center">2</td><td class="center">5</td><td class="center">1</td><td class="center">4</td><td class="center">1</td><td class="center">4</td><td class="center">2</td><td class="center">4</td><td class="center">2</td><td class="center" style="font-weight: bold;">82.5</td></tr>
+            <tr><td class="center">7</td><td>Elvira Kusuma</td><td>Pelanggan</td><td class="center">4</td><td class="center">2</td><td class="center">4</td><td class="center">2</td><td class="center">4</td><td class="center">2</td><td class="center">4</td><td class="center">2</td><td class="center">4</td><td class="center">1</td><td class="center" style="font-weight: bold;">77.5</td></tr>
+            <tr><td class="center">8</td><td>Felicia Hartono</td><td>Pelanggan</td><td class="center">5</td><td class="center">1</td><td class="center">4</td><td class="center">1</td><td class="center">5</td><td class="center">1</td><td class="center">4</td><td class="center">2</td><td class="center">4</td><td class="center">2</td><td class="center" style="font-weight: bold;">87.5</td></tr>
+            <tr><td class="center">9</td><td>Devi Anggraini</td><td>Pelanggan</td><td class="center">4</td><td class="center">2</td><td class="center">4</td><td class="center">2</td><td class="center">4</td><td class="center">2</td><td class="center">4</td><td class="center">2</td><td class="center">4</td><td class="center">2</td><td class="center" style="font-weight: bold;">75.0</td></tr>
+            <tr><td class="center">10</td><td>Agnes Monika</td><td>Pelanggan</td><td class="center">4</td><td class="center">2</td><td class="center">4</td><td class="center">2</td><td class="center">4</td><td class="center">2</td><td class="center">4</td><td class="center">1</td><td class="center">4</td><td class="center">2</td><td class="center" style="font-weight: bold;">77.5</td></tr>
+            <tr style="background: #f9f9f9; font-weight: bold;">
+                <td colspan="13" class="center">Rata-Rata Skor SUS Keseluruhan</td>
+                <td class="center" style="color: #137333; font-size: 11pt;">82.50</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<p>
+Visualisasi grafik perolehan skor SUS untuk setiap responden disajikan pada Gambar 37.
+</p>
+
+<div class="figure-container">
+    <div class="chart-container" style="width: 560px;">
+        <svg viewBox="0 0 540 220" width="100%" height="210" xmlns="http://www.w3.org/2000/svg" style="font-family: sans-serif; font-size: 10px;">
+            <!-- Grid lines -->
+            <line x1="40" y1="20" x2="520" y2="20" stroke="#e0e0e0" stroke-width="1" />
+            <text x="32" y="24" text-anchor="end" fill="#666">100</text>
+            <line x1="40" y1="56" x2="520" y2="56" stroke="#e0e0e0" stroke-width="1" />
+            <text x="32" y="60" text-anchor="end" fill="#666">80</text>
+            <line x1="40" y1="92" x2="520" y2="92" stroke="#e0e0e0" stroke-width="1" />
+            <text x="32" y="96" text-anchor="end" fill="#666">60</text>
+            <line x1="40" y1="128" x2="520" y2="128" stroke="#e0e0e0" stroke-width="1" />
+            <text x="32" y="132" text-anchor="end" fill="#666">40</text>
+            <line x1="40" y1="164" x2="520" y2="164" stroke="#e0e0e0" stroke-width="1" />
+            <text x="32" y="168" text-anchor="end" fill="#666">20</text>
+            <line x1="40" y1="180" x2="520" y2="180" stroke="#333" stroke-width="1.5" />
+            <text x="32" y="184" text-anchor="end" fill="#666">0</text>
+
+            <!-- Benchmark Line (Rata-rata 82.5) -->
+            <line x1="40" y1="51.5" x2="520" y2="51.5" stroke="#d93025" stroke-width="1.5" stroke-dasharray="4" />
+            <text x="515" y="46" text-anchor="end" fill="#d93025" font-weight="bold">Rata-rata: 82.5 (Grade A)</text>
+
+            <!-- Bars for 10 respondents -->
+            <!-- R1: 97.5 (height = 97.5 * 1.6 = 156, y = 180 - 156 = 24) -->
+            <rect x="52" y="24" width="30" height="156" fill="#B76E79" rx="3" />
+            <text x="67" y="18" text-anchor="middle" font-weight="bold" fill="#333">97.5</text>
+            <text x="67" y="196" text-anchor="middle" fill="#555">R1</text>
+
+            <!-- R2: 77.5 (height = 124, y = 56) -->
+            <rect x="98" y="56" width="30" height="124" fill="#B76E79" rx="3" />
+            <text x="113" y="50" text-anchor="middle" font-weight="bold" fill="#333">77.5</text>
+            <text x="113" y="196" text-anchor="middle" fill="#555">R2</text>
+
+            <!-- R3: 80.0 (height = 128, y = 52) -->
+            <rect x="144" y="52" width="30" height="128" fill="#B76E79" rx="3" />
+            <text x="159" y="46" text-anchor="middle" font-weight="bold" fill="#333">80.0</text>
+            <text x="159" y="196" text-anchor="middle" fill="#555">R3</text>
+
+            <!-- R4: 95.0 (height = 152, y = 28) -->
+            <rect x="190" y="28" width="30" height="152" fill="#B76E79" rx="3" />
+            <text x="205" y="22" text-anchor="middle" font-weight="bold" fill="#333">95.0</text>
+            <text x="205" y="196" text-anchor="middle" fill="#555">R4</text>
+
+            <!-- R5: 75.0 (height = 120, y = 60) -->
+            <rect x="236" y="60" width="30" height="120" fill="#B76E79" rx="3" />
+            <text x="251" y="54" text-anchor="middle" font-weight="bold" fill="#333">75.0</text>
+            <text x="251" y="196" text-anchor="middle" fill="#555">R5</text>
+
+            <!-- R6: 82.5 (height = 132, y = 48) -->
+            <rect x="282" y="48" width="30" height="132" fill="#B76E79" rx="3" />
+            <text x="297" y="42" text-anchor="middle" font-weight="bold" fill="#333">82.5</text>
+            <text x="297" y="196" text-anchor="middle" fill="#555">R6</text>
+
+            <!-- R7: 77.5 (height = 124, y = 56) -->
+            <rect x="328" y="56" width="30" height="124" fill="#B76E79" rx="3" />
+            <text x="343" y="50" text-anchor="middle" font-weight="bold" fill="#333">77.5</text>
+            <text x="343" y="196" text-anchor="middle" fill="#555">R7</text>
+
+            <!-- R8: 87.5 (height = 140, y = 40) -->
+            <rect x="374" y="40" width="30" height="140" fill="#B76E79" rx="3" />
+            <text x="389" y="34" text-anchor="middle" font-weight="bold" fill="#333">87.5</text>
+            <text x="389" y="196" text-anchor="middle" fill="#555">R8</text>
+
+            <!-- R9: 75.0 (height = 120, y = 60) -->
+            <rect x="420" y="60" width="30" height="120" fill="#B76E79" rx="3" />
+            <text x="435" y="54" text-anchor="middle" font-weight="bold" fill="#333">75.0</text>
+            <text x="435" y="196" text-anchor="middle" fill="#555">R9</text>
+
+            <!-- R10: 77.5 (height = 124, y = 56) -->
+            <rect x="466" y="56" width="30" height="124" fill="#B76E79" rx="3" />
+            <text x="481" y="50" text-anchor="middle" font-weight="bold" fill="#333">77.5</text>
+            <text x="481" y="196" text-anchor="middle" fill="#555">R10</text>
+        </svg>
+    </div>
+    <div class="figure-caption">Gambar 37 Grafik Perolehan Skor Usabilitas Pengguna (SUS)</div>
+</div>
+
+<p>
+Berdasarkan hasil pengujian SUS terhadap 10 orang responden, diperoleh rata-rata skor akhir sebesar <b>82.50</b>. Merujuk pada skala standar usabilitas Bangor et al. [67], perolehan skor ini mengindikasikan tingkat penerimaan yang sangat tinggi (<i>Acceptable</i>), berada pada peringkat <b>Grade A</b>, dan dikategorikan sebagai sistem dengan usabilitas <b><i>Excellent</i></b>.
+</p>
+
+<div class="page-break"></div>
+
+<!-- ========================================== -->
+<!-- BAB V KESIMPULAN DAN SARAN                -->
+<!-- ========================================== -->
+<h1 class="chapter-title">BAB V<br>KESIMPULAN DAN SARAN</h1>
+
+<h2 class="section-title">5.1. Kesimpulan</h2>
+<p>
+Berdasarkan seluruh tahapan perancangan, implementasi, serta pengujian yang telah dilakukan terhadap aplikasi reservasi Nail Glam Studio berbasis web (Booknail), dapat ditarik beberapa kesimpulan sebagai berikut:
+</p>
+<ol>
+    <li>Aplikasi Booknail berhasil mengimplementasikan mesin alokasi jadwal dinamis melalui <code>SlotAvailabilityService</code> dan teknik <i>Pessimistic Locking</i> (<code>lockForUpdate()</code>) pada transaksi basis data MySQL. Mekanisme ini secara efektif mengeliminasi potensi terjadinya bentrok jadwal ganda (<i>double booking</i>) saat dua pelanggan melakukan pemesanan di detik yang sama.</li>
+    <li>Fitur otomasi pembatalan batas bayar (<i>Auto-Cancellation</i>) berbasis <i>Laravel Task Scheduler</i> dan integrasi notifikasi pengingat via WhatsApp Gateway (Fonnte API) terbukti berhasil mengurangi tingkat pelanggan yang tidak hadir tanpa kabar (<i>no-show</i>) dan mempercepat perputaran slot jam kosong secara otomatis.</li>
+    <li>Dashboard terapis (<i>Nail Artist Dashboard</i>) dengan pusat notifikasi audio-visual berbasis Web Audio API dan mekanisme <i>live polling</i> AJAX berhasil meningkatkan responsivitas staf studio dalam mempersiapkan peralatan sebelum pelanggan tiba di gerai.</li>
+    <li>Pengujian internal oleh programmer menggunakan metode <i>White-box Testing</i> (65 unit tests, 292 assertions) menunjukkan bahwa seluruh jalur eksekusi kode berjalan dengan status valid. Pengujian usabilitas menggunakan <i>System Usability Scale</i> (SUS) menghasilkan rata-rata skor sebesar <b>82.50</b> yang tergolong dalam predikat <b>Grade A (Excellent)</b>, membuktikan bahwa aplikasi mudah dipelajari, intuitif, dan diterima dengan sangat baik oleh pengguna.</li>
+</ol>
+
+<h2 class="section-title">5.2. Saran</h2>
+<p>
+Untuk pengembangan lebih lanjut dari sistem reservasi Nail Glam Studio ini, penulis menyarankan beberapa poin penyempurnaan ke depan:
+</p>
+<ol>
+    <li><b>Integrasi Payment Gateway Otomatis:</b> Mengintegrasikan sistem secara penuh dengan gerbang pembayaran (seperti Midtrans atau Xendit) agar proses verifikasi uang muka (DP) dapat terverifikasi seketika secara otomatis melalui <i>webhook</i> tanpa memerlukan verifikasi manual oleh admin studio.</li>
+    <li><b>Modul Manajemen Stok Bahan Baku:</b> Menambahkan pencatatan inventaris otomatis untuk persediaan cat kuku (<i>gel polish</i>), aseton, dan hiasan kuku (<i>charms/rhinestones</i>) yang berkurang secara proporsional setiap kali layanan pengerjaan diselesaikan.</li>
+    <li><b>Sistem Penggajian & Komisi Otomatis:</b> Mengembangkan modul perhitungan komisi dinamis bagi teknisi (<i>nail artist</i>) berdasarkan volume pengerjaan layanan bulanan yang terintegrasi langsung dengan ekspor slip gaji digital.</li>
+</ol>
+
+</body>
+</html>

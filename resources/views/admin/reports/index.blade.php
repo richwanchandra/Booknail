@@ -256,8 +256,13 @@
                             <div class="text-[10px] text-[#49454F] mt-0.5">⏱ {{ $durationMin }} menit</div>
                         </td>
                         <td class="py-4 px-4 whitespace-nowrap">
-                            <div class="font-semibold text-[#1C1B1B]">{{ $b->artist->user->name ?? 'Belum Ditugaskan' }}</div>
-                            <div class="text-[10px] text-[#49454F]">Nail Artist</div>
+                            <div class="flex items-center gap-2">
+                                <x-artist-avatar :artist="$b->artist" :name="$b->artist->user->name ?? 'Belum Ditugaskan'" class="!w-8 !h-8" />
+                                <div>
+                                    <div class="font-semibold text-[#1C1B1B]">{{ $b->artist->user->name ?? 'Belum Ditugaskan' }}</div>
+                                    <div class="text-[10px] text-[#49454F]">Nail Artist</div>
+                                </div>
+                            </div>
                         </td>
                         <td class="py-4 px-4 whitespace-nowrap">
                             @if($b->is_walk_in)
@@ -299,4 +304,3 @@
     @endif
 </div>
 @endsection
-

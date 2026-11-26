@@ -47,6 +47,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('/booking/store-step1', [FrontendController::class, 'storeStep1'])->name('booking.storeStep1');
     Route::post('/booking/submit', [BookingController::class, 'submitBooking'])->name('booking.submit');
     Route::post('/booking/reset', [BookingController::class, 'resetFlow'])->name('booking.reset');
+    Route::post('/booking/back-to-step-2', [BookingController::class, 'backToStep2'])->name('booking.backToStep2');
     Route::post('/booking/upload-design', [BookingController::class, 'uploadDesign'])->name('booking.uploadDesign');
     Route::post('/booking/select-slot', [BookingController::class, 'selectSlot'])->name('booking.selectSlot');
 
@@ -65,6 +66,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/bookings/{booking}/start', [ArtistDashboardController::class, 'start'])->name('bookings.start');
         Route::post('/bookings/{booking}/complete', [ArtistDashboardController::class, 'complete'])->name('bookings.complete');
         Route::post('/toggle-duty', [ArtistDashboardController::class, 'toggleDuty'])->name('toggleDuty');
+        Route::patch('/profile', [ArtistDashboardController::class, 'updateProfile'])->name('profile.update');
     });
 
     // ============ ADMIN ROUTE GROUP ============

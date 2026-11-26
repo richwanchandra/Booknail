@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Booknail — Premium Nail Art Studio (Glass Tech)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght,500;0,600;0,700;0,800&family=Plus+Jakarta+Sans:wght,300;0,400;0,500;0,600;0,700;0,800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+        serif: ['Playfair Display', 'Georgia', 'serif'],
+      },
+      colors: {
+        primary: '#F4D7D4',
+        surface: '#FBF9F8',
+        container: '#F6F3F2',
+        onsurface: '#1C1B1B',
+        onvariant: '#49454F',
+        outline: '#DCD9D9',
+      },
+      boxShadow: {
+        soft: '0 1px 2px rgba(28,27,27,.04), 0 8px 24px -12px rgba(28,27,27,.08)',
+        card: '0 20px 50px -20px rgba(28,27,27,.18)',
+        glow: '0 0 80px -20px rgba(244,215,212,.9)',
+        ring: 'inset 0 1px 0 rgba(255,255,255,.6)',
+      },
+      borderRadius: { eight: '8px' },
+      backdropBlur: { xs: '2px' },
+    }
+  }
+}
+</script>
+<style type="text/tailwindcss">
+@layer utilities {
+  .gutter   { @apply max-w-7xl mx-auto px-5 sm:px-8 lg:px-12; }
+  .pill     { @apply inline-flex items-center gap-2 rounded-full border border-white/60 bg-white/50 backdrop-blur-xl px-4 py-1.5 text-xs font-semibold text-onvariant shadow-soft; }
+  .btn-prim { @apply inline-flex items-center justify-center gap-2 rounded-full bg-onsurface text-surface font-semibold px-6 py-3 text-sm hover:shadow-card hover:-translate-y-0.5 transition-all; }
+  .btn-soft { @apply inline-flex items-center justify-center gap-2 rounded-full bg-white/70 backdrop-blur-xl border border-outline text-onsurface font-semibold px-6 py-3 text-sm hover:bg-white transition-all shadow-soft; }
+  .glass    { background: rgba(255,255,255,.55); backdrop-filter: blur(20px) saturate(140%); -webkit-backdrop-filter: blur(20px) saturate(140%); border: 1px solid rgba(255,255,255,.8); box-shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 20px 50px -20px rgba(28,27,27,.12); }
+  .glass-dark { background: rgba(28,27,27,.65); backdrop-filter: blur(20px) saturate(140%); -webkit-backdrop-filter: blur(20px) saturate(140%); border: 1px solid rgba(255,255,255,.08); }
+  .mesh-bg::before {
+    content:""; position:absolute; inset:-20%; z-index:-1; pointer-events:none;
+    background:
+      radial-gradient(40% 40% at 20% 20%, rgba(244,215,212,.8), transparent 60%),
+      radial-gradient(35% 35% at 80% 10%, rgba(255,230,200,.7), transparent 60%),
+      radial-gradient(45% 45% at 70% 80%, rgba(230,220,240,.5), transparent 60%),
+      radial-gradient(30% 30% at 10% 90%, rgba(255,220,230,.6), transparent 60%);
+    filter: blur(10px);
+  }
+  .grid-overlay::after {
+    content:""; position:absolute; inset:0; pointer-events:none; z-index:-1;
+    background-image: linear-gradient(rgba(28,27,27,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(28,27,27,.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  }
+  .floating    { animation: floaty 8s ease-in-out infinite; }
+  .floating-slow { animation: floaty 11s ease-in-out infinite; }
+  @keyframes floaty { 0%,100% { transform: translateY(0) rotate(0) } 50% { transform: translateY(-14px) rotate(.6deg) } }
+  .num { font-variant-numeric: tabular-nums; }
+  .dotgrad { background: conic-gradient(from 180deg at 50% 50%, #F4D7D4, #FFE8D6, #E9E2F0, #F4D7D4); }
+}
+</style>
+</head>
+<body class="bg-surface text-onsurface font-sans antialiased selection:bg-primary selection:text-onsurface overflow-x-hidden">
+
+<!-- NAV -->
+<header class="fixed top-0 inset-x-0 z-50 pt-4">
+  <div class="gutter">
+    <nav class="glass rounded-full px-5 h-14 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5 pl-1">
+        <div class="w-8 h-8 rounded-lg dotgrad shadow-soft flex items-center justify-center">
+          <svg viewBox="0 0 24 24" fill="none" class="w-4 h-4 text-onsurface"><path d="M12 2c3 3 5 6 5 9a5 5 0 11-10 0c0-3 2-6 5-9z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <span class="font-serif text-lg font-bold">Booknail</span>
+      </a>
+      <ul class="hidden md:flex items-center gap-1 text-sm text-onvariant">
+        @foreach([['#services','Services'],['#experience','Studio'],['#artists','Artists'],['#pricing','Pricing'],['#faq','FAQ']] as [$l,$t])
+          <li><a href="{{ $l }}" class="rounded-full px-4 py-2 hover:bg-onsurface/5 hover:text-onsurface transition">{{ $t }}</a></li>
+        @endforeach
+      </ul>
+      <div class="flex items-center gap-2">
+        <a href="#" class="hidden sm:inline-flex text-sm font-semibold text-onvariant hover:text-onsurface px-3 py-2">Sign in</a>
+        <a href="#book" class="btn-prim !py-2 !px-4">
+          Book Now
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="relative pt-36 pb-24 mesh-bg grid-overlay overflow-hidden">
+  <div class="gutter">
+    <div class="text-center max-w-4xl mx-auto">
+      <span class="pill">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+        New · Auto reminders via WhatsApp · H-24 & H-2
+      </span>
+      <h1 class="mt-7 font-serif tracking-tight text-[44px] sm:text-[64px] md:text-[84px] leading-[0.98]">
+        Beauty-grade nails.
+        <br/><span class="bg-gradient-to-r from-onsurface via-[#6d5a60] to-onsurface/80 bg-clip-text text-transparent">Booked in under a minute.</span>
+      </h1>
+      <p class="mt-8 text-lg md:text-xl text-onvariant max-w-2xl mx-auto leading-relaxed">
+        The premium nail studio reservation platform. Real-time slot availability, zero double-booking,
+        and certified artists — all in one calm, beautifully designed app.
+      </p>
+      <div class="mt-9 flex flex-wrap items-center justify-center gap-3">
+        <a href="#book" class="btn-prim text-base !px-7 !py-4">
+          Start booking
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#demo" class="btn-soft text-base !px-7 !py-4">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          Watch 60-sec demo
+        </a>
+      </div>
+      <div class="mt-8 text-xs text-onvariant flex items-center justify-center gap-5 flex-wrap">
+        <span class="inline-flex items-center gap-1.5">✓ No credit card required</span>
+        <span class="inline-flex items-center gap-1.5">✓ 24/7 real-time booking</span>
+        <span class="inline-flex items-center gap-1.5">✓ WhatsApp concierge</span>
+      </div>
+    </div>
+
+    <!-- HERO PRODUCT MOCK (Floating glass) -->
+    <div class="relative max-w-6xl mx-auto mt-20 md:mt-28 h-[520px] md:h-[620px]">
+      <!-- main mockup -->
+      <div class="absolute left-1/2 -translate-x-1/2 w-[86%] md:w-[68%] floating">
+        <div class="glass rounded-[28px] p-3 md:p-4 shadow-card">
+          <!-- window bar -->
+          <div class="flex items-center gap-2 px-3 py-2.5">
+            <span class="w-3 h-3 rounded-full bg-[#FF9F94]"></span>
+            <span class="w-3 h-3 rounded-full bg-[#FFCF6C]"></span>
+            <span class="w-3 h-3 rounded-full bg-[#80D47E]"></span>
+            <div class="ml-4 flex-1 max-w-sm mx-auto rounded-lg bg-container/70 px-4 py-1.5 text-xs text-onvariant text-center truncate">
+              🔒 app.booknail.studio / booking / service-selection
+            </div>
+          </div>
+          <div class="grid grid-cols-12 gap-3 mt-3 pb-3">
+            <!-- sidebar -->
+            <aside class="col-span-3 hidden md:block rounded-2xl bg-white/70 p-4 space-y-1 text-sm">
+              <div class="rounded-xl bg-primary/60 text-onsurface font-bold px-3 py-2.5">🗓 Services</div>
+              <div class="rounded-xl px-3 py-2.5 text-onvariant hover:bg-container cursor-pointer">🎨 Artists</div>
+              <div class="rounded-xl px-3 py-2.5 text-onvariant hover:bg-container cursor-pointer">⏰ Time Slot</div>
+              <div class="rounded-xl px-3 py-2.5 text-onvariant hover:bg-container cursor-pointer">💳 Confirm</div>
+              <div class="mt-6 rounded-2xl bg-onsurface text-surface p-4">
+                <div class="text-[10px] uppercase tracking-widest text-surface/60 font-bold">Your cart</div>
+                <div class="mt-2 font-semibold text-sm">Soft Gel Manicure</div>
+                <div class="text-xs text-surface/60">+ Custom Nail Art</div>
+                <div class="mt-4 h-px bg-surface/15"></div>
+                <div class="mt-4 flex items-end justify-between">
+                  <span class="text-xs text-surface/60">Total</span>
+                  <span class="font-bold num">Rp 395k</span>
+                </div>
+              </div>
+            </aside>
+            <!-- content -->
+            <div class="col-span-12 md:col-span-9 space-y-3">
+              <div class="rounded-2xl bg-white/70 p-4">
+                <div class="flex flex-wrap items-center gap-2">
+                  @foreach(['All','Manicure','Pedicure','Extensions','Art','Bridal'] as $i=>$c)
+                  <span class="px-4 py-1.5 rounded-full text-xs font-semibold border {{$i===1?'bg-onsurface text-surface border-onsurface':'bg-white text-onvariant border-outline'}}">{{ $c }}</span>
+                  @endforeach
+                </div>
+              </div>
+              <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+                @foreach([
+                  ['Soft Gel Manicure','Rp 245k','75m','woman hands blush manicure'],
+                  ['Acrylic Ext','Rp 495k','120m','long acrylic nails'],
+                  ['Spa Pedicure','Rp 325k','90m','spa pedicure bowl'],
+                  ['Gel-X Sculpt','Rp 550k','120m','gel-x sculpted nails'],
+                  ['Custom Art','Rp 150k','45m','custom artistic nail design'],
+                  ['Bridal Pack','Rp 1.45M','240m','bridal nails pearl'],
+                ] as [$n,$p,$d,$img])
+                <div class="rounded-2xl bg-white/80 hover:shadow-card hover:-translate-y-1 transition-all border border-white p-3">
+                  <div class="aspect-[4/3] rounded-xl overflow-hidden mb-3 bg-gradient-to-br from-primary/60 to-primary/20">
+                    <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt={{ urlencode('luxury '.$img.' beauty salon aesthetic soft light').'&image_size=square_hd' }}" class="w-full h-full object-cover" alt=""/>
+                  </div>
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="text-sm font-bold leading-tight">{{ $n }}</div>
+                    <div class="shrink-0 text-[10px] rounded-full bg-container px-2 py-0.5 font-semibold text-onvariant">{{ $d }}</div>
+                  </div>
+                  <div class="mt-2 flex items-center justify-between">
+                    <div class="text-sm font-bold num">{{ $p }}</div>
+                    <div class="w-6 h-6 rounded-full bg-onsurface text-surface text-xs flex items-center justify-center">+</div>
+                  </div>
+                </div>
+                @endforeach
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- floating left card -->
+      <div class="absolute top-8 -left-2 md:left-4 w-[240px] floating-slow hidden sm:block">
+        <div class="glass rounded-[20px] p-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-xl">✅</div>
+            <div>
+              <div class="text-[11px] text-onvariant">Double-book check</div>
+              <div class="font-bold text-sm">Slot protected</div>
+            </div>
+          </div>
+          <div class="mt-3 h-1.5 w-full rounded-full bg-container overflow-hidden">
+            <div class="h-full w-[86%] bg-gradient-to-r from-primary to-onsurface rounded-full"></div>
+          </div>
+          <div class="mt-3 flex items-center justify-between text-[10px] text-onvariant"><span>Station & artist verified</span><span class="font-bold text-emerald-600">● LIVE</span></div>
+        </div>
+      </div>
+
+      <!-- floating right card -->
+      <div class="absolute top-24 -right-2 md:right-6 w-[250px] floating hidden sm:block" style="animation-delay: -3s">
+        <div class="glass-dark text-surface rounded-[20px] p-4">
+          <div class="flex items-center justify-between">
+            <div class="text-[11px] text-surface/60 uppercase tracking-widest font-bold">WA Trigger</div>
+            <div class="flex gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span class="text-[10px] text-surface/60">Sent</span>
+            </div>
+          </div>
+          <div class="mt-3 text-xs text-surface/80 leading-relaxed">
+            <span class="text-primary font-bold">✨ Hi [Client]!</span> Booking kamu #BN-2841 untuk
+            <b>Soft Gel Manicure</b> besok 15:30 dengan Artist Maya sudah terkonfirmasi 💕
+          </div>
+          <div class="mt-3 flex gap-2 text-[10px]">
+            <span class="rounded-full bg-surface/10 px-2.5 py-1">Confirmed</span>
+            <span class="rounded-full bg-primary/30 text-primary px-2.5 py-1">H-24</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- bottom KPIs floating -->
+      <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[90%] md:w-[60%]">
+        <div class="glass rounded-[20px] p-4 md:p-5 grid grid-cols-4 gap-4 text-center">
+          <div><div class="text-[10px] text-onvariant font-bold uppercase tracking-widest">Today</div><div class="mt-1 font-serif text-2xl md:text-3xl font-bold num">128</div><div class="text-[10px] text-emerald-600 font-bold">+14% ↑</div></div>
+          <div><div class="text-[10px] text-onvariant font-bold uppercase tracking-widest">Pending DP</div><div class="mt-1 font-serif text-2xl md:text-3xl font-bold num">6</div><div class="text-[10px] text-amber-600 font-bold">auto-cancel 2h</div></div>
+          <div><div class="text-[10px] text-onvariant font-bold uppercase tracking-widest">Fill rate</div><div class="mt-1 font-serif text-2xl md:text-3xl font-bold num">92%</div><div class="text-[10px] text-emerald-600 font-bold">+3.1% ↑</div></div>
+          <div><div class="text-[10px] text-onvariant font-bold uppercase tracking-widest">Artists on</div><div class="mt-1 font-serif text-2xl md:text-3xl font-bold num">7/8</div><div class="text-[10px] text-onvariant">1 on leave</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOGO CLOUD ============ -->
+<section class="gutter py-14">
+  <div class="glass rounded-[24px] py-8 md:py-10 px-6 md:px-10">
+    <p class="text-center text-xs font-bold uppercase tracking-[0.24em] text-onvariant">Powering premium studios that care about</p>
+    <div class="mt-8 grid grid-cols-2 md:grid-cols-5 gap-6 text-center font-serif font-bold text-2xl md:text-3xl text-onvariant/70">
+      <span>Hygiene<sup>®</sup></span>
+      <span>Punctual.</span>
+      <span class="italic">Artistry</span>
+      <span>9-Free</span>
+      <span class="italic">Cruelty-Free</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES 2x2 ============ -->
+<section id="services" class="gutter py-24 md:py-32">
+  <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14">
+    <div>
+      <span class="pill">
+        <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 2l3 7h7l-5.5 4.5L18 22l-6-4-6 4 1.5-8.5L2 9h7z" stroke-linejoin="round"/></svg>
+        Signature services
+      </span>
+      <h2 class="mt-6 font-serif text-4xl md:text-6xl font-bold leading-[1.02] tracking-tight">
+        Top-tier care.<br/>
+        <span class="text-onvariant">Transparent pricing.</span>
+      </h2>
+    </div>
+    <a href="#" class="btn-soft self-start md:self-end">See all services →</a>
+  </div>
+
+  <div class="grid md:grid-cols-2 gap-5">
+    @foreach([
+      ['Soft Gel Manicure','Rp 245k','75 min','Cuticle care + extended wear gel polish + mini hand massage','blush pink gel manicure elegant hands'],
+      ['Acrylic Sculpted Extensions','Rp 495k','120 min','Custom architecture — almond, stiletto, coffin, squoval','sculpted acrylic extension nail art salon'],
+      ['Luxe Spa Pedicure','Rp 325k','90 min','Milk soak + sugar scrub + paraffin mask + gel polish','luxury pedicure spa rose petals milk bath'],
+      ['Bridal Package · Premium','Rp 1.45M','240 min','Mani + pedi + consultation + custom art + trial session','bridal nails pearl gold wedding elegant'],
+    ] as [$n,$p,$d,$desc,$img])
+    <article class="group relative glass rounded-[28px] p-6 md:p-8 hover:shadow-card hover:-translate-y-1 transition-all overflow-hidden">
+      <div class="absolute -right-20 -top-20 w-64 h-64 rounded-full bg-primary/50 blur-3xl opacity-0 group-hover:opacity-100 transition"></div>
+      <div class="relative grid grid-cols-12 gap-5 items-center">
+        <div class="col-span-5 md:col-span-4">
+          <div class="aspect-square rounded-[20px] overflow-hidden shadow-soft bg-gradient-to-br from-primary/60 to-primary/10">
+            <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt={{ urlencode('luxury '.$img.', macro closeup, soft warm lighting, beauty salon').'&image_size=square_hd' }}"
+                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt=""/>
+          </div>
+        </div>
+        <div class="col-span-7 md:col-span-8">
+          <div class="flex items-center gap-2">
+            <span class="rounded-full bg-onsurface text-surface text-[10px] font-bold uppercase tracking-widest px-2.5 py-1">From</span>
+            <span class="text-[10px] text-onvariant font-semibold">⏱ {{ $d }}</span>
+          </div>
+          <h3 class="mt-3 font-serif text-2xl md:text-3xl font-bold leading-tight">{{ $n }}</h3>
+          <p class="mt-3 text-sm text-onvariant leading-relaxed">{{ $desc }}</p>
+          <div class="mt-5 flex items-end justify-between gap-4 flex-wrap">
+            <div>
+              <div class="font-serif text-3xl md:text-4xl font-bold num">{{ $p }}</div>
+              <div class="text-xs text-onvariant">incl. tax · 100% money-back guarantee</div>
+            </div>
+            <a href="#" class="btn-prim !py-2.5 !px-5">
+              Book
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </article>
+    @endforeach
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE — SPLIT + FEATURE MATRIX ============ -->
+<section id="experience" class="relative py-28 md:py-36 mesh-bg overflow-hidden">
+  <div class="gutter relative grid md:grid-cols-12 gap-10 md:gap-16">
+    <div class="md:col-span-5 md:order-2 md:pl-4">
+      <span class="pill">🛡 Studio-level standards</span>
+      <h2 class="mt-6 font-serif text-4xl md:text-5xl font-bold tracking-tight leading-[1.04]">
+        Everything a great nail experience needs — <em class="italic text-onvariant">minus the friction.</em>
+      </h2>
+      <p class="mt-6 text-onvariant leading-relaxed">
+        From sterilization to WhatsApp reminders, every detail in the studio and on the platform is crafted for calm, confidence, and consistency.
+      </p>
+
+      <div class="mt-10 space-y-4">
+        @foreach([
+          ['🔬','Medical-grade hygiene','Autoclave sterilization + single-use buffers & files.'],
+          ['🎨','200+ hrs Artist Academy','Every artist is certified & trained in-house.'],
+          ['📱','24/7 online booking','Real-time availability, no hidden slots.'],
+          ['💬','WA automated triggers','Confirmed status & H-24 / H-2 reminders auto-sent.'],
+          ['⏳','Auto-cancel (2h DP)','Slots auto-release if DP is unverified within 2 hours.'],
+        ] as [$i,$t,$d])
+        <div class="glass rounded-2xl p-4 flex items-start gap-4 hover:shadow-soft hover:-translate-y-0.5 transition-all">
+          <div class="w-10 h-10 rounded-xl bg-primary/60 flex items-center justify-center text-lg shrink-0">{{ $i }}</div>
+          <div>
+            <div class="font-bold text-sm">{{ $t }}</div>
+            <div class="text-xs text-onvariant mt-1 leading-relaxed">{{ $d }}</div>
+          </div>
+        </div>
+        @endforeach
+      </div>
+    </div>
+
+    <!-- Side image collage glass -->
+    <div class="md:col-span-7 md:order-1 relative h-[640px]">
+      <div class="absolute left-4 top-4 w-[58%] h-[62%] rounded-[28px] overflow-hidden shadow-card border border-white floating">
+        <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=minimal%20luxury%20beauty%20nail%20salon%20interior%20pale%20ivory%20wall%20blush%20pink%20velvet%20pendant%20lamp%20soft%20light%20aesthetic&image_size=portrait_4_3" class="w-full h-full object-cover" alt="Studio"/>
+      </div>
+      <div class="absolute right-0 top-28 w-[48%] h-[46%] rounded-[28px] overflow-hidden shadow-card border border-white floating-slow" style="animation-delay:-4s">
+        <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=closeup%20nail%20artist%20hands%20wearing%20sterile%20gloves%20working%20with%20clean%20tools%20hygiene&image_size=square_hd" class="w-full h-full object-cover" alt="Hygiene"/>
+      </div>
+      <div class="absolute left-10 bottom-6 w-[60%]">
+        <div class="glass rounded-[24px] p-5 shadow-card">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold text-onsurface">Studio capacity · Friday</span>
+            <span class="pill !py-0.5 !px-2.5">Live</span>
+          </div>
+          <div class="mt-4 grid grid-cols-8 gap-1.5">
+            @foreach(array_fill(0,32,1) as $k=>$v)
+              @php($s = $k<4?'bg-outline':($k%7===0?'bg-primary':($k%9===0?'bg-outline':'bg-onsurface/85')))
+              <div class="aspect-[2/3] rounded-md {{$s}}"></div>
+            @endforeach
+          </div>
+          <div class="mt-4 flex items-center justify-between text-[10px] text-onvariant">
+            <div class="flex items-center gap-3">
+              <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded bg-onsurface/85"></span>Booked</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded bg-primary"></span>Selected</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded bg-outline"></span>Free</span>
+            </div>
+            <span class="font-bold text-onsurface">Avg 87% fill · 9–21</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ARTISTS ============ -->
+<section id="artists" class="gutter py-28 md:py-36">
+  <div class="text-center max-w-2xl mx-auto mb-16">
+    <span class="pill">✦ Certified Artists</span>
+    <h2 class="mt-6 font-serif text-4xl md:text-5xl font-bold tracking-tight">Choose the artist that matches your style.</h2>
+    <p class="mt-5 text-onvariant">Specialties, portfolios, and real-time availability — book the exact artist you love.</p>
+  </div>
+  <ul class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+    @foreach([
+      ['Maya Adinda','Bridal · Classic','5.0 · 248 reviews'],
+      ['Siti Rahmawati','3D Foil · Glam','4.9 · 192 reviews'],
+      ['Aurelia P.','Anime · Kawaii','4.9 · 141 reviews'],
+      ['Rara Kusuma','Minimal · Nude','4.8 · 167 reviews'],
+    ] as $i=>[$n,$sp,$r])
+    <li class="glass rounded-[24px] p-5 hover:shadow-card hover:-translate-y-1.5 transition-all">
+      <div class="relative aspect-square rounded-2xl overflow-hidden mb-5 bg-gradient-to-br from-primary via-primary/60 to-primary/20">
+        <div class="absolute inset-0 flex items-center justify-center">
+          <div class="text-[92px] font-serif font-bold text-onsurface/75">{{ substr($n,0,1) }}</div>
+        </div>
+        <div class="absolute top-3 left-3 flex items-center gap-1 glass-dark text-surface rounded-full px-3 py-1 text-[10px] font-bold">
+          ⭐ {{ explode(' · ',$r)[0] }}
+        </div>
+      </div>
+      <h3 class="font-serif text-xl font-bold">{{ $n }}</h3>
+      <p class="text-sm text-onvariant">{{ $sp }}</p>
+      <div class="mt-4 flex flex-wrap gap-1.5">
+        @foreach(explode(' · ',$sp) as $tag)
+        <span class="text-[10px] rounded-full bg-primary/60 text-onsurface px-2.5 py-1 font-semibold">{{ $tag }}</span>
+        @endforeach
+      </div>
+      <div class="mt-5 pt-5 border-t border-outline flex items-center justify-between text-xs text-onvariant">
+        <span>{{ explode(' · ',$r)[1] }}</span>
+        <a href="#" class="font-bold text-onsurface inline-flex items-center gap-1 hover:gap-2 transition-all">Book →</a>
+      </div>
+    </li>
+    @endforeach
+  </ul>
+</section>
+
+<!-- ============ INTEGRATIONS / TECH STACK ============ -->
+<section class="gutter pb-10">
+  <div class="glass rounded-[28px] p-8 md:p-12 relative overflow-hidden">
+    <div class="absolute -left-20 -bottom-20 w-80 h-80 rounded-full bg-primary/50 blur-3xl"></div>
+    <div class="absolute -right-10 top-0 w-80 h-80 rounded-full bg-[#E9E2F0] blur-3xl"></div>
+    <div class="relative grid md:grid-cols-12 gap-10 items-center">
+      <div class="md:col-span-6">
+        <span class="pill">⚙️ Built for operations</span>
+        <h2 class="mt-6 font-serif text-3xl md:text-4xl font-bold leading-tight tracking-tight max-w-xl">
+          Admin dashboard, KPIs, reporting, and WA triggers — pre-integrated.
+        </h2>
+        <p class="mt-5 text-onvariant max-w-lg">
+          Salon managers get a complete operations suite: appointment feed, technician schedules, mini calendar, quick actions & CSV exports.
+        </p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <span class="pill">📊 Live KPI cards</span>
+          <span class="pill">📅 Mini calendar</span>
+          <span class="pill">✅ Status pipeline</span>
+          <span class="pill">💬 WA API</span>
+          <span class="pill">⏰ Auto-cancel job</span>
+        </div>
+      </div>
+      <div class="md:col-span-6">
+        <div class="glass-dark rounded-[20px] p-4 md:p-5 text-surface shadow-card">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="text-[11px] text-surface/50 uppercase tracking-widest font-bold">Admin · Today overview</div>
+              <div class="mt-1 font-semibold text-sm">Friday · August 21, 2026</div>
+            </div>
+            <div class="pill !bg-surface/10 !border-surface/10 !text-surface text-[10px]">🔴 3 pending DP</div>
+          </div>
+          <div class="mt-5 grid grid-cols-3 gap-3">
+            <div class="rounded-2xl bg-surface/5 p-4">
+              <div class="text-[10px] text-surface/50 font-bold uppercase">Bookings</div>
+              <div class="mt-2 font-serif text-3xl font-bold">128</div>
+              <div class="mt-2 text-[10px] text-emerald-400 font-bold">+14% vs yesterday</div>
+            </div>
+            <div class="rounded-2xl bg-surface/5 p-4">
+              <div class="text-[10px] text-surface/50 font-bold uppercase">Pending</div>
+              <div class="mt-2 font-serif text-3xl font-bold">Rp 4.8M</div>
+              <div class="mt-2 text-[10px] text-primary font-bold">6 invoices</div>
+            </div>
+            <div class="rounded-2xl bg-surface/5 p-4">
+              <div class="text-[10px] text-surface/50 font-bold uppercase">Artists</div>
+              <div class="mt-2 font-serif text-3xl font-bold">7/8</div>
+              <div class="mt-2 text-[10px] text-surface/50">1 leave</div>
+            </div>
+          </div>
+          <div class="mt-5 rounded-2xl bg-surface/5 overflow-hidden">
+            <div class="px-4 py-3 text-[11px] text-surface/50 uppercase tracking-widest font-bold border-b border-white/5">Upcoming</div>
+            @foreach([
+              ['10:00','Anastasya M.','Soft Gel + Bridal','Maya','Confirmed'],
+              ['10:30','Jessica W.','Gel-X Ext','Siti','Waiting'],
+              ['11:00','Rina K.','Spa Pedicure','Aurelia','Pending'],
+            ] as [$t,$n,$s,$a,$st])
+            <div class="px-4 py-3 flex items-center gap-4 border-b border-white/5 last:border-0">
+              <div class="font-mono font-bold text-sm num w-12">{{ $t }}</div>
+              <div class="flex-1 min-w-0">
+                <div class="text-sm font-semibold truncate">{{ $n }}</div>
+                <div class="text-xs text-surface/50 truncate">{{ $s }} · {{ $a }}</div>
+              </div>
+              <span class="text-[10px] font-bold rounded-full px-2.5 py-1 {{ $st==='Confirmed'?'bg-emerald-400/20 text-emerald-300':($st==='Waiting'?'bg-primary/25 text-primary':'bg-amber-400/20 text-amber-300') }}">{{ $st }}</span>
+            </div>
+            @endforeach
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIAL ============ -->
+<section class="gutter py-28 md:py-36">
+  <div class="grid md:grid-cols-12 gap-10 items-center">
+    <div class="md:col-span-5">
+      <span class="pill">💬 Loved by 5,240+ clients</span>
+      <h2 class="mt-6 font-serif text-4xl md:text-5xl font-bold leading-[1.02] tracking-tight">
+        Don't take our word for it.
+      </h2>
+      <p class="mt-5 text-onvariant">
+        Average 4.9 ★ rating from 3,200+ verified reviews. Join the members who book monthly.
+      </p>
+      <div class="mt-8 flex items-center gap-5">
+        <div class="flex -space-x-3">
+          @foreach(['bg-primary','bg-[#FFE8D6]','bg-[#E9E2F0]','bg-primary/60'] as $c)
+          <div class="w-10 h-10 rounded-full border-2 border-surface {{$c}}"></div>
+          @endforeach
+        </div>
+        <div class="text-sm">
+          <div class="text-amber-500 font-bold">★★★★★ 4.9 / 5.0</div>
+          <div class="text-onvariant">Verified reviews · 3,248</div>
+        </div>
+      </div>
+    </div>
+    <div class="md:col-span-7 grid sm:grid-cols-2 gap-5">
+      @foreach([
+        ['Anastasya M.','Manicure-nya paling tahan lama. Sudah 3 minggu gel manicurenya masih cantik, tidak pecah sama sekali. Artist-nya detail banget sesuai request Pinterest saya. Wajib coba!','★★★★★'],
+        ['Jessica W.','Booking system TOP! Slot waktunya akurat, tidak bentrok. Reminder via WA juga dapet, jadi tidak pernah lupa jadwal. Artist Maya hasilnya selalu sempurna.','★★★★★'],
+        ['Salma N.','Pelayanan VIP banget. Dapat welcome drink, pijat tangan, dan snack kecil selama perawatan. Pengalaman spa mewah dengan harga yang masih terjangkau.','★★★★★'],
+        ['Dewi L.','Gak perlu antri lama, pilih jadwal dari rumah dan bayar DP lewat transfer. Pas datang langsung dilayani. Hasil nail art bridal saya bikin nangis, cantik banget!','★★★★★'],
+      ] as [$n,$c,$r])
+      <figure class="glass rounded-[24px] p-6 hover:shadow-card hover:-translate-y-1 transition-all">
+        <div class="text-amber-500">{{ $r }}</div>
+        <blockquote class="mt-4 text-sm text-onvariant leading-relaxed">“{{ $c }}”</blockquote>
+        <figcaption class="mt-6 flex items-center gap-3 pt-5 border-t border-outline">
+          <div class="w-10 h-10 rounded-full dotgrad flex items-center justify-center font-serif font-bold text-onsurface">{{ substr($n,0,1) }}</div>
+          <div>
+            <div class="text-sm font-bold">{{ $n }}</div>
+            <div class="text-xs text-onvariant">Verified client ✓</div>
+          </div>
+        </figcaption>
+      </figure>
+      @endforeach
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING / CTA ============ -->
+<section id="book" class="gutter pb-28 md:pb-36 relative overflow-hidden">
+  <div class="relative rounded-[32px] overflow-hidden p-8 md:p-16 text-surface bg-onsurface">
+    <!-- Mesh glows -->
+    <div class="absolute -top-40 left-[10%] w-[500px] h-[500px] rounded-full bg-primary/50 blur-3xl"></div>
+    <div class="absolute -bottom-40 right-[10%] w-[500px] h-[500px] rounded-full bg-[#FFE8D6]/40 blur-3xl"></div>
+    <div class="absolute inset-0 opacity-[0.05]" style="background-image: radial-gradient(#fff 1px, transparent 1px); background-size: 22px 22px;"></div>
+
+    <div class="relative grid md:grid-cols-12 gap-10 items-center">
+      <div class="md:col-span-7">
+        <span class="inline-flex items-center gap-2 rounded-full border border-surface/15 bg-surface/5 px-4 py-1.5 text-xs font-bold">
+          ✨ Welcome offer
+        </span>
+        <h2 class="mt-6 font-serif font-bold tracking-tight text-[40px] md:text-[72px] leading-[0.95]">
+          Ready to book your<br/>
+          <em class="italic text-primary">best nails ever?</em>
+        </h2>
+        <p class="mt-6 text-surface/70 text-lg max-w-xl">
+          Install-free progressive web app. Real-time slot confirmations. WhatsApp reminders. And — if it's your first time — <span class="bg-primary/15 text-primary px-2 py-0.5 rounded font-mono font-bold">GLAM20</span> saves you 20%.
+        </p>
+      </div>
+      <div class="md:col-span-5">
+        <div class="glass-dark rounded-[24px] p-6 md:p-7 shadow-card">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="text-surface/60 text-xs uppercase tracking-widest font-bold">Quick estimate</div>
+              <div class="mt-2 font-serif text-2xl font-bold">Signature Manicure</div>
+            </div>
+            <span class="rounded-full bg-primary text-onsurface font-bold text-xs px-3 py-1">15% OFF</span>
+          </div>
+          <div class="mt-6 space-y-3 text-sm">
+            <div class="flex justify-between text-surface/80"><span>Soft Gel Manicure (75m)</span><span>Rp 245.000</span></div>
+            <div class="flex justify-between text-surface/80"><span>Custom Nail Art (30m)</span><span>Rp 150.000</span></div>
+            <div class="flex justify-between text-surface/60"><span>Welcome code · GLAM20</span><span>- Rp 79.000</span></div>
+          </div>
+          <div class="mt-6 pt-5 border-t border-surface/10 flex items-end justify-between">
+            <div>
+              <div class="text-[11px] text-surface/50 uppercase tracking-widest font-bold">You pay</div>
+              <div class="font-serif text-4xl font-bold num">Rp 316k</div>
+            </div>
+            <div class="text-right text-[11px] text-surface/50">
+              DP to lock slot<br/>
+              <span class="text-primary font-bold">min. Rp 100k · 2h</span>
+            </div>
+          </div>
+          <div class="mt-7 flex flex-col gap-3">
+            <a href="#" class="btn-prim !bg-primary !text-onsurface w-full justify-center !py-4 text-base hover:brightness-95">
+              Book this combo →
+            </a>
+            <a href="#" class="rounded-full w-full justify-center !py-4 text-base inline-flex items-center gap-2 border border-surface/15 hover:bg-surface/5 transition text-sm font-semibold">
+              💬 Chat concierge on WA
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="border-t border-outline/70">
+  <div class="gutter py-16 grid md:grid-cols-12 gap-10">
+    <div class="md:col-span-5">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-lg dotgrad shadow-soft flex items-center justify-center">
+          <svg viewBox="0 0 24 24" fill="none" class="w-4.5 h-4.5 text-onsurface"><path d="M12 2c3 3 5 6 5 9a5 5 0 11-10 0c0-3 2-6 5-9z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <span class="font-serif text-xl font-bold">Booknail</span>
+      </div>
+      <p class="mt-6 text-sm text-onvariant max-w-md leading-relaxed">
+        Premium nail art studio & reservation platform. Trusted by 5,240+ clients and growing. Booknail is a "Luminous Petals" studio experience.
+      </p>
+      <div class="mt-7 flex gap-3">
+        @foreach(['IG','TT','WA','YT'] as $s)
+          <a href="#" class="w-10 h-10 rounded-full glass flex items-center justify-center text-xs font-bold hover:shadow-soft transition">{{ $s }}</a>
+        @endforeach
+      </div>
+    </div>
+    <div class="md:col-span-7 grid grid-cols-3 gap-6 text-sm">
+      <div>
+        <div class="text-[11px] uppercase tracking-widest text-onvariant font-bold mb-5">Platform</div>
+        <ul class="space-y-3 text-onvariant">
+          <li><a href="#" class="hover:text-onsurface">Services</a></li>
+          <li><a href="#" class="hover:text-onsurface">Artists</a></li>
+          <li><a href="#" class="hover:text-onsurface">Membership</a></li>
+          <li><a href="#" class="hover:text-onsurface">Gift cards</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="text-[11px] uppercase tracking-widest text-onvariant font-bold mb-5">Studio</div>
+        <ul class="space-y-3 text-onvariant">
+          <li><a href="#" class="hover:text-onsurface">Locations</a></li>
+          <li><a href="#" class="hover:text-onsurface">Hygiene</a></li>
+          <li><a href="#" class="hover:text-onsurface">Careers</a></li>
+          <li><a href="#" class="hover:text-onsurface">Press kit</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="text-[11px] uppercase tracking-widest text-onvariant font-bold mb-5">Help</div>
+        <ul class="space-y-3 text-onvariant">
+          <li><a href="#" class="hover:text-onsurface">Help center</a></li>
+          <li><a href="#" class="hover:text-onsurface">Cancellation</a></li>
+          <li><a href="#" class="hover:text-onsurface">Privacy</a></li>
+          <li><a href="#" class="hover:text-onsurface">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-outline/70">
+    <div class="gutter py-6 flex flex-wrap items-center justify-between gap-4 text-xs text-onvariant">
+      <div>© 2026 Booknail · Luminous Petals Studio. Crafted with care in Jakarta 🌸</div>
+      <div class="flex gap-6">
+        <span class="inline-flex items-center gap-1.5">🇮🇩 ID · English / Bahasa</span>
+        <span>v 2.6.1</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -6,9 +6,6 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Booking Appointment — {{ config('app.name') }}</title>
     <meta name="description" content="Booking appointment nail art premium di Booknail Studio.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <x-fcm-scripts />
 </head>
@@ -85,7 +82,7 @@
         </div>
         @if($hasStep1)
             <div class="mt-4 flex justify-center">
-                <form action="{{ route('booking.reset') }}" method="POST">
+                <form id="bookingResetForm" action="{{ route('booking.reset') }}" method="POST">
                     @csrf
                     <button type="submit" class="text-xs font-bold text-[#79747E] hover:text-[#B76E79] transition inline-flex items-center gap-1.5 cursor-pointer">
                         <x-lucide-rotate-ccw class="w-3.5 h-3.5" />
@@ -125,7 +122,7 @@
                     <form action="{{ route('booking.storeStep1') }}" method="POST" id="step1Form">
                         @csrf
 
-                        <div class="card">
+                        <div class="card p-4 sm:p-6">
                             <div class="flex items-center justify-between mb-6">
                                 <div>
                                     <h2 class="font-serif text-2xl font-extrabold text-gray-900 flex items-center gap-2">
@@ -137,6 +134,18 @@
                             </div>
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 @foreach($services as $svc)
+                                    @php
+                                        $storedServiceImage = $svc->image ?? $svc->service_image ?? null;
+                                        $serviceImageUrl = null;
+
+                                        if ($storedServiceImage) {
+                                            $serviceImageUrl = str_starts_with($storedServiceImage, 'data:image')
+                                                ? $storedServiceImage
+                                                : (Storage::disk('public')->exists($storedServiceImage)
+                                                    ? Storage::disk('public')->url($storedServiceImage)
+                                                    : null);
+                                        }
+                                    @endphp
                                     <label class="service-card card-option relative block p-4 rounded-2xl border transition-all cursor-pointer select-none
                                         {{ $preselectedService && $preselectedService->id === $svc->id ? 'border-brand-500 bg-brand-50/50' : 'border-gray-100 bg-white hover:bg-gray-50 hover:border-brand-200' }}"
                                         data-price="{{ $svc->price }}"
@@ -148,9 +157,18 @@
                                             <x-icon name="check" class="w-3.5 h-3.5 text-white opacity-0 peer-checked:opacity-100 transition" />
                                         </div>
                                         <div class="flex gap-3 pr-8">
-                                            <div class="w-14 h-14 rounded-xl shrink-0 overflow-hidden gradient-brand flex items-center justify-center text-white">
-                                                <x-icon name="{{ $svc->category->icon ?? 'sparkles' }}" class="w-7 h-7" />
-                                            </div>
+                                            @if($serviceImageUrl)
+                                                <img src="{{ $serviceImageUrl }}"
+                                                    class="w-14 h-14 rounded-xl shrink-0 overflow-hidden object-cover border border-gray-100"
+                                                    alt="{{ $svc->name }}"
+                                                    loading="lazy"
+                                                    decoding="async">
+                                            @else
+                                                <div class="w-14 h-14 rounded-xl shrink-0 overflow-hidden gradient-brand flex items-center justify-center text-white"
+                                                    aria-hidden="true">
+                                                    <x-icon name="{{ $svc->category->icon ?? 'sparkles' }}" class="w-7 h-7" />
+                                                </div>
+                                            @endif
                                             <div class="min-w-0 flex-1">
                                                 <h3 class="font-bold text-gray-900 text-sm leading-tight line-clamp-2">{{ $svc->name }}</h3>
                                                 <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
@@ -229,18 +247,23 @@
 document.addEventListener('DOMContentLoaded', function() {
     const services = document.querySelectorAll('.svc-checkbox');
     const cards = document.querySelectorAll('.service-card');
-    const countEl = document.getElementById('selectedServiceCount');
-    const subTotalEl = document.getElementById('subtotalAmount');
-    const grandTotalEl = document.getElementById('grandTotal');
-    const dpAmountEl = document.getElementById('dpAmount');
-    const totalDurationEl = document.getElementById('totalDuration');
-    const summaryEl = document.getElementById('summaryServices');
-    if (summaryEl) {
+    const subTotalEls = document.querySelectorAll('[data-subtotal-amount]');
+    const grandTotalEls = document.querySelectorAll('[data-grand-total]');
+    const dpAmountEls = document.querySelectorAll('[data-dp-amount]');
+    const totalDurationEls = document.querySelectorAll('[data-total-duration]');
+    const summaryEls = document.querySelectorAll('[data-summary-services]');
+    if (summaryEls.length > 0) {
         const fmt = (n) => 'Rp ' + n.toLocaleString('id-ID');
+        const escapeHtml = (value) => String(value)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#039;');
         function updateSummary() {
             let total = 0, duration = 0, count = 0, items = [];
-            cards.forEach((card, idx) => {
-                const cb = services[idx];
+            cards.forEach((card) => {
+                const cb = card.querySelector('.svc-checkbox');
                 const price = parseFloat(card.dataset.price);
                 const dur = parseInt(card.dataset.duration);
                 const name = card.querySelector('h3').textContent.trim();
@@ -255,27 +278,29 @@ document.addEventListener('DOMContentLoaded', function() {
                     card.classList.remove('border-brand-500','bg-brand-50/50');
                 }
             });
-            if (countEl) countEl.textContent = count;
-            if (subTotalEl) subTotalEl.textContent = fmt(total);
-            if (grandTotalEl) grandTotalEl.textContent = fmt(total);
-            if (dpAmountEl) dpAmountEl.textContent = fmt(Math.ceil(total * 0.3));
-            if (totalDurationEl) {
-                const h = Math.floor(duration/60), m = duration%60;
-                totalDurationEl.textContent = (h>0&&m>0?`${h}j ${m}m`:(h>0?`${h} jam`:`${m} menit`));
-            }
+            subTotalEls.forEach(el => { el.textContent = fmt(total); });
+            grandTotalEls.forEach(el => { el.textContent = fmt(total); });
+            dpAmountEls.forEach(el => { el.textContent = fmt(Math.ceil(total * 0.3)); });
+            const h = Math.floor(duration/60), m = duration%60;
+            const durationText = (h>0&&m>0?`${h}j ${m}m`:(h>0?`${h} jam`:`${m} menit`));
+            totalDurationEls.forEach(el => { el.textContent = durationText; });
+            const emptySummary = `<div class="text-center py-6 text-[#49454F] text-xs"><div class="w-10 h-10 mx-auto mb-2 rounded-xl bg-brand-50 border border-brand-100 flex items-center justify-center text-brand-500"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2Z"/></svg></div>Belum ada layanan dipilih</div>`;
+            const populatedSummary = items.map(it => `
+                <div class="flex items-start gap-3 p-3 rounded-xl bg-gray-50">
+                    <div class="w-8 h-8 rounded-lg gradient-brand text-white flex items-center justify-center shrink-0"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+                    <div class="flex-1 min-w-0">
+                        <div class="font-bold text-gray-900 text-sm leading-tight">${escapeHtml(it.name)}</div>
+                        <div class="text-xs text-gray-500 mt-0.5">${escapeHtml(it.cat)} · ${Math.floor(it.dur/60)?Math.floor(it.dur/60)+'j ':''}${it.dur%60}m</div>
+                    </div>
+                    <div class="font-bold text-brand-700 text-sm shrink-0">${fmt(it.price)}</div>
+                </div>`).join('');
+            summaryEls.forEach(summaryEl => {
             if (count === 0) {
-                summaryEl.innerHTML = `<div class="text-center py-6 text-gray-400 text-sm"><div class="w-10 h-10 mx-auto mb-2 rounded-xl bg-brand-50 border border-brand-100 flex items-center justify-center text-brand-500"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2Z"/></svg></div>Belum ada layanan dipilih</div>`;
+                    summaryEl.innerHTML = emptySummary;
             } else {
-                summaryEl.innerHTML = items.map(it => `
-                    <div class="flex items-start gap-3 p-3 rounded-xl bg-gray-50">
-                        <div class="w-8 h-8 rounded-lg gradient-brand text-white flex items-center justify-center shrink-0"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
-                        <div class="flex-1 min-w-0">
-                            <div class="font-bold text-gray-900 text-sm leading-tight">${it.name}</div>
-                            <div class="text-xs text-gray-500 mt-0.5">${it.cat} · ${Math.floor(it.dur/60)?Math.floor(it.dur/60)+'j ':''}${it.dur%60}m</div>
-                        </div>
-                        <div class="font-bold text-brand-700 text-sm shrink-0">${fmt(it.price)}</div>
-                    </div>`).join('');
+                    summaryEl.innerHTML = populatedSummary;
             }
+            });
         }
         services.forEach(cb => cb.addEventListener('change', updateSummary));
         updateSummary();

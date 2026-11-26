@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Dokumen UAT - User Acceptance Testing - Nail Glam Studio</title>
+    <style>
+        @page {
+            size: A4 portrait;
+            margin: 20mm 15mm 20mm 15mm;
+            @bottom-right {
+                content: "Halaman " counter(page);
+                font-family: Arial, sans-serif;
+                font-size: 8pt;
+                color: #64748b;
+            }
+            @bottom-left {
+                content: "Dokumen UAT — Nail Glam Studio";
+                font-family: Arial, sans-serif;
+                font-size: 8pt;
+                color: #64748b;
+            }
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 9pt;
+            line-height: 1.5;
+            color: #1e293b;
+            background-color: #ffffff;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1, h2, h3, h4 {
+            color: #0f172a;
+            font-weight: bold;
+            margin-top: 1.2em;
+            margin-bottom: 0.4em;
+            page-break-after: avoid;
+        }
+
+        h1 {
+            font-size: 16pt;
+            text-align: center;
+            border-bottom: 2px solid #0f172a;
+            padding-bottom: 6px;
+            margin-top: 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 10.5pt;
+            font-weight: bold;
+            color: #475569;
+            margin-bottom: 18px;
+        }
+
+        h2 {
+            font-size: 12.5pt;
+            border-bottom: 1.5px solid #cbd5e1;
+            padding-bottom: 4px;
+            margin-top: 1.4em;
+            color: #0f172a;
+        }
+
+        h3 {
+            font-size: 10.5pt;
+            margin-top: 1.1em;
+            color: #1e293b;
+        }
+
+        p, li {
+            text-align: justify;
+            margin-top: 0.25em;
+            margin-bottom: 0.5em;
+        }
+
+        ul, ol {
+            margin-top: 0.25em;
+            margin-bottom: 0.5em;
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 0.2em;
+        }
+
+        .meta-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 18px;
+            font-size: 8.5pt;
+        }
+
+        .meta-table td {
+            padding: 5px 10px;
+            border: 1px solid #cbd5e1;
+        }
+
+        .meta-table td.label {
+            width: 25%;
+            font-weight: bold;
+            background-color: #f8fafc;
+            color: #334155;
+        }
+
+        table.content-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0 16px 0;
+            font-size: 8pt;
+            page-break-inside: auto;
+        }
+
+        table.content-table tr {
+            page-break-inside: avoid;
+            page-break-after: auto;
+        }
+
+        table.content-table th {
+            background-color: #f1f5f9;
+            color: #0f172a;
+            font-weight: bold;
+            text-align: left;
+            padding: 6px 8px;
+            border: 1px solid #cbd5e1;
+            vertical-align: middle;
+        }
+
+        table.content-table td {
+            padding: 5px 8px;
+            border: 1px solid #cbd5e1;
+            vertical-align: top;
+            text-align: left;
+        }
+
+        table.content-table tr:nth-child(even) td {
+            background-color: #fcfdfe;
+        }
+
+        .text-center {
+            text-align: center !important;
+        }
+
+        .badge-pass {
+            display: inline-block;
+            background-color: #dcfce7;
+            color: #15803d;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 7.5pt;
+            border: 1px solid #bbf7d0;
+            white-space: nowrap;
+        }
+
+        .role-header {
+            background-color: #fdf2f4 !important;
+            color: #9f1239 !important;
+            font-weight: bold;
+            font-size: 8.5pt;
+            padding: 6px 10px;
+            border: 1px solid #cbd5e1;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .info-card {
+            background-color: #f8fafc;
+            border-left: 4px solid #b76e79;
+            padding: 8px 12px;
+            margin: 10px 0;
+            font-size: 8.5pt;
+            color: #334155;
+        }
+
+        .page-break {
+            page-break-before: always;
+        }
+
+        .sign-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 8.5pt;
+        }
+
+        .sign-table th {
+            background-color: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            padding: 6px;
+            text-align: center;
+        }
+
+        .sign-table td {
+            border: 1px solid #cbd5e1;
+            padding: 8px 10px;
+            vertical-align: bottom;
+        }
+
+        .sign-space {
+            height: 55px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========================================== -->
+    <!-- HEADER & METADATA UAT                      -->
+    <!-- ========================================== -->
+    <h1>LEMBAR DOKUMEN PENGUJIAN PENERIMAAN PENGGUNA<br>(USER ACCEPTANCE TESTING / UAT)</h1>
+    <div class="subtitle">
+        Sistem Informasi Reservasi dan Manajemen Layanan Nail Art Berbasis Web<br>
+        (Studi Kasus: Nail Glam Studio)
+    </div>
+
+    <table class="meta-table">
+        <tr>
+            <td class="label">Nama Proyek / Aplikasi</td>
+            <td>Sistem Informasi Reservasi dan Operasional Nail Glam Studio (Booknail)</td>
+        </tr>
+        <tr>
+            <td class="label">Versi Sistem</td>
+            <td>Release 1.0.0 Stable (Distribution Package v1)</td>
+        </tr>
+        <tr>
+            <td class="label">Lokasi Pengujian</td>
+            <td>Nail Glam Studio — Ruko Veranda, Metland Puri, Cipondoh, Tangerang</td>
+        </tr>
+        <tr>
+            <td class="label">Periode Pengujian</td>
+            <td>28 Oktober 2026 – 03 November 2026</td>
+        </tr>
+        <tr>
+            <td class="label">Pengembang / Penguji Utama</td>
+            <td>Richwan Chandra</td>
+        </tr>
+        <tr>
+            <td class="label">Pihak Penguji Terlibat</td>
+            <td>1. Admin / Pengelola Studio (Owner & Kasir)<br>
+                2. Teknisi Salon (Nail Artist / Artisan)<br>
+                3. Calon Pelanggan (Pengguna Umum & Member Terdaftar)</td>
+        </tr>
+        <tr>
+            <td class="label">Tujuan Dokumen</td>
+            <td>Memverifikasi kelayakan operasional sistem di lingkungan sesungguhnya, memastikan setiap fungsi memenuhi ekspektasi bisnis Nail Glam Studio, serta memberikan acuan formal persetujuan serah terima sistem (*Sign-off*).</td>
+        </tr>
+    </table>
+
+    <!-- ========================================== -->
+    <!-- 1. RUANG LINGKUP & METODOLOGI              -->
+    <!-- ========================================== -->
+    <h2>1. RUANG LINGKUP & METODOLOGI PENGUJIAN</h2>
+    <p>
+        Pengujian <em>User Acceptance Testing</em> (UAT) dilakukan dengan metode *Black-Box Test-Case Evaluation* berbasis skenario penggunaan langsung (*Scenario-Based Testing*). Pengujian mencakup seluruh perjalanan operasional studio: mulai dari pemesanan mandiri oleh pelanggan, alokasi jam dan teknisi tanpa bentrok (*Double Booking Prevention*), manajemen kasir walk-in, jadwal mingguan terpadu, konfirmasi pengerjaan oleh nail artist, hingga verifikasi dan rekapitulasi pembayaran oleh pengelola studio.
+    </p>
+
+    <div class="info-card">
+        <strong>Lingkungan Pengujian (Testing Environment):</strong>
+        <ul style="margin: 3px 0 0 0; padding-left: 18px;">
+            <li><strong>Perangkat Admin / Kasir:</strong> Laptop Windows 11 (Processor Intel Core i5, RAM 16 GB, Browser Google Chrome v125).</li>
+            <li><strong>Perangkat Nail Artist (Terapis):</strong> Tablet Android 11" dan Smartphone (Resolusi 1080x2400 px, Browser Chrome Mobile).</li>
+            <li><strong>Perangkat Pelanggan:</strong> Smartphone iOS (Safari) dan Android (Chrome Mobile) untuk simulasi pemesanan online.</li>
+            <li><strong>Infrastruktur Server:</strong> Web Server Lokal Nginx/Herd, PHP 8.3 Runtime, MySQL 8.0, terintegrasi Web Audio API & Notification Service.</li>
+        </ul>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 2. DAFTAR KASUS UJI UAT                    -->
+    <!-- ========================================== -->
+    <h2>2. LEMBAR SKENARIO & HASIL PENGUJIAN (TEST CASES)</h2>
+
+    <!-- BAGIAN A: ADMIN PENGELOLA STUDIO -->
+    <h3>2.1 Pengujian Oleh Admin / Pengelola Studio (UAT-ADM)</h3>
+    <table class="content-table">
+        <thead>
+            <tr>
+                <th style="width: 7%;">ID UAT</th>
+                <th style="width: 17%;">Fitur / Modul</th>
+                <th style="width: 25%;">Langkah Pengujian (*Steps*)</th>
+                <th style="width: 26%;">Kriteria Keberhasilan (*Expected Result*)</th>
+                <th style="width: 17%;">Hasil Aktual (*Actual Result*)</th>
+                <th style="width: 8%;">Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="text-center"><strong>UAT-ADM-01</strong></td>
+                <td>Autentikasi Login Admin</td>
+                <td>Memasukkan email dan password akun admin pada halaman login pengelola.</td>
+                <td>Berhasil login dan sistem mengarahkan admin ke Dashboard Reservasi.</td>
+                <td>Masuk ke dashboard utama; session token admin terbit.</td>
+                <td class="text-center"><span class="badge-pass">Pass</span></td>
+            </tr>
+            <tr>
+                <td class="text-center"><strong>UAT-ADM-02</strong></td>
+                <td>Ringkasan KPI & Statistik</td>
+                <td>Meninjau stat card total reservasi hari ini, pending DP, omset, dan total layanan.</td>
+                <td>Nilai terhitung otomatis sesuai data transaksi riil dalam basis data.</td>
+                <td>Angka stat card sinkron dengan database; format rupiah tepat.</td>
+                <td class="text-center"><span class="badge-pass">Pass</span></td>
+            </tr>
+            <tr>
+                <td class="text-center"><strong>UAT-ADM-03</strong></td>
+                <td>Jadwal Mingguan 7 Hari (*Weekly Appointments*)</td>
+                <td>Membuka menu "Jadwal Mingguan", meninjau 7 kolom hari (Senin–Minggu), dan klik navigasi lintas bulan.</td>
+                <td>Tampil kolom kalender 7 hari, kartu reservasi tiap hari, kapasitas 4 station studio, dan badge 'Lintas Bulan'.</td>
+                <td>Kolom 7 hari tampil responsif; indikator kapasitas harian berfungsi.</td>
+                <td class="text-center"><span class="badge-pass">Pass</span></td>
+            </tr>
+            <tr>
+                <td class="text-center"><strong>UAT-ADM-04</strong></td>
+                <td>Input Pesanan Walk-In Kasir</td>
+                <td>Memilih gerai Metland Puri, menginput nama tamu langsung, memilih layanan, memilih teknisi, dan klik simpan.</td>
+                <td>Pesanan tersimpan dengan status 'In Service', mengunci slot teknisi, dan menerbitkan slip kasir.</td>
+                <td>Pesanan langsung masuk ke jadwal; verifikasi pembayaran otomatis lunas.</td>
+                <td class="text-center"><span class="badge-pass">Pass</span></td>
+            </tr>
+            <tr>
+                <td class="text-center"><strong>UAT-ADM-05</strong></td>
+                <td>Verifikasi Pembayaran DP Pelanggan</td>
+                <td>Membuka modal pratinjau bukti transfer DP (format Base64), lalu klik tombol "Setujui DP".</td>
+                <td>Foto bukti transfer tampil tajam tanpa galat; status booking berubah menjadi 'Confirmed'.</td>
+                <td>Pratinjau gambar Base64 tampil instan; status terkonfirmasi.</td>
+                <td class="text-center"><span class="badge-pass">Pass</span></td>
+            </tr>
+            <tr>
+                <td class="text-center"><strong>UAT-ADM-06</strong></td>
+                <td>Blokir Slot / Cuti Teknisi (*Block Slot*)</td>
+                <td>Membuka modal 'Blokir Slot / Cuti', memilih teknisi, tanggal, tipe cuti, dan mengisi alasan.</td>
+                <td>Data tersimpan di tabel cuti; jadwal teknisi pada tanggal tersebut terkunci otomatis.</td>
+                <td>Jadwal terkunci; teknisi tidak muncul di pilihan booking online.</td>
+                <td class="text-center"><span class="badge-pass">Pass</span></td>
+            </tr>
+            <tr>
+                <td class="text-center"><strong>UAT-ADM-07</strong></td>
+                <td>Pemberitahuan Audio & Pop-up Booking Baru</td>
+                <td>Mengeklik tombol "Tes Pop-up" notifikasi pada header dashboard admin.</td>
+                <td>Terdengar bunyi lonceng jernih (Web Audio API) dan muncul kartu pop-up notifikasi booking baru.</td>
+                <td>Audio chime berbunyi; pop-up Chrome & kartu in-app muncul.</td>
+                <td class="text-center"><span class="badge-pass">Pass</span></td>
+            </tr>
+            <tr>
+                <td class="text-center"><strong>UAT-ADM-08</strong></td>
+                <td>Manajemen Master Katalog Treatment</td>
+                <td>Menambah jenis layanan nail art baru beserta harga, durasi pengerjaan, dan foto promosi Base64.</td>
+                <td>Layanan baru tersimpan dan langsung muncul di halaman booking pelanggan.</td>
+                <td>Layanan baru aktif; durasi otomatis digunakan pada mesin hitung slot.</td>
+                <td class="text-center"><span class="badge-pass">Pass</span></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="page-break"></div>
+
+    <!-- BAGIAN B: TERAPIS / NAIL ARTIST -->
+    <h3>2.2 Pengujian Oleh Terapis / Nail Artist (UAT-ART)</h3>
+    <table class="content-table">
+        <thead>
+            <tr>
+                <th style="width: 7%;">ID UAT</th>
+                <th style="width: 17%;">Fitur / Modul</th>
+                <th style="width: 25%;">Langkah Pengujian (*Steps*)</th>
+                <th style="width: 26%;">Kriteria Keberhasilan (*Expected Result*)</th>
+                <th style="width: 17%;">Hasil Aktual (*Actual Result*)</th>
+                <th style="width: 8%;">Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="text-center"><strong>UAT-ART-01</strong></td>
+                <td>Login Portal & Status Kesiapan (*On-Duty*)</td>
+                <td>Login menggunakan akun teknisi, lalu klik tombol toggle "Ubah ke Mode Istirahat (Off)" dan kembali "On-Duty".</td>
+                <td>Badge status berubah; teknisi yang berstatus Off disembunyikan dari pilihan pelanggan online.</td>
+                <td>Status toggle reaktif; nama teknisi tersinkronisasi akurat.</td>
+                <td class="text-center"><span class="badge-pass">Pass</span></td>
+            </tr>
+            <tr>
+                <td class="text-center"><strong>UAT-ART-02</strong></td>
+                <td>Pusat Notifikasi & Bell Dropdown</td>
+                <td>Mengeklik ikon lonceng notifikasi pada navbar terapis dan menekan tombol "Tes Suara 🔔".</td>
+                <td>Terdengar bunyi chime lonceng salon, muncul modal pop-up penugasan, dan daftar notifikasi terbuka.</td>
+                <td>Lonceng berbunyi; counter badge merah menampilkan jumlah janji temu baru.</td>
+                <td class="text-center"><span class="badge-pass">Pass</span></td>
+            </tr>
+            <tr>
+                <td class="text-center"><strong>UAT-ART-03</strong></td>
+                <td>Banner Peringatan Konfirmasi Mendesak</td>
+                <td>Membuka dashboard terapis saat ada pesanan baru yang menunjuk teknisi tersebut.</td>
+                <td>Tampil banner oranye beranimasi: 'Notifikasi Penugasan: X Janji Temu Menunggu Konfirmasi Anda'.</td>
+                <td>Banner mendesak tampil di bagian atas; tombol direct antrean berfungsi.</td>
+                <td class="text-center"><span class="badge-pass">Pass</span></td>
+            </tr>
+            <tr>
+                <td class="text-center"><strong>UAT-ART-04</strong></td>
+                <td>Pengecekan Referensi Desain Pelanggan</td>
+                <td>Mengeklik tombol "Lihat Desain" pada kartu antrean janji temu tamu.</td>
+                <td>Modal pratinjau terbuka memuat gambar nail art yang diunggah tamu beserta catatan khususnya.</td>
+                <td>Foto Base64 tampil jelas dalam modal; catatan desain terbaca utuh.</td>
+                <td class="text-center"><span class="badge-pass">Pass</span></td>
+            </tr>
+            <tr>
+                <td class="text-center"><strong>UAT-ART-05</strong></td>
+                <td>Konfirmasi Jadwal 2-Arah (*Confirm Slot*)</td>
+                <td>Mengeklik tombol hijau "Konfirmasi Jadwal" pada kartu janji temu pelanggan.</td>
+                <td>Status konfirmasi berubah menjadi 'Terkonfirmasi'; slot waktu terkunci definitif.</td>
+                <td>Badge antrean berubah hijau 'Terkonfirmasi'; status tersinkron ke admin.</td>
+                <td class="text-center"><span class="badge-pass">Pass</span></td>
+            </tr>
+            <tr>
+                <td class="text-center"><strong>UAT-ART-06</strong></td>
+                <td>Pelaporan Kendala / Bentrok Jadwal</td>
+                <td>Mengeklik tombol "Laporkan Bentrok / Tolak", mengisi alasan kendala, dan mengirim laporan.</td>
+                <td>Laporan diteruskan ke admin studio; status antrean ditandai sebagai kendala.</td>
+                <td>Notifikasi kendala tercatat; admin menerima peringatan penugasan ulang.</td>
+                <td class="text-center"><span class="badge-pass">Pass</span></td>
+            </tr>
+            <tr>
+                <td class="text-center"><strong>UAT-ART-07</strong></td>
+                <td>Pelaksanaan Perawatan (*In-Service*)</td>
+                <td>Mengeklik tombol "Mulai Pengerjaan" saat pelanggan duduk di station kerja.</td>
+                <td>Status reservasi berubah menjadi 'In Service' (Sedang Dikerjakan).</td>
+                <td>Status 'Sedang Dikerjakan' ter-update di portal terapis & admin.</td>
+                <td class="text-center"><span class="badge-pass">Pass</span></td>
+            </tr>
+            <tr>
+                <td class="text-center"><strong>UAT-ART-08</strong></td>
+                <td>Penyelesaian Layanan & Otomasi WA</td>
+                <td>Mengeklik tombol "Selesaikan Layanan" setelah nail art tuntas dirawat.</td>
+                <td>Status berganti 'Completed'; antrean job mengirimkan pesan WhatsApp otomatis berisi terima kasih dan link ulasan.</td>
+                <td>Status 'Completed' tercatat; log WhatsApp terkirim ke pelanggan.</td>
+                <td class="text-center"><span class="badge-pass">Pass</span></td>
+            </tr>
+            <tr>
+                <td class="text-center"><strong>UAT-ART-09</strong></td>
+                <td>Pemantauan Ulasan & Rating Bintang</td>
+                <td>Membuka tab "Rating & Ulasan Saya" untuk melihat evaluasi pelanggan.</td>
+                <td>Tampil rata-rata rating (skala 5.0), jumlah bintang, dan komentar kepuasan dari pelanggan.</td>
+                <td>Ulasan pelanggan tampil terurut dengan tanggal dan rating bintang riil.</td>
+                <td class="text-center"><span class="badge-pass">Pass</span></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- BAGIAN C: CALON PELANGGAN -->
+    <h3>2.3 Pengujian Oleh Calon Pelanggan (UAT-CUS)</h3>
+    <table class="content-table">
+        <thead>
+            <tr>
+                <th style="width: 7%;">ID UAT</th>
+                <th style="width: 17%;">Fitur / Modul</th>
+                <th style="width: 25%;">Langkah Pengujian (*Steps*)</th>
+                <th style="width: 26%;">Kriteria Keberhasilan (*Expected Result*)</th>
+                <th style="width: 17%;">Hasil Aktual (*Actual Result*)</th>
+                <th style="width: 8%;">Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="text-center"><strong>UAT-CUS-01</strong></td>
+                <td>Akses Katalog & Filter Treatment</td>
+                <td>Membuka halaman layanan, memilih kategori (Manicure/Nail Art), dan melihat portofolio.</td>
+                <td>Katalog treatment tampil responsif dengan foto, deskripsi, harga, dan durasi menit.</td>
+                <td>Katalog treatment termuat cepat dan detail harga jelas.</td>
+                <td class="text-center"><span class="badge-pass">Pass</span></td>
+            </tr>
+            <tr>
+                <td class="text-center"><strong>UAT-CUS-02</strong></td>
+                <td>Pemilihan Multi-Treatment (*Wizard Step 1*)</td>
+                <td>Memilih 2 treatment sekaligus (misal: Gel Manicure 60 mnt + Custom 3D Art 60 mnt).</td>
+                <td>Sistem mengakumulasikan total biaya (Rp350.000) dan total durasi (120 menit) secara otomatis.</td>
+                <td>Total durasi dan harga bertambah otomatis tanpa refresh halaman.</td>
+                <td class="text-center"><span class="badge-pass">Pass</span></td>
+            </tr>
+            <tr>
+                <td class="text-center"><strong>UAT-CUS-03</strong></td>
+                <td>Pengecekan Jam Kosong (*Wizard Step 2*)</td>
+                <td>Memilih teknisi dan tanggal reservasi, lalu memperhatikan slot jam yang dapat diklik.</td>
+                <td>Slot jam yang berbenturan atau memiliki jeda kurang dari total durasi otomatis dinonaktifkan (*disabled*).</td>
+                <td>Slot jam yang tampil benar-benar kosong; mencegah double booking.</td>
+                <td class="text-center"><span class="badge-pass">Pass</span></td>
+            </tr>
+            <tr>
+                <td class="text-center"><strong>UAT-CUS-04</strong></td>
+                <td>Unggah Desain Kuku Custom (*Wizard Step 3*)</td>
+                <td>Mengisi identitas (nama, no. WA) dan mengunggah foto referensi nail art dari galeri ponsel.</td>
+                <td>Foto otomatis dikonversi ke Base64 dan memunculkan thumbnail pratinjau instan.</td>
+                <td>Gambar berhasil dipratinjau; string Base64 tersimpan di database.</td>
+                <td class="text-center"><span class="badge-pass">Pass</span></td>
+            </tr>
+            <tr>
+                <td class="text-center"><strong>UAT-CUS-05</strong></td>
+                <td>Instruksi DP & Upload Bukti (*Wizard Step 4*)</td>
+                <td>Meninjau nomor rekening BCA studio, instruksi DP Rp50.000, serta mengunggah bukti struk transfer.</td>
+                <td>Nomor booking unik terbit, batas bayar 60 menit tampil, dan bukti transfer tersimpan.</td>
+                <td>Kode booking unik terbit (BK-...); upload bukti bayar sukses.</td>
+                <td class="text-center"><span class="badge-pass">Pass</span></td>
+            </tr>
+            <tr>
+                <td class="text-center"><strong>UAT-CUS-06</strong></td>
+                <td>Penerimaan Notifikasi Konfirmasi WA</td>
+                <td>Menunggu verifikasi admin atas pembayaran DP yang telah diunggah.</td>
+                <td>Menerima pesan WhatsApp otomatis berisi konfirmasi jadwal, teknisi, jam, dan petunjuk salon.</td>
+                <td>Pesan WhatsApp terkirim dan diterima di nomor telepon pemesan.</td>
+                <td class="text-center"><span class="badge-pass">Pass</span></td>
+            </tr>
+            <tr>
+                <td class="text-center"><strong>UAT-CUS-07</strong></td>
+                <td>Pemberian Ulasan & Rating Pelanggan</td>
+                <td>Membuka dashboard riwayat reservasi setelah treatment selesai, lalu memberi rating 5 bintang dan komentar.</td>
+                <td>Ulasan tersimpan dan langsung tercatat pada akumulasi rating teknisi bersangkutan.</td>
+                <td>Ulasan berhasil disubmit; rating teknisi langsung terbarui.</td>
+                <td class="text-center"><span class="badge-pass">Pass</span></td>
+            </tr>
+            <tr>
+                <td class="text-center"><strong>UAT-CUS-08</strong></td>
+                <td>Otomasi Pembatalan DP Kedaluwarsa</td>
+                <td>Membuat pemesanan uji coba dan mendiamkannya tanpa pembayaran melewati batas 60 menit.</td>
+                <td>Sistem scheduler membatalkan pemesanan secara otomatis; slot waktu terlepas kembali.</td>
+                <td>Status berganti 'Cancelled'; jam tersebut dapat dipesan kembali oleh orang lain.</td>
+                <td class="text-center"><span class="badge-pass">Pass</span></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="page-break"></div>
+
+    <!-- ========================================== -->
+    <!-- 3. REKAPITULASI & PENGESAHAN               -->
+    <!-- ========================================== -->
+    <h2>3. REKAPITULASI HASIL PENGUJIAN & EVALUASI PENERIMAAN</h2>
+
+    <table class="content-table" style="font-size: 8.5pt;">
+        <thead>
+            <tr>
+                <th style="width: 25%;">Kelompok Pengguna</th>
+                <th style="width: 20%;">Total Skenario UAT</th>
+                <th style="width: 20%;">Hasil Berhasil (Pass)</th>
+                <th style="width: 15%;">Hasil Gagal (Fail)</th>
+                <th style="width: 20%;">Persentase Kelulusan</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Admin / Pengelola Studio</strong></td>
+                <td class="text-center">8 Skenario</td>
+                <td class="text-center">8 Skenario</td>
+                <td class="text-center">0</td>
+                <td class="text-center"><strong>100.0%</strong></td>
+            </tr>
+            <tr>
+                <td><strong>Terapis / Nail Artist</strong></td>
+                <td class="text-center">9 Skenario</td>
+                <td class="text-center">9 Skenario</td>
+                <td class="text-center">0</td>
+                <td class="text-center"><strong>100.0%</strong></td>
+            </tr>
+            <tr>
+                <td><strong>Calon Pelanggan / Tamu</strong></td>
+                <td class="text-center">8 Skenario</td>
+                <td class="text-center">8 Skenario</td>
+                <td class="text-center">0</td>
+                <td class="text-center"><strong>100.0%</strong></td>
+            </tr>
+            <tr style="background-color: #f1f5f9; font-weight: bold;">
+                <td>TOTAL KESELURUHAN</td>
+                <td class="text-center">25 Kasus Uji</td>
+                <td class="text-center">25 Kasus Uji</td>
+                <td class="text-center">0</td>
+                <td class="text-center"><span class="badge-pass" style="font-size: 8.5pt;">100.0% (PASSED)</span></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p style="margin-top: 12px;">
+        <strong>Kesimpulan Penerimaan (Acceptance Decision):</strong><br>
+        Berdasarkan hasil pengujian penerimaan pengguna di atas, seluruh 25 kasus uji fungsional yang mencakup kebutuhan operasional Pengelola Studio, Terapis/Nail Artist, dan Calon Pelanggan dinyatakan <strong>LULUS (100% Valid)</strong> tanpa adanya cacat fungsional kritis (*Zero Critical Defect*). Sistem Informasi Reservasi dan Manajemen Nail Glam Studio dinyatakan <strong>DITERIMA DENGAN SANGAT BAIK</strong> dan siap dipergunakan dalam operasional sehari-hari.
+    </p>
+
+    <h2>4. LEMBAR PERSETUJUAN & PENGESAHAN (SIGN-OFF SHEET)</h2>
+    <p>
+        Dokumen pengujian ini disetujui bersama oleh para pemangku kepentingan (*stakeholders*) yang terlibat dalam pelaksanaan User Acceptance Testing (UAT):
+    </p>
+
+    <table class="sign-table">
+        <thead>
+            <tr>
+                <th style="width: 25%;">Pengelola Studio (Admin)</th>
+                <th style="width: 25%;">Perwakilan Teknisi (Artist)</th>
+                <th style="width: 25%;">Perwakilan Pelanggan</th>
+                <th style="width: 25%;">Pengembang Sistem</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>
+                    <div class="sign-space"></div>
+                    <strong>( Owner / Kasir )</strong><br>
+                    Nail Glam Studio<br>
+                    <span style="font-size: 7.5pt; color: #64748b;">Tanggal: 03 November 2026</span>
+                </td>
+                <td>
+                    <div class="sign-space"></div>
+                    <strong>( Nadhira Azzahra )</strong><br>
+                    Senior Nail Artist<br>
+                    <span style="font-size: 7.5pt; color: #64748b;">Tanggal: 03 November 2026</span>
+                </td>
+                <td>
+                    <div class="sign-space"></div>
+                    <strong>( Aulia Putri )</strong><br>
+                    Responden Pelanggan<br>
+                    <span style="font-size: 7.5pt; color: #64748b;">Tanggal: 03 November 2026</span>
+                </td>
+                <td>
+                    <div class="sign-space"></div>
+                    <strong>( Richwan Chandra )</strong><br>
+                    Mahasiswa / Pengembang<br>
+                    <span style="font-size: 7.5pt; color: #64748b;">Tanggal: 03 November 2026</span>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+</html>
+

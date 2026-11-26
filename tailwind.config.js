@@ -13,7 +13,7 @@ export default {
         extend: {
             fontFamily: {
                 sans: ['Plus Jakarta Sans', ...defaultTheme.fontFamily.sans],
-                serif: ['Playfair Display', ...defaultTheme.fontFamily.serif],
+                serif: ['Lora', ...defaultTheme.fontFamily.serif],
             },
             colors: {
                 primary: {

@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panduan Pengguna Booknail — Nail Glam Studio</title>
+<style>
+@page { size: A4; margin: 20mm 18mm 20mm 22mm; }
+* { box-sizing: border-box; }
+body { margin: 0; color: #242021; background: #fff; font: 11pt/1.55 Arial, Helvetica, sans-serif; }
+main { max-width: 900px; margin: 0 auto; padding: 22px; }
+h1, h2, h3, h4 { line-height: 1.25; page-break-after: avoid; }
+h1 { color: #96535d; font-size: 21pt; margin: 0 0 16px; }
+h2 { color: #96535d; border-bottom: 2px solid #b76e79; padding-bottom: 6px; margin: 30px 0 12px; font-size: 16pt; }
+h3 { color: #633d43; font-size: 13pt; margin: 22px 0 8px; }
+h4 { font-size: 11pt; margin: 14px 0 5px; }
+p { margin: 7px 0 10px; }
+ul, ol { margin: 6px 0 12px 24px; padding: 0; }
+li { margin: 4px 0; }
+table { width: 100%; border-collapse: collapse; margin: 10px 0 16px; font-size: 9.5pt; page-break-inside: avoid; }
+th, td { border: 1px solid #cfc7c8; padding: 7px 8px; text-align: left; vertical-align: top; }
+th { background: #f4e8e9; }
+code { background: #f5f2f2; padding: 1px 4px; border-radius: 3px; }
+.cover { min-height: 88vh; display: flex; flex-direction: column; justify-content: center; text-align: center; page-break-after: always; }
+.brand { color: #b76e79; font: bold 38pt Georgia, serif; letter-spacing: 2px; }
+.brand span { color: #242021; }
+.subtitle { color: #665c5e; margin: 10px 0 30px; }
+.cover-title { border-top: 3px solid #b76e79; border-bottom: 3px solid #b76e79; padding: 24px 8px; font-size: 20pt; font-weight: bold; }
+.cover-meta { margin-top: 34px; color: #5f5758; }
+.chapter { page-break-before: always; }
+.role { background: #96535d; color: white; text-align: center; padding: 15px; border-radius: 8px; margin: 24px 0 16px; }
+.role h2 { color: white; border: 0; margin: 0; padding: 0; }
+.role p { margin: 4px 0 0; }
+.screen { border: 1px dashed #b76e79; background: #fbf8f8; color: #6f6567; text-align: center; padding: 13px 10px; margin: 9px 0 14px; font-style: italic; page-break-inside: avoid; }
+.note { border-left: 4px solid #3980a8; background: #f1f8fb; padding: 10px 13px; margin: 11px 0; page-break-inside: avoid; }
+.warning { border-left-color: #df9b20; background: #fff8e9; }
+.danger { border-left-color: #c64b4b; background: #fff3f3; }
+.success { border-left-color: #319568; background: #f0faf4; }
+.muted { color: #665c5e; }
+.toc { page-break-after: always; }
+.toc li { margin: 5px 0; }
+.pagebreak { page-break-before: always; }
+footer { border-top: 1px solid #b76e79; margin-top: 28px; padding-top: 8px; text-align: center; color: #766d6f; font-size: 9pt; }
+@media print {
+  main { max-width: none; padding: 0; }
+  a { color: inherit; text-decoration: none; }
+  .screen, .note, table, .role { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<main>
+<header class="cover">
+  <div class="brand">Book<span>nail</span></div>
+  <div class="subtitle">Nail Glam Studio | Sistem Reservasi Nail Art Berbasis Web</div>
+  <div class="cover-title">PANDUAN PENGGUNA<br>BOOKNAIL</div>
+  <div class="cover-meta">
+    <p><strong>Jenis dokumen:</strong> Panduan operasional pengguna</p>
+    <p><strong>Pengguna:</strong> Pelanggan, Admin/Kasir, dan Nail Artist</p>
+    <p><strong>Versi panduan:</strong> 1.0</p>
+    <p><strong>Tahun:</strong> 2026</p>
+  </div>
+</header>
+
+<nav class="toc">
+  <h1>DAFTAR ISI</h1>
+  <ol>
+    <li><a href="#bab1">BAB I — Pendahuluan</a></li>
+    <li><a href="#bab2">BAB II — Pengunjung dan Pelanggan</a></li>
+    <li><a href="#bab3">BAB III — Admin/Kasir</a></li>
+    <li><a href="#bab4">BAB IV — Nail Artist/Terapis</a></li>
+    <li><a href="#bab5">BAB V — Penanganan Masalah Umum</a></li>
+  </ol>
+</nav>
+
+<section id="bab1" class="chapter">
+<h1>BAB I — PENDAHULUAN</h1>
+<h2>1.1 Gambaran Umum Aplikasi</h2>
+<p>Booknail adalah aplikasi web Nail Glam Studio untuk menampilkan katalog layanan, menerima reservasi online, mengelola jadwal nail artist, memproses uang muka (Down Payment/DP), mencatat pelanggan walk-in, dan membuat laporan reservasi. Pelanggan memilih layanan, artisan, tanggal, dan slot waktu melalui halaman booking. Admin mengelola operasional melalui panel web, sedangkan artisan melihat dan memperbarui pekerjaan melalui portalnya.</p>
+<p>Sistem juga menyediakan notifikasi browser melalui Firebase Cloud Messaging (FCM) dan sejumlah pesan WhatsApp keluar berbasis template. Pesan WhatsApp dikirim melalui gateway yang dikonfigurasi untuk instalasi aplikasi. Booknail bukan sistem chatbot WhatsApp: tidak ditemukan halaman inbox, mode AI/Human, editor prompt, knowledge base RAG, atau webhook percakapan masuk pada route aplikasi.</p>
+<div class="note warning"><strong>Batasan versi pada workspace:</strong> Role yang dikenali aplikasi adalah <code>customer</code>, <code>admin</code>, dan <code>artist</code>. Tidak ada role Owner/Manager atau Super Admin yang terpisah. Hak akses pengelolaan studio tersedia pada Admin. Lokasi studio dapat dipilih pada formulir walk-in, tetapi tidak ada halaman pengelolaan cabang khusus.</div>
+<div class="screen">[Gambar 1.1: Tampilan Halaman Beranda Booknail]</div>
+
+<h2>1.2 Kebutuhan Perangkat dan Akses Sistem</h2>
+<ol>
+  <li>Gunakan komputer, laptop, tablet, atau telepon pintar dengan browser modern yang masih mendapat pembaruan keamanan.</li>
+  <li>Pastikan perangkat terhubung ke internet yang stabil. Koneksi diperlukan untuk menyimpan booking, memuat bukti pembayaran, dan menerima notifikasi.</li>
+  <li>Buka URL Booknail yang diberikan oleh pengelola atau administrator teknis. URL produksi tidak ditetapkan di dalam panduan ini.</li>
+  <li>Untuk akun staf, gunakan alamat email dan kata sandi yang telah didaftarkan. Pelanggan perlu membuat akun sendiri sebelum menyelesaikan booking.</li>
+  <li>Verifikasi alamat email bila sistem meminta verifikasi. Halaman dashboard dan proses reservasi yang memerlukan login hanya dapat digunakan setelah akun terverifikasi.</li>
+  <li>Aktifkan izin notifikasi browser jika ingin menerima pemberitahuan pop-up FCM. Izin ini bersifat pilihan dan terpisah dari pesan WhatsApp.</li>
+</ol>
+<div class="note"><strong>Catatan:</strong> Nama domain, nomor bantuan teknis, rekening pembayaran, dan kredensial akun mengikuti informasi resmi dari pengelola Nail Glam Studio. Jangan mengisi data berdasarkan contoh pada dokumen lain.</div>
+
+<h2>1.3 Matriks Hak Akses Pengguna</h2>
+<table>
+<thead><tr><th>Aktor</th><th>Akses yang tersedia di aplikasi</th><th>Batasan</th></tr></thead>
+<tbody>
+<tr><td>Pengunjung (belum login)</td><td>Beranda, katalog dan detail layanan, formulir daftar/login, serta halaman awal booking.</td><td>Tidak dapat menyimpan booking atau melihat dashboard tanpa login.</td></tr>
+<tr><td>Customer</td><td>Booking online, unggah desain dan bukti DP, dashboard/riwayat, konfirmasi perubahan waktu, ulasan, profil dan kata sandi.</td><td>Tidak dapat mengelola master data, memverifikasi pembayaran, atau melihat booking pelanggan lain.</td></tr>
+<tr><td>Admin/Kasir</td><td>Dashboard operasional, booking dan DP, walk-in, jadwal mingguan, laporan/ekspor, kategori, layanan, artisan, jadwal/izin artisan, serta portofolio.</td><td>Akses admin dikendalikan role admin. Akun Owner/Manager terpisah tidak ditemukan.</td></tr>
+<tr><td>Nail Artist/Terapis</td><td>Portal artisan: melihat penugasan, mengonfirmasi/menolak, memulai/menyelesaikan treatment, mengubah status bertugas, dan melihat ulasan.</td><td>Tidak memiliki menu admin untuk master data atau laporan.</td></tr>
+</tbody>
+</table>
+<p>Admin juga dapat membuka portal artisan melalui pembatasan route yang mengizinkan Admin atau Artist. Setelah login, halaman <em>Dashboard</em> mengarahkan Admin ke dashboard operasional, Artist ke portal artisan, dan akun selain keduanya ke dashboard pelanggan.</p>
+</section>
+
+<section id="bab2" class="chapter">
+<div class="role"><h2>BAB II — PENGUNJUNG DAN PELANGGAN</h2><p>Pengunjung melihat informasi publik; pelanggan masuk untuk mengelola reservasi.</p></div>
+
+<h2>2.1 Beranda / Homepage</h2>
+<p><strong>Tujuan:</strong> Menampilkan ringkasan studio, layanan unggulan, artisan, ulasan, dan galeri portofolio.</p>
+<p><strong>Akses:</strong> Buka URL Booknail atau pilih menu Beranda.</p>
+<p><strong>Elemen utama:</strong> Tautan menuju katalog, galeri, langkah reservasi, daftar layanan, profil/rating artisan, dan tombol pemesanan. Kontak WhatsApp yang ditampilkan pada beranda merupakan tautan kontak; bukan panel percakapan AI di dalam aplikasi.</p>
+<ol>
+  <li>Buka halaman beranda.</li>
+  <li>Gulir halaman untuk melihat informasi layanan, proses pemesanan, artisan, testimoni, dan galeri.</li>
+  <li>Pilih tautan layanan untuk melihat katalog atau tombol booking untuk memulai reservasi.</li>
+  <li>Jika ingin menghubungi studio melalui WhatsApp, gunakan tautan kontak yang tampil pada halaman; pertanyaan dan balasan ditangani di luar dashboard Booknail.</li>
+</ol>
+<div class="screen">[Gambar 2.1: Tampilan Halaman Beranda Booknail]</div>
+
+<h2>2.2 Katalog Layanan</h2>
+<p><strong>Tujuan:</strong> Mencari layanan aktif berdasarkan kategori, lalu membuka informasi layanan.</p>
+<p><strong>Akses:</strong> Beranda → Layanan/Katalog.</p>
+<p><strong>Elemen utama:</strong> Filter kategori, kartu layanan, informasi harga dan durasi, serta tautan ke detail layanan. Daftar dapat berpaginasi.</p>
+<ol>
+  <li>Pilih kategori yang sesuai atau pilih opsi semua layanan.</li>
+  <li>Bandingkan nama, kategori, harga, dan estimasi durasi pada kartu layanan.</li>
+  <li>Pilih nama atau gambar layanan untuk membuka detail.</li>
+  <li>Gunakan tombol booking pada layanan yang diinginkan untuk melanjutkan ke formulir reservasi.</li>
+</ol>
+<div class="screen">[Gambar 2.2: Tampilan Halaman Katalog Layanan]</div>
+
+<h2>2.3 Detail Layanan</h2>
+<p><strong>Tujuan:</strong> Membaca keterangan, harga, durasi, gambar, dan layanan terkait sebelum memesan.</p>
+<p><strong>Akses:</strong> Pilih salah satu layanan pada katalog.</p>
+<ol>
+  <li>Periksa nama layanan, deskripsi, harga, dan durasi pengerjaan.</li>
+  <li>Baca informasi atau tips yang tersedia pada halaman.</li>
+  <li>Pilih tombol booking untuk memulai pemesanan dengan layanan tersebut terpilih.</li>
+  <li>Gunakan tautan kembali ke katalog untuk membandingkan layanan lain.</li>
+</ol>
+<div class="screen">[Gambar 2.3: Tampilan Halaman Detail Layanan]</div>
+
+<h2>2.4 Registrasi Akun Customer</h2>
+<p><strong>Tujuan:</strong> Membuat akun pelanggan Booknail. Pendaftaran publik membuat akun customer, bukan akun staf.</p>
+<p><strong>Akses:</strong> Pilih Masuk/Daftar → Buat akun.</p>
+<ol>
+  <li>Isi nama, alamat email, kata sandi, dan konfirmasi kata sandi.</li>
+  <li>Pastikan alamat email dapat diakses dan kata sandi memenuhi persyaratan yang ditampilkan.</li>
+  <li>Pilih tombol Daftar.</li>
+  <li>Buka email verifikasi dari Booknail dan ikuti tautannya. Periksa folder spam bila pesan tidak terlihat.</li>
+  <li>Setelah email terverifikasi, masuk ke akun untuk menggunakan dashboard dan menyelesaikan booking.</li>
+</ol>
+<div class="screen">[Gambar 2.4: Tampilan Halaman Registrasi Customer]</div>
+
+<h2>2.5 Login</h2>
+<p><strong>Tujuan:</strong> Masuk ke Booknail menggunakan akun yang telah dibuat.</p>
+<p><strong>Akses:</strong> Pilih Masuk dari navigasi publik.</p>
+<ol>
+  <li>Masukkan alamat email dan kata sandi akun.</li>
+  <li>Centang Ingat saya hanya jika perangkat merupakan perangkat pribadi yang aman.</li>
+  <li>Pilih Masuk. Jika akun belum terverifikasi, ikuti instruksi verifikasi yang muncul.</li>
+  <li>Setelah berhasil, pilih Dashboard atau lanjutkan proses booking.</li>
+</ol>
+<div class="screen">[Gambar 2.5: Tampilan Halaman Login]</div>
+
+<h2>2.6 Lupa Kata Sandi dan Reset melalui Email</h2>
+<p><strong>Tujuan:</strong> Meminta tautan untuk mengatur ulang kata sandi.</p>
+<p><strong>Akses:</strong> Halaman Login → Lupa kata sandi.</p>
+<ol>
+  <li>Masukkan email akun pada halaman permintaan reset kata sandi.</li>
+  <li>Kirim permintaan dan buka email reset yang diterima.</li>
+  <li>Pilih tautan reset. Tautan akan membuka halaman pengaturan kata sandi baru.</li>
+  <li>Masukkan kata sandi baru dan konfirmasinya, kemudian simpan.</li>
+  <li>Masuk kembali menggunakan kata sandi baru.</li>
+</ol>
+<div class="screen">[Gambar 2.6: Tampilan Halaman Permintaan Reset Kata Sandi]</div>
+<div class="screen">[Gambar 2.7: Tampilan Halaman Reset Kata Sandi]</div>
+
+<h2>2.7 Lupa Kata Sandi melalui OTP</h2>
+<p>Alternatif pemulihan OTP tersedia pada halaman khusus. Ketersediaan pengiriman OTP bergantung pada konfigurasi email server.</p>
+<ol>
+  <li>Pilih opsi pemulihan OTP pada halaman lupa kata sandi.</li>
+  <li>Masukkan email terdaftar, lalu minta kode OTP.</li>
+  <li>Buka email, salin kode OTP enam digit yang masih berlaku, kemudian masukkan pada halaman verifikasi.</li>
+  <li>Masukkan kata sandi baru dan konfirmasi, lalu kirim formulir penggantian.</li>
+  <li>Jika kode kedaluwarsa atau tidak diterima, ajukan kode baru atau gunakan reset melalui tautan email.</li>
+</ol>
+<div class="screen">[Gambar 2.8: Tampilan Halaman Permintaan OTP]</div>
+<div class="screen">[Gambar 2.9: Tampilan Halaman Verifikasi OTP dan Kata Sandi Baru]</div>
+
+<h2>2.8 Verifikasi Email dan Konfirmasi Kata Sandi</h2>
+<p>Halaman verifikasi email meminta pengguna mengirim ulang email verifikasi bila diperlukan. Halaman konfirmasi kata sandi meminta kata sandi saat aplikasi memerlukan konfirmasi ulang sebelum tindakan sensitif.</p>
+<ol>
+  <li>Pada halaman Verifikasi Email, pilih kirim ulang email apabila tautan sebelumnya belum diterima.</li>
+  <li>Buka email dan pilih tautan verifikasi yang masih berlaku.</li>
+  <li>Pada halaman Konfirmasi Kata Sandi, masukkan kata sandi akun yang sedang aktif dan kirim formulir.</li>
+</ol>
+<div class="screen">[Gambar 2.10: Tampilan Halaman Verifikasi Email]</div>
+<div class="screen">[Gambar 2.11: Tampilan Halaman Konfirmasi Kata Sandi]</div>
+
+<h2>2.9 Booking Online — Langkah 1: Pilih Layanan</h2>
+<p><strong>Tujuan:</strong> Menentukan satu atau beberapa layanan untuk dijadwalkan.</p>
+<p><strong>Akses:</strong> Beranda/Katalog/Detail layanan → Booking. Login diperlukan untuk menyimpan dan mengirim reservasi.</p>
+<ol>
+  <li>Pilih kotak centang pada setiap layanan yang ingin dipesan.</li>
+  <li>Periksa ringkasan jumlah layanan, subtotal harga, dan total durasi.</li>
+  <li>Pilih lanjut ke pemilihan jadwal. Sekurang-kurangnya satu layanan harus dipilih.</li>
+</ol>
+<div class="screen">[Gambar 2.12: Tampilan Booking — Langkah 1, Pilih Layanan]</div>
+
+<h2>2.10 Booking Online — Langkah 2: Pilih Artisan dan Slot</h2>
+<ol>
+  <li>Pilih tanggal yang diinginkan dari pemilih tanggal.</li>
+  <li>Tinjau daftar nail artist aktif dan jam kerja/slot yang tersedia.</li>
+  <li>Pilih artisan dan jam mulai yang sesuai dengan total durasi layanan.</li>
+  <li>Kirim pilihan jadwal dan periksa pesan hasil validasi.</li>
+  <li>Jika slot sudah tidak tersedia, pilih slot lain. Sistem memeriksa ketersediaan kembali saat booking dikirim.</li>
+</ol>
+<div class="note warning"><strong>Perhatian — pencegahan bentrok:</strong> Slot yang terlihat tersedia dapat berubah jika pelanggan lain memesan lebih dahulu. Ketersediaan diverifikasi ulang ketika reservasi dikirim; jangan menganggap jadwal terkunci sebelum booking berhasil dibuat.</div>
+<div class="screen">[Gambar 2.13: Tampilan Booking — Langkah 2, Pilih Artisan dan Slot]</div>
+
+<h2>2.11 Booking Online — Langkah 3: Desain Acuan</h2>
+<ol>
+  <li>Unggah gambar atau PDF desain referensi bila tersedia. Unggah desain bersifat opsional.</li>
+  <li>Tambahkan catatan desain bila perlu (maksimal 2.000 karakter).</li>
+  <li>Periksa pratinjau dan pastikan file yang dipilih benar.</li>
+  <li>Simpan dan lanjut ke konfirmasi pembayaran. Jika tidak ada desain, lanjutkan tanpa unggahan.</li>
+</ol>
+<div class="note">Format desain yang diterima: JPG, JPEG, PNG, atau PDF; ukuran maksimum 2 MB.</div>
+<div class="screen">[Gambar 2.14: Tampilan Booking — Langkah 3, Unggah Desain]</div>
+
+<h2>2.12 Booking Online — Langkah 4: Konfirmasi dan Pembayaran DP</h2>
+<ol>
+  <li>Periksa kembali nama layanan, artisan, tanggal, waktu, durasi, subtotal, dan total akhir.</li>
+  <li>Jika memiliki poin loyalitas, masukkan jumlah poin yang ingin ditukarkan sesuai kelipatan yang diperbolehkan pada formulir. Nilai diskon dihitung sistem.</li>
+  <li>Pilih metode pembayaran yang tersedia dan baca instruksi pembayaran yang diberikan studio.</li>
+  <li>Lakukan transfer DP sesuai nominal yang tercantum, kemudian unggah bukti pembayaran (JPG, PNG, WEBP, atau PDF; maksimum 3 MB).</li>
+  <li>Pilih Konfirmasi Reservasi dan simpan kode booking untuk referensi.</li>
+  <li>Pantau status booking dari Dashboard sampai Admin memeriksa bukti DP.</li>
+</ol>
+<div class="note warning"><strong>Perhatian — DP dan penguncian jadwal:</strong> Sistem menghitung DP sebesar 30% dari total setelah diskon poin. Bukti DP wajib diunggah untuk mengirim booking. Booking berstatus menunggu hingga Admin memverifikasi DP; status terkonfirmasi menandakan pembayaran disetujui. Booking pending yang tidak memperoleh verifikasi DP dapat dibatalkan otomatis setelah 60 menit apabila tugas terjadwal aplikasi berjalan.</div>
+<div class="screen">[Gambar 2.15: Tampilan Booking — Langkah 4, Konfirmasi dan Upload Bukti DP]</div>
+
+<h2>2.13 Dashboard dan Riwayat Reservasi</h2>
+<p><strong>Tujuan:</strong> Melihat ringkasan akun, poin, status booking, bukti pembayaran, penyesuaian jadwal, dan ulasan.</p>
+<p><strong>Akses:</strong> Login → Dashboard.</p>
+<ol>
+  <li>Periksa kartu ringkasan dan saldo poin loyalitas.</li>
+  <li>Temukan booking berdasarkan kode dan tinjau tanggal, artisan, layanan, total, serta status.</li>
+  <li>Untuk booking pending, gunakan aksi unggah/perbarui bukti DP bila tersedia.</li>
+  <li>Pilih bukti pembayaran atau desain acuan untuk melihat pratinjau.</li>
+  <li>Jika jadwal terdampak penundaan, baca jam baru dan gunakan aksi konfirmasi atau permintaan penjadwalan ulang yang tersedia pada booking.</li>
+  <li>Setelah booking selesai, gunakan aksi ulasan untuk memberi rating dan komentar. Satu booking selesai hanya dapat diberi ulasan sesuai ketentuan sistem.</li>
+</ol>
+<div class="screen">[Gambar 2.16: Tampilan Dashboard dan Riwayat Booking Customer]</div>
+
+<h2>2.14 Mengunggah atau Mengganti Bukti DP</h2>
+<ol>
+  <li>Pada booking yang masih pending, pilih aksi bukti pembayaran.</li>
+  <li>Pilih metode pembayaran dan lampirkan bukti terbaru dalam format yang didukung.</li>
+  <li>Kirim formulir dan periksa konfirmasi pada halaman.</li>
+  <li>Tunggu hasil verifikasi Admin. Bila bukti ditolak, ikuti arahan Admin dan unggah bukti yang benar.</li>
+</ol>
+<div class="screen">[Gambar 2.17: Tampilan Form Unggah Bukti Pembayaran di Dashboard]</div>
+
+<h2>2.15 Memberikan Ulasan</h2>
+<ol>
+  <li>Pada riwayat, cari booking berstatus selesai yang belum diberi ulasan.</li>
+  <li>Pilih aksi Beri Ulasan, berikan rating, dan tulis komentar bila ingin.</li>
+  <li>Unggah foto hasil kuku jika diperlukan (JPG/PNG sesuai batas pada formulir).</li>
+  <li>Kirim ulasan dan pastikan ulasan muncul pada riwayat atau profil artisan.</li>
+</ol>
+<div class="screen">[Gambar 2.18: Tampilan Formulir Ulasan Customer]</div>
+
+<h2>2.16 Profil, Kata Sandi, dan Penghapusan Akun</h2>
+<p><strong>Akses:</strong> Menu akun/profil setelah login.</p>
+<ol>
+  <li>Buka halaman Profil untuk mengubah informasi akun yang disediakan.</li>
+  <li>Simpan perubahan informasi profil melalui bagian pembaruan profil.</li>
+  <li>Gunakan bagian pembaruan kata sandi jika ingin mengganti kata sandi; masukkan kata sandi saat ini bila diminta.</li>
+  <li>Untuk menghapus akun, gunakan bagian Hapus Akun dan konfirmasi dengan kata sandi. Penghapusan akun dapat berdampak pada akses data akun.</li>
+  <li>Pilih Keluar setelah selesai menggunakan perangkat bersama.</li>
+</ol>
+<div class="screen">[Gambar 2.19: Tampilan Halaman Profil dan Pengaturan Akun]</div>
+
+<h2>2.17 Notifikasi Web dan WhatsApp</h2>
+<ol>
+  <li>Untuk pop-up browser, izinkan notifikasi saat browser meminta izin. Pemberitahuan yang didukung mencakup perubahan status booking.</li>
+  <li>Pastikan browser tidak memblokir notifikasi dan perangkat memiliki koneksi internet.</li>
+  <li>Jika nomor telepon tercatat serta gateway WhatsApp telah dikonfigurasi, aplikasi dapat menjadwalkan pesan keluar seperti booking dibuat, DP diverifikasi, pengingat, pembatalan, selesai, atau penundaan.</li>
+  <li>Jika menerima pemberitahuan perubahan waktu, buka akun Booknail untuk melihat booking dan mengonfirmasi pilihan yang tersedia.</li>
+</ol>
+<div class="note warning"><strong>Catatan penting:</strong> Booknail tidak menyediakan inbox WhatsApp atau AI agent untuk membaca dan memproses balasan pelanggan. Untuk perubahan jadwal, lakukan konfirmasi dari dashboard web. Status pengiriman WhatsApp bergantung pada konfigurasi Fonnte/driver, antrean job, dan scheduler di server.</div>
+<div class="screen">[Gambar 2.20: Tampilan Notifikasi Booking pada Browser/WhatsApp]</div>
+</section>
+
+<section id="bab3" class="chapter">
+<div class="role"><h2>BAB III — ADMIN / KASIR</h2><p>Operasional harian dan pengelolaan data melalui Web Dashboard.</p></div>
+
+<h2>3.1 Login dan Akses Panel Admin</h2>
+<p>Admin menggunakan halaman login umum dengan akun yang telah diberi role Admin. Tidak ada halaman login admin terpisah.</p>
+<ol>
+  <li>Buka URL Booknail dan pilih Masuk.</li>
+  <li>Masukkan email dan kata sandi akun staf.</li>
+  <li>Selesaikan verifikasi email bila diminta.</li>
+  <li>Pilih Dashboard. Akun Admin diarahkan ke dashboard operasional.</li>
+  <li>Jika kata sandi terlupa, gunakan pemulihan email atau OTP pada BAB II.</li>
+</ol>
+<div class="screen">[Gambar 3.1: Tampilan Halaman Login Admin]</div>
+
+<h2>3.2 Dashboard Operasional</h2>
+<p><strong>Akses:</strong> Login Admin → Dashboard. Sidebar menyediakan Dashboard, Input Walk-In, Reservasi, Jadwal Mingguan, Laporan & Ekspor, Galeri Portofolio, Layanan, Kategori, Teknisi/Artist, Jadwal, dan Izin Artist.</p>
+<p>Dashboard yang digunakan Admin menampilkan ringkasan transaksi dan booking, bukan halaman chat. Informasi statistik mengikuti data booking tersimpan.</p>
+<ol>
+  <li>Tinjau ringkasan reservasi, pembayaran, dan pendapatan yang tampil.</li>
+  <li>Periksa daftar booking terbaru untuk menemukan pembayaran atau pelayanan yang perlu ditindaklanjuti.</li>
+  <li>Gunakan tautan navigasi atau kartu aksi untuk membuka Reservasi atau Input Walk-In.</li>
+  <li>Jika membutuhkan pemberitahuan browser, gunakan kontrol notifikasi pada header dan izinkan pop-up pada browser.</li>
+  <li>Pilih Lihat Website untuk kembali ke sisi publik, atau Keluar untuk menutup sesi.</li>
+</ol>
+<div class="screen">[Gambar 3.2: Tampilan Dashboard Operasional Admin]</div>
+
+<h2>3.3 Manajemen Reservasi dan Verifikasi DP</h2>
+<p><strong>Akses:</strong> Sidebar → Reservasi.</p>
+<p><strong>Elemen utama:</strong> Ringkasan reservasi dan DP, filter sumber (Semua/Online/Walk-In), pencarian kode/nama/nomor telepon, filter status, detail booking, bukti pembayaran, serta aksi verifikasi dan status.</p>
+<ol>
+  <li>Pilih tab sumber dan/atau filter status untuk mempersempit daftar. Gunakan kolom pencarian untuk menemukan booking.</li>
+  <li>Buka detail booking dan cocokkan nama pelanggan, layanan, tanggal, jam, jumlah DP, metode pembayaran, serta bukti transfer.</li>
+  <li>Periksa bukti pembayaran pada pratinjau. Jangan menyetujui transaksi hanya berdasarkan unggahan tanpa memeriksa kesesuaian nominal dan mutasi/rekening penerima.</li>
+  <li>Pilih Setujui DP jika pembayaran valid. Sistem menandai pembayaran terverifikasi dan mengubah booking ke status terkonfirmasi.</li>
+  <li>Pilih Tolak DP hanya jika bukti tidak valid/tidak sesuai; berikan alasan atau hubungi pelanggan melalui saluran layanan studio.</li>
+  <li>Untuk booking terkonfirmasi, gunakan aksi mulai saat pelanggan memulai treatment. Tandai selesai setelah treatment benar-benar selesai.</li>
+  <li>Gunakan pembatalan sesuai kebijakan studio dan masukkan alasan bila formulir memintanya. Booking selesai atau sudah dibatalkan tidak dapat dibatalkan kembali.</li>
+  <li>Periksa notifikasi perubahan status dan pastikan tindakan tersimpan sebelum berpindah halaman.</li>
+</ol>
+<div class="note warning"><strong>Perhatian — penguncian jadwal:</strong> Bukti DP yang baru diunggah berstatus menunggu pemeriksaan. Status booking menjadi terkonfirmasi setelah Admin menyetujui DP. Konfirmasikan hanya setelah pembayaran benar-benar masuk. Jangan membuat jadwal manual pada slot yang sudah ditempati booking pending/terkonfirmasi/berjalan.</div>
+<div class="screen">[Gambar 3.3: Tampilan Halaman Manajemen Reservasi dan Verifikasi DP]</div>
+
+<h2>3.4 Input Reservasi Walk-In</h2>
+<p><strong>Akses:</strong> Sidebar → Input Walk-In atau tombol tambah walk-in dari halaman Reservasi.</p>
+<p>Formulir walk-in mencakup pilihan gerai, pelanggan terdaftar atau tamu, layanan, artisan, tanggal dan slot, catatan/desain opsional, metode pembayaran, serta status pesanan.</p>
+<ol>
+  <li>Pilih lokasi gerai yang sesuai (opsi yang tersedia pada formulir, termasuk Citra Garden 6 dan Metland Puri).</li>
+  <li>Pilih pelanggan terdaftar atau masukkan data tamu sesuai kolom. Pastikan nama dan nomor telepon ditulis dengan benar.</li>
+  <li>Pilih layanan. Tinjau total harga dan durasi yang dihitung dari pilihan.</li>
+  <li>Pilih tanggal, artisan, dan slot yang tersedia. Sistem menyediakan pemeriksaan slot dan kontrol slot pada formulir.</li>
+  <li>Tambahkan catatan desain atau gambar bila dibutuhkan.</li>
+  <li>Pilih metode pembayaran kasir, lalu pilih status awal yang sesuai dengan kondisi layanan.</li>
+  <li>Tinjau ringkasan pesanan, lalu pilih Simpan dan Kunci Jadwal Walk-In.</li>
+  <li>Pastikan booking muncul pada daftar Reservasi/Jadwal Mingguan sebelum melayani transaksi berikutnya.</li>
+</ol>
+<div class="note warning"><strong>Perhatian — cegah double-booking:</strong> Jangan menetapkan jam yang telah dipilih untuk booking online. Gunakan slot yang ditandai tersedia dan periksa ulang kalender setelah menyimpan. Perubahan slot manual harus dikoordinasikan dengan artisan.</div>
+<div class="screen">[Gambar 3.4: Tampilan Formulir Input Reservasi Walk-In]</div>
+
+<h2>3.5 Jadwal Mingguan dan Pemblokiran Slot</h2>
+<p><strong>Akses:</strong> Sidebar → Jadwal Mingguan.</p>
+<ol>
+  <li>Gunakan navigasi minggu/hari dan mode tampilan yang tersedia untuk melihat booking dalam rentang waktu yang dipilih.</li>
+  <li>Gunakan pencarian untuk menemukan kode booking, nama pelanggan, atau nomor telepon.</li>
+  <li>Tinjau kolom artisan, waktu, durasi, status, dan detail booking. Pratinjau desain pelanggan dapat dibuka dari item terkait.</li>
+  <li>Untuk menutup waktu tertentu, pilih aksi blokir slot, tentukan artisan, tanggal, waktu, serta jenis blokir yang tersedia.</li>
+  <li>Konfirmasi penyimpanan blokir dan periksa kembali kalender.</li>
+  <li>Gunakan tautan Input Walk-In bila akan mendaftarkan pelanggan yang datang langsung.</li>
+</ol>
+<div class="note"><strong>Catatan:</strong> Kalender dan kapasitas dihitung dari jadwal serta booking yang tercatat. Halaman ini bukan pengganti komunikasi langsung saat ada perubahan mendadak.</div>
+<div class="screen">[Gambar 3.5: Tampilan Halaman Jadwal Mingguan dan Form Blokir Slot]</div>
+
+<h2>3.6 Kontrol Aktif — Upgrade Layanan dan Perpanjangan Durasi</h2>
+<p>Gunakan fitur ini hanya jika pelanggan menambah atau meningkatkan layanan saat berada di studio. Sistem menampilkan pratinjau dampak pada booking berikutnya sebelum perubahan diterapkan.</p>
+<ol>
+  <li>Buka booking pelanggan yang sedang dilayani pada halaman Reservasi.</li>
+  <li>Pilih aksi Upgrade Layanan & Perpanjang Durasi.</li>
+  <li>Pilih layanan tambahan, masukkan catatan, dan tinjau tambahan harga serta menit yang dihitung.</li>
+  <li>Pilih Pratinjau untuk melihat booking sesudahnya yang terdampak, estimasi waktu baru, dan apakah pergeseran melewati jam kerja artisan.</li>
+  <li>Pastikan pelanggan dan artisan memahami perubahan waktu. Periksa daftar booking terdampak sebelum melanjutkan.</li>
+  <li>Aktifkan opsi pemberitahuan pelanggan bila perubahan perlu diinformasikan melalui WhatsApp, lalu terapkan perubahan.</li>
+  <li>Periksa status dan waktu baru pada booking pelanggan berikutnya. Pantau kegagalan pengiriman melalui konfigurasi/log server jika pesan tidak diterima.</li>
+</ol>
+<div class="note danger"><strong>Perhatian — Auto-Delay:</strong> Penerapan upgrade dapat menggeser booking berikutnya pada artisan dan tanggal yang sama serta membuat pesan WhatsApp keluar untuk pelanggan terdampak jika opsi notifikasi aktif dan nomor tersedia. Tinjau pratinjau dengan saksama sebelum menerapkan; perubahan ini memperbarui jadwal. Balasan WhatsApp pelanggan tidak diproses menjadi konfirmasi oleh aplikasi—pelanggan perlu membuka dashboard web untuk merespons perubahan waktu.</div>
+<div class="screen">[Gambar 3.6: Tampilan Pratinjau Perpanjangan Durasi dan Auto-Delay]</div>
+
+<h2>3.7 Laporan dan Ekspor</h2>
+<p><strong>Akses:</strong> Sidebar → Laporan & Ekspor.</p>
+<p>Halaman menyediakan filter tanggal/periode, status reservasi, nail artist, dan sumber pesanan. Ringkasan memisahkan jumlah reservasi, omset layanan selesai, estimasi transaksi, DP, dan sumber online/walk-in. Ketersediaan filter mengikuti kontrol pada halaman.</p>
+<ol>
+  <li>Pilih preset periode (misalnya hari ini, minggu ini, atau bulan ini) atau masukkan rentang tanggal.</li>
+  <li>Pilih filter status, artisan, atau sumber pesanan bila diperlukan.</li>
+  <li>Tinjau ringkasan dan tabel hasil untuk memastikan cakupan laporan sesuai.</li>
+  <li>Pilih Unduh PDF untuk laporan siap cetak atau Unduh CSV (Excel) untuk data tabular.</li>
+  <li>Simpan hasil ekspor pada lokasi kerja yang diizinkan dan batasi akses karena laporan dapat memuat data pelanggan.</li>
+</ol>
+<div class="note">Laporan yang tersedia berfokus pada data reservasi dan transaksi. Halaman ini tidak menyediakan pengelolaan System Prompt/Knowledge Base, analisis pelanggan returning khusus, atau panel analitik terpisah untuk role Owner.</div>
+<div class="screen">[Gambar 3.7: Tampilan Halaman Laporan dan Filter]</div>
+<div class="screen">[Gambar 3.8: Tampilan Pratinjau/Ekspor Laporan PDF]</div>
+
+<h2>3.8 Manajemen Kategori</h2>
+<p><strong>Akses:</strong> Sidebar → Kategori.</p>
+<ol>
+  <li>Tinjau daftar kategori dan status aktif.</li>
+  <li>Pilih Tambah Kategori untuk membuat kategori. Isi nama, slug, pilih ikon, dan tentukan status aktif.</li>
+  <li>Pilih Simpan, lalu pastikan kategori tampil pada daftar.</li>
+  <li>Pilih Edit untuk mengubah kategori.</li>
+  <li>Gunakan Hapus hanya jika tidak ada ketergantungan data yang menghalangi. Jika layanan pernah memakai kategori tersebut, pertimbangkan menonaktifkannya daripada menghapus data.</li>
+</ol>
+<div class="screen">[Gambar 3.9: Tampilan Daftar Kategori]</div>
+<div class="screen">[Gambar 3.10: Tampilan Form Tambah/Edit Kategori]</div>
+
+<h2>3.9 Manajemen Layanan</h2>
+<p><strong>Akses:</strong> Sidebar → Layanan.</p>
+<ol>
+  <li>Tinjau daftar layanan, harga, kategori, durasi, dan status.</li>
+  <li>Pilih Tambah Layanan. Isi nama, kategori, harga, durasi, deskripsi, foto bila diperlukan, dan status.</li>
+  <li>Pastikan kategori sudah dibuat dan aktif sebelum menghubungkannya ke layanan.</li>
+  <li>Simpan layanan, lalu periksa tampilannya pada katalog publik.</li>
+  <li>Pilih Edit untuk memperbarui detail atau Hapus bila tidak ada booking yang bergantung pada layanan. Untuk layanan lama, nonaktifkan agar riwayat tetap utuh.</li>
+</ol>
+<div class="note warning"><strong>Perhatian — pembaruan durasi:</strong> Durasi memengaruhi slot yang ditampilkan dan perhitungan jadwal. Sebelum mengubahnya, konfirmasikan estimasi pengerjaan dengan tim. Pembaruan data layanan tidak sama dengan fitur upgrade booking aktif; perpanjangan sesi yang sedang berjalan dilakukan dari aksi Upgrade pada reservasi.</div>
+<div class="screen">[Gambar 3.11: Tampilan Daftar Layanan]</div>
+<div class="screen">[Gambar 3.12: Tampilan Form Tambah/Edit Layanan]</div>
+
+<h2>3.10 Manajemen Nail Artist/Teknisi</h2>
+<p><strong>Akses:</strong> Sidebar → Teknisi/Artist.</p>
+<ol>
+  <li>Tinjau profil, spesialisasi, status aktif, dan rating artisan.</li>
+  <li>Pilih Tambah Artist untuk membuat akun dan profil teknisi. Isi nama, email/nomor kontak, kata sandi bila diminta, spesialisasi, bio, foto, dan status.</li>
+  <li>Simpan dan periksa apakah artisan tersedia pada pemilihan booking.</li>
+  <li>Gunakan aksi Jadwal atau Izin untuk mengatur shift dan tanggal cuti.</li>
+  <li>Gunakan toggle status untuk menonaktifkan sementara artisan. Hindari menghapus profil yang memiliki riwayat booking; nonaktifkan agar rekam historis terjaga.</li>
+</ol>
+<div class="screen">[Gambar 3.13: Tampilan Daftar Teknisi/Artist]</div>
+<div class="screen">[Gambar 3.14: Tampilan Form Tambah/Edit Teknisi]</div>
+
+<h2>3.11 Pengaturan Jadwal Shift Artisan</h2>
+<p><strong>Akses:</strong> Sidebar → Jadwal, atau tombol Jadwal pada daftar artisan.</p>
+<ol>
+  <li>Pilih artisan yang akan diatur.</li>
+  <li>Untuk setiap hari, tentukan jam mulai dan jam selesai.</li>
+  <li>Tandai hari libur dengan opsi hari libur, bukan dengan memasukkan jam kerja biasa.</li>
+  <li>Periksa kembali seluruh hari, kemudian pilih Simpan Jadwal.</li>
+  <li>Buka halaman booking atau kalender untuk memastikan slot mengikuti jadwal baru.</li>
+</ol>
+<div class="screen">[Gambar 3.15: Tampilan Halaman Pengaturan Jadwal Shift]</div>
+
+<h2>3.12 Izin/Cuti Artisan</h2>
+<p><strong>Akses:</strong> Sidebar → Izin Artist.</p>
+<ol>
+  <li>Gunakan filter artisan untuk meninjau izin yang telah dicatat.</li>
+  <li>Pilih Tambah Cuti.</li>
+  <li>Pilih artisan, tanggal, jenis izin, status berbayar bila berlaku, dan alasan/catatan.</li>
+  <li>Simpan dan pastikan tanggal izin tampil pada daftar.</li>
+  <li>Hapus catatan izin hanya jika keliru atau sudah tidak berlaku, kemudian periksa kembali ketersediaan jadwal.</li>
+</ol>
+<div class="screen">[Gambar 3.16: Tampilan Daftar Izin Artisan]</div>
+<div class="screen">[Gambar 3.17: Tampilan Form Tambah Izin Artisan]</div>
+
+<h2>3.13 Manajemen Galeri Portofolio</h2>
+<p><strong>Akses:</strong> Sidebar → Galeri Portofolio.</p>
+<ol>
+  <li>Gunakan pencarian dan filter artisan/status untuk menemukan karya.</li>
+  <li>Pilih Tambah Portofolio. Isi judul/keterangan, tautan atau foto sesuai kolom, kategori/layanan, artisan terkait, dan status publikasi yang tersedia.</li>
+  <li>Simpan dan periksa karya pada halaman beranda/galeri publik.</li>
+  <li>Gunakan Edit untuk memperbarui informasi atau toggle status untuk menyembunyikan/menampilkan karya.</li>
+  <li>Hapus karya hanya setelah memastikan file dan data yang terkait tidak lagi diperlukan.</li>
+</ol>
+<div class="screen">[Gambar 3.18: Tampilan Daftar Galeri Portofolio]</div>
+<div class="screen">[Gambar 3.19: Tampilan Form Tambah/Edit Portofolio]</div>
+
+<h2>3.14 Notifikasi pada Panel Admin</h2>
+<p>Header panel menampilkan kontrol izin notifikasi browser, tombol uji pop-up, dan tautan ke website. Sistem juga memeriksa booking baru untuk pembaruan dashboard.</p>
+<ol>
+  <li>Pilih Cek Notifikasi dan izinkan notifikasi di browser jika diperlukan.</li>
+  <li>Gunakan Tes Pop-up untuk memeriksa apakah browser dapat menampilkan notifikasi uji.</li>
+  <li>Jika status booking tidak berubah, muat ulang halaman dan periksa koneksi sebelum menghubungi bantuan teknis.</li>
+</ol>
+<div class="screen">[Gambar 3.20: Tampilan Kontrol Notifikasi Panel Admin]</div>
+</section>
+
+<section id="bab4" class="chapter">
+<div class="role"><h2>BAB IV — NAIL ARTIST / TERAPIS</h2><p>Portal untuk menerima penugasan dan memperbarui progres treatment.</p></div>
+
+<h2>4.1 Login dan Dashboard Artisan</h2>
+<p><strong>Akses:</strong> Login menggunakan akun yang dibuat Admin; pilih Dashboard atau buka rute portal artisan yang disediakan pengelola.</p>
+<ol>
+  <li>Masukkan email dan kata sandi, lalu selesaikan verifikasi akun bila diminta.</li>
+  <li>Buka Dashboard. Akun Artist akan diarahkan ke portal artisan.</li>
+  <li>Tinjau tab jadwal hari ini, jadwal mendatang, dan ulasan.</li>
+  <li>Periksa kartu booking untuk nama pelanggan, waktu, layanan, durasi, desain acuan, dan status.</li>
+  <li>Gunakan menu notifikasi untuk melihat pemberitahuan baru. Izinkan pop-up browser bila ingin menerima alarm notifikasi.</li>
+</ol>
+<div class="screen">[Gambar 4.1: Tampilan Dashboard Nail Artist]</div>
+
+<h2>4.2 Konfirmasi atau Menolak Penugasan</h2>
+<ol>
+  <li>Pada booking yang menunggu konfirmasi artisan, tinjau waktu, layanan, dan catatan pelanggan.</li>
+  <li>Pilih Konfirmasi jika dapat menangani booking tersebut.</li>
+  <li>Jika terdapat bentrok atau kendala, pilih Tolak/Laporkan Kendala.</li>
+  <li>Isi alasan kendala secara jelas dan kirim agar Admin dapat menindaklanjuti.</li>
+  <li>Periksa kembali daftar booking setelah tindakan tersimpan.</li>
+</ol>
+<div class="note warning"><strong>Catatan:</strong> Penolakan penugasan bukan pembatalan booking pelanggan. Informasikan kendala dengan segera agar Admin dapat mengatur ulang penugasan dan menghubungi pelanggan.</div>
+<div class="screen">[Gambar 4.2: Tampilan Aksi Konfirmasi atau Laporkan Kendala Booking]</div>
+
+<h2>4.3 Memulai dan Menyelesaikan Treatment</h2>
+<ol>
+  <li>Setelah pelanggan hadir dan siap dilayani, buka booking yang sesuai.</li>
+  <li>Pilih Mulai Treatment untuk memperbarui status menjadi sedang berlangsung.</li>
+  <li>Pastikan layanan yang dikerjakan sesuai detail pesanan. Jika pelanggan meminta tambahan, koordinasikan dengan Admin untuk memasukkan upgrade dan durasi.</li>
+  <li>Setelah seluruh pekerjaan selesai, pilih Selesaikan Treatment dan konfirmasi tindakan.</li>
+  <li>Periksa bahwa booking berpindah ke status selesai. Poin loyalitas pelanggan dihitung sistem berdasarkan transaksi yang diselesaikan.</li>
+</ol>
+<div class="note warning"><strong>Perhatian:</strong> Jangan memilih Selesai sebelum layanan benar-benar tuntas. Pembaruan status selesai menjadi dasar ulasan pelanggan dan pencatatan poin.</div>
+<div class="screen">[Gambar 4.3: Tampilan Aksi Mulai dan Selesaikan Treatment]</div>
+
+<h2>4.4 Status Siap Melayani / Istirahat</h2>
+<ol>
+  <li>Gunakan tombol status tugas pada dashboard untuk mengubah ketersediaan.</li>
+  <li>Pilih Siap Melayani saat siap menerima penugasan sesuai jadwal.</li>
+  <li>Pilih Istirahat/Off saat tidak tersedia, mengikuti arahan Admin.</li>
+  <li>Periksa pesan konfirmasi perubahan status. Hubungi Admin jika status tidak sesuai jadwal yang telah disepakati.</li>
+</ol>
+<div class="screen">[Gambar 4.4: Tampilan Toggle Status On-Duty dan Istirahat]</div>
+
+<h2>4.5 Melihat Rating dan Ulasan</h2>
+<ol>
+  <li>Buka tab Ulasan pada dashboard artisan.</li>
+  <li>Tinjau rating rata-rata dan ulasan pelanggan.</li>
+  <li>Gunakan masukan sebagai bahan evaluasi layanan. Data ulasan pelanggan bersifat internal dan harus dijaga kerahasiaannya.</li>
+</ol>
+<div class="screen">[Gambar 4.5: Tampilan Tab Rating dan Ulasan Artisan]</div>
+
+<h2>4.6 Keluar dari Portal</h2>
+<ol>
+  <li>Pilih Keluar pada dashboard setelah menyelesaikan pekerjaan.</li>
+  <li>Pada perangkat bersama, jangan menyimpan kata sandi di browser.</li>
+</ol>
+<div class="screen">[Gambar 4.6: Tampilan Tombol Keluar Portal Artisan]</div>
+</section>
+
+<section id="bab5" class="chapter">
+<h1>BAB V — PENANGANAN MASALAH UMUM</h1>
+<table>
+<thead><tr><th>Kendala</th><th>Langkah penanganan</th><th>Jika belum teratasi</th></tr></thead>
+<tbody>
+<tr><td>Halaman tidak terbuka atau lambat</td><td>Periksa koneksi internet, muat ulang halaman, dan gunakan browser yang diperbarui. Pastikan URL benar.</td><td>Laporkan waktu kejadian, URL, perangkat/browser, dan tangkapan layar kepada bantuan teknis.</td></tr>
+<tr><td>Email verifikasi/reset/OTP tidak diterima</td><td>Periksa folder spam, pastikan alamat email benar, tunggu beberapa menit, lalu gunakan kirim ulang atau metode pemulihan lain.</td><td>Administrator teknis perlu memeriksa konfigurasi email dan log server.</td></tr>
+<tr><td>Booking tidak dapat dikirim atau sesi berakhir</td><td>Mulai ulang wizard, pilih layanan dan slot kembali, lalu pastikan login masih aktif. Sesi booking dapat kedaluwarsa.</td><td>Catat pesan validasi yang tampil dan laporkan kepada Admin.</td></tr>
+<tr><td>Slot berubah/tidak tersedia</td><td>Pilih slot lain. Sistem memeriksa ketersediaan ulang untuk mencegah dua booking pada waktu yang sama.</td><td>Admin meninjau kalender, shift artisan, izin, dan booking walk-in.</td></tr>
+<tr><td>Bukti DP belum diverifikasi</td><td>Pastikan file jelas, format dan ukuran sesuai, nominal dan penerima benar. Pantau status di Dashboard.</td><td>Hubungi Admin melalui kanal resmi studio; Admin harus memeriksa transaksi sebelum menyetujui.</td></tr>
+<tr><td>Booking pending dibatalkan otomatis</td><td>Booking pending dapat dibatalkan setelah 60 menit tanpa DP terverifikasi jika scheduler server berjalan. Buat booking baru bila masih ingin memesan.</td><td>Admin memeriksa status dan pembayaran sebelum meminta pelanggan memesan ulang.</td></tr>
+<tr><td>Notifikasi browser tidak muncul</td><td>Aktifkan izin notifikasi untuk situs, pastikan browser tidak memblokir pop-up, periksa koneksi, lalu gunakan tombol Tes Pop-up jika tersedia.</td><td>Administrator teknis memeriksa konfigurasi Firebase/FCM, token perangkat, dan antrean job.</td></tr>
+<tr><td>Pesan WhatsApp tidak terkirim</td><td>Pesan WhatsApp adalah notifikasi keluar. Pastikan nomor pelanggan tersimpan dengan benar dan gateway aktif.</td><td>Administrator teknis memeriksa konfigurasi provider (misalnya Fonnte), antrean worker, kredensial pada server, dan catatan error. Jangan memasukkan API key pada dokumen atau membagikannya.</td></tr>
+<tr><td>Balasan WhatsApp tidak memperbarui booking</td><td>Aplikasi tidak menyediakan webhook/inbox untuk membaca balasan WhatsApp. Buka Dashboard Booknail dan gunakan tindakan pada booking.</td><td>Hubungi Admin untuk tindak lanjut manual.</td></tr>
+<tr><td>Jawaban AI tidak akurat / ingin memperbarui Knowledge Base</td><td>Fitur AI agent, System Prompt Editor, dan Knowledge Base/RAG tidak tersedia pada versi yang tercermin dalam workspace ini.</td><td>Permintaan fitur harus ditangani sebagai pengembangan aplikasi, bukan melalui menu Admin saat ini.</td></tr>
+<tr><td>Jadwal terdampak perpanjangan durasi</td><td>Admin meninjau pratinjau upgrade, booking terdampak, jam baru, dan notifikasi sebelum menerapkan perubahan.</td><td>Hubungi pelanggan serta artisan melalui kanal operasional resmi; periksa kembali kalender dan status konfirmasi.</td></tr>
+<tr><td>Halaman Admin atau Artisan menolak akses</td><td>Pastikan akun memiliki role yang sesuai dan email telah diverifikasi. Keluar lalu masuk kembali.</td><td>Hubungi Admin/pengelola untuk memeriksa role akun. Jangan menggunakan akun staf milik orang lain.</td></tr>
+</tbody>
+</table>
+
+<h2>5.1 Kontak Bantuan Teknis</h2>
+<p>Workspace tidak menetapkan alamat email, nomor telepon, atau nama petugas bantuan teknis yang dapat dicantumkan secara resmi. Hubungi administrator sistem atau pengelola Nail Glam Studio melalui kanal internal yang telah ditentukan.</p>
+<p>Saat melaporkan kendala, sertakan waktu kejadian, kode booking (jika ada), halaman yang dibuka, pesan kesalahan, langkah yang sudah dilakukan, dan tangkapan layar. Jangan menyertakan kata sandi, kode OTP, bukti transaksi lengkap, atau API key pada laporan terbuka.</p>
+
+<footer>Panduan Pengguna Booknail | Nail Glam Studio | Disusun berdasarkan route dan view aplikasi pada workspace</footer>
+</section>
+</main>
+</body>
+</html>

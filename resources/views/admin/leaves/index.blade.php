@@ -39,7 +39,12 @@
             <tbody class="divide-y divide-gray-50">
                 @forelse($leaves as $l)
                     <tr class="hover:bg-gray-50/50">
-                        <td class="px-5 py-4 font-bold text-gray-900">{{ optional($l->artist->user)->name ?? 'Artist #'.$l->artist_id }}</td>
+                        <td class="px-5 py-4">
+                            <div class="flex items-center gap-2.5">
+                                <x-artist-avatar :artist="$l->artist" :name="optional($l->artist->user)->name ?? 'Artist #'.$l->artist_id" class="!w-9 !h-9" />
+                                <span class="font-bold text-gray-900">{{ optional($l->artist->user)->name ?? 'Artist #'.$l->artist_id }}</span>
+                            </div>
+                        </td>
                         <td class="px-5 py-4 font-semibold">{{ \Carbon\Carbon::parse($l->leave_date)->locale('id')->isoFormat('dddd, D MMMM YYYY') }}</td>
                         <td class="px-5 py-4">
                             <span class="inline-flex px-2.5 py-1 rounded-full text-xs font-bold border border-amber-100 bg-amber-50 text-amber-700">{{ $l->leave_type_human ?? ucfirst($l->leave_type ?? 'personal') }}</span>

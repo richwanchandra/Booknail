@@ -113,6 +113,21 @@ class BookingController extends Controller
     }
 
     /**
+     * Kembali ke pemilihan jadwal tanpa menghapus pilihan layanan dan terapis.
+     */
+    public function backToStep2()
+    {
+        if (! session('booking_step1')) {
+            return redirect()->route('booking.index')
+                ->withErrors(['booking' => 'Pilihan layanan sudah tidak tersedia. Silakan mulai booking kembali.']);
+        }
+
+        session(['booking_current_step' => 2]);
+
+        return redirect()->to(route('booking.index').'#step2');
+    }
+
+    /**
      * Submit booking final (Step 4).
      * Membuat record booking, detail layanan, pembayaran DP,
      * mengirim notifikasi WA dan FCM, serta memberikan loyalty points.

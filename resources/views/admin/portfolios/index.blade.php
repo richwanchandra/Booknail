@@ -201,9 +201,7 @@
 
                         {{-- Artist Info --}}
                         <div class="mt-3 flex items-center gap-2 text-xs text-[#49454F]">
-                            <div class="w-5 h-5 rounded-full bg-[#F4D7D4] text-[#B76E79] font-bold flex items-center justify-center text-[10px]">
-                                {{ strtoupper(substr($p->nailArtist?->user?->name ?? 'A', 0, 1)) }}
-                            </div>
+                            <x-artist-avatar :artist="$p->nailArtist" :name="$p->nailArtist?->user?->name ?? 'Nail Artist Studio'" class="!w-6 !h-6 text-[9px]" />
                             <span class="font-medium truncate">
                                 {{ $p->nailArtist?->user?->name ? 'Karya: '.$p->nailArtist->user->name : 'Nail Artist Studio' }}
                             </span>

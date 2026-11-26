@@ -140,6 +140,29 @@ class DashboardController extends Controller
         ));
     }
 
+    public function updateProfile(Request $request)
+    {
+        $artist = $this->getArtist();
+        $validated = $request->validateWithBag('artistProfile', [
+            'artist_name' => 'required|string|max:100',
+            'bio' => 'nullable|string|max:2000',
+            'artist_image' => 'nullable|file|mimes:jpg,jpeg,png|max:2048',
+        ]);
+
+        $artist->user->update(['name' => $validated['artist_name']]);
+
+        $profileData = ['bio' => $validated['bio'] ?? null];
+        if ($request->hasFile('artist_image')) {
+            $file = $request->file('artist_image');
+            $mime = $file->getMimeType() ?: 'image/jpeg';
+            $profileData['photo'] = 'data:'.$mime.';base64,'.base64_encode($file->get());
+        }
+
+        $artist->update($profileData);
+
+        return redirect()->route('artist.dashboard')->with('success', 'Profil dan foto Anda berhasil diperbarui.');
+    }
+
     public function confirm(Booking $booking)
     {
         $artist = $this->getArtist();

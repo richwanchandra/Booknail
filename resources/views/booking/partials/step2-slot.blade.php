@@ -357,11 +357,11 @@
                 <x-lucide-arrow-right class="w-5 h-5" />
             </button>
 
-            <a href="{{ route('booking.reset') }}"
+            <button type="submit" form="bookingResetForm"
                class="order-2 sm:order-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl font-bold text-xs sm:text-sm text-[#49454F] border border-[#DCD9D9] bg-white hover:bg-[#F6F3F2] transition-all duration-200 min-h-[48px]">
                 <x-lucide-rotate-ccw class="w-4 h-4" />
                 <span>Pilih Ulang Layanan</span>
-            </a>
+            </button>
         </div>
     </form>
 </div>

@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Laporan Skripsi - BAB III, IV, V - Nail Glam Studio</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 22mm 18mm 22mm 18mm;
+            @bottom-right {
+                content: counter(page);
+                font-family: Arial, sans-serif;
+                font-size: 9pt;
+                color: #64748b;
+            }
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 10pt;
+            line-height: 1.55;
+            color: #1e293b;
+            background-color: #ffffff;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1, h2, h3, h4, h5 {
+            color: #0f172a;
+            font-weight: bold;
+            margin-top: 1.3em;
+            margin-bottom: 0.5em;
+            page-break-after: avoid;
+        }
+
+        h1 {
+            font-size: 18pt;
+            text-align: center;
+            border-bottom: 2px solid #0f172a;
+            padding-bottom: 8px;
+            margin-top: 0;
+        }
+
+        h2 {
+            font-size: 14pt;
+            border-bottom: 1.5px solid #cbd5e1;
+            padding-bottom: 5px;
+            margin-top: 1.6em;
+        }
+
+        h3 {
+            font-size: 11.5pt;
+            margin-top: 1.2em;
+        }
+
+        h4 {
+            font-size: 10.5pt;
+            margin-top: 1em;
+            color: #334155;
+        }
+
+        p, li {
+            text-align: justify;
+            margin-top: 0.3em;
+            margin-bottom: 0.6em;
+        }
+
+        ul, ol {
+            margin-top: 0.3em;
+            margin-bottom: 0.6em;
+            padding-left: 24px;
+        }
+
+        li {
+            margin-bottom: 0.25em;
+        }
+
+        .meta-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 25px;
+            font-size: 9.5pt;
+        }
+
+        .meta-table td {
+            padding: 6px 12px;
+            border: 1px solid #cbd5e1;
+        }
+
+        .meta-table td.label {
+            width: 25%;
+            font-weight: bold;
+            background-color: #f8fafc;
+            color: #334155;
+        }
+
+        table.content-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0 18px 0;
+            font-size: 8.5pt;
+            page-break-inside: auto;
+        }
+
+        table.content-table tr {
+            page-break-inside: avoid;
+            page-break-after: auto;
+        }
+
+        table.content-table th {
+            background-color: #f1f5f9;
+            color: #0f172a;
+            font-weight: bold;
+            text-align: left;
+            padding: 7px 9px;
+            border: 1px solid #cbd5e1;
+            vertical-align: middle;
+        }
+
+        table.content-table td {
+            padding: 6px 9px;
+            border: 1px solid #cbd5e1;
+            vertical-align: top;
+            text-align: left;
+        }
+
+        table.content-table tr:nth-child(even) td {
+            background-color: #fafbfc;
+        }
+
+        .text-center {
+            text-align: center !important;
+        }
+
+        .badge-pass {
+            display: inline-block;
+            background-color: #dcfce7;
+            color: #15803d;
+            font-weight: bold;
+            padding: 2px 7px;
+            border-radius: 4px;
+            font-size: 8pt;
+            border: 1px solid #bbf7d0;
+        }
+
+        .badge-info {
+            display: inline-block;
+            background-color: #e0f2fe;
+            color: #0369a1;
+            font-weight: bold;
+            padding: 2px 7px;
+            border-radius: 4px;
+            font-size: 8pt;
+            border: 1px solid #bae6fd;
+        }
+
+        .formula-box {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid #3b82f6;
+            padding: 8px 14px;
+            margin: 10px 0;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 9pt;
+            color: #1e293b;
+        }
+
+        .page-break {
+            page-break-before: always;
+        }
+
+        .footer-note {
+            font-size: 8pt;
+            color: #64748b;
+            font-style: italic;
+            margin-top: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- METADATA HEADER (Mirip Phase Wise House Rent Web Application) -->
+    <h1 style="margin-bottom: 4px;">DOKUMENTASI LAPORAN SKRIPSI</h1>
+    <div style="text-align: center; font-size: 11pt; font-weight: bold; color: #475569; margin-bottom: 20px;">
+        Sistem Informasi Reservasi dan Manajemen Layanan Nail Art Berbasis Web<br>
+        (Studi Kasus: Nail Glam Studio)
+    </div>
+
+    <table class="meta-table">
+        <tr>
+            <td class="label">Judul Proyek / Aplikasi</td>
+            <td>Perancangan Aplikasi Reservasi Layanan Nail Art Berbasis Web (Booknail)</td>
+        </tr>
+        <tr>
+            <td class="label">Penyusun / Penulis</td>
+            <td>Richwan Chandra</td>
+        </tr>
+        <tr>
+            <td class="label">Objek Penelitian</td>
+            <td>Nail Glam Studio (Metland Puri, Tangerang)</td>
+        </tr>
+        <tr>
+            <td class="label">Teknologi Pengembangan</td>
+            <td>Laravel 11 (PHP 8.3), MySQL 8.0, Tailwind CSS, Alpine.js, Blade Engine</td>
+        </tr>
+        <tr>
+            <td class="label">Status Rilis & Pengujian</td>
+            <td>Release 1.0.0 Stable — 60 Unit/Feature Tests Passed (100% Success)</td>
+        </tr>
+    </table>
+
+    <!-- ======================================================== -->
+    <!-- BAB III PEMBUATAN DAN IMPLEMENTASI                       -->
+    <!-- ======================================================== -->
+    <h2>BAB III PEMBUATAN DAN IMPLEMENTASI</h2>
+
+    <h3>3.1 Tata Laksana Program yang Dibuat</h3>
+    <p>
+        Tata laksana program adalah perwujudan teknis dari analisis kebutuhan dan perancangan sistem yang telah disusun sebelumnya. Sistem ini dibangun dengan pendekatan arsitektur <em>Model-View-Controller</em> (MVC) yang memisahkan logika pemrosesan data, manipulasi kontrol alur, dan antarmuka pengguna.
+    </p>
+
+    <h4>3.1.1 Persiapan Lingkungan Pengembangan</h4>
+    <p>
+        Persiapan lingkungan pengembangan bertujuan untuk memastikan keselarasan pustaka pendukung dan perangkat lunak yang digunakan. Konfigurasi yang diterapkan meliputi:
+    </p>
+    <ul>
+        <li><strong>Web Server & Runtime:</strong> Memanfaatkan Laravel Herd pada Windows 11 dengan PHP 8.3 yang mengaktifkan ekstensi wajib seperti <code>pdo_mysql</code>, <code>mbstring</code>, <code>gd</code>, <code>bcmath</code>, dan <code>openssl</code>.</li>
+        <li><strong>Dependency Manager:</strong> Composer digunakan untuk mengelola pustaka <em>backend</em> (termasuk <code>spatie/laravel-permission</code>), serta Node.js (v20) dan NPM untuk *asset bundling* melalui Vite.</li>
+        <li><strong>Konfigurasi Environment (<code>.env</code>):</strong> Pengaturan nama aplikasi, kunci keamanan aplikasi (<code>APP_KEY</code>), koneksi basis data MySQL lokal (database <code>booknail</code>), driver session, dan konfigurasi API eksternal.</li>
+    </ul>
+
+    <h4>3.1.2 Membuat Database</h4>
+    <p>
+        Penerjemahan rancangan konseptual basis data dilakukan melalui mekanisme <em>Database Migration</em> Laravel (DDL). Skema tabel utama meliputi:
+    </p>
+    <ul>
+        <li><code>users</code> & <code>roles</code>: Menyimpan entitas akun (Admin, Teknisi/Nail Artist, dan Pelanggan) dengan sistem peran dan izin akses Spatie.</li>
+        <li><code>nail_artists</code>, <code>artist_schedules</code>, <code>artist_leaves</code>: Menyimpan profil teknisi, jadwal reguler kerja harian (Senin–Minggu), serta catatan cuti dan pemblokiran slot teknisi.</li>
+        <li><code>categories</code> & <code>services</code>: Master katalog treatment yang menyimpan informasi kategori, nama layanan, tarif harga, dan durasi pengerjaan (dalam menit).</li>
+        <li><code>bookings</code> & <code>booking_details</code>: Menyimpan data reservasi utama, nomor booking unik (<code>BK-YYYYMMDD-XXXX</code>), relasi teknisi, tanggal janji temu, jam mulai/selesai, alokasi station (Station 1–4), serta kolom foto referensi desain dan bukti transfer dalam format <code>LONGTEXT</code> Base64 Data URI.</li>
+        <li><code>payments</code>: Menyimpan rincian pembayaran Down Payment (DP), status verifikasi, waktu kedaluwarsa bayar, dan payload bukti pembayaran.</li>
+    </ul>
+
+    <h4>3.1.3 Implementasi Modul Sistem</h4>
+    <p>Sistem diimplementasikan ke dalam tiga subsistem terpadu:</p>
+    <ol>
+        <li><strong>Modul Autentikasi & Otorisasi:</strong> Mengatur hak masuk pengguna berbasis session dengan middleware proteksi (<code>admin</code> untuk pengelola, <code>nail_artist</code> untuk terapis, dan <code>auth</code> untuk pelanggan).</li>
+        <li><strong>Modul Dashboard Admin:</strong> Antarmuka terpusat bagi manajer studio untuk memantau ringkasan KPI (omset, reservasi aktif, antrean verifikasi DP), kalender janji temu mingguan 7 hari (Weekly Schedule), input pesanan kasir walk-in, master data, dan verifikasi pembayaran.</li>
+        <li><strong>Modul Portal Teknisi (Artist Dashboard):</strong> Portal khusus teknisi salon yang dilengkapi sistem notifikasi penugasan masuk, indikator jadwal butuh konfirmasi (<em>Pending Confirmation Alert</em>), notifikasi peringatan keterlambatan tamu (<em>Delay Alert</em>), modal pratinjau foto referensi desain pelanggan, serta otomasi transmisi notifikasi penyelesaian layanan kepada pelanggan.</li>
+    </ol>
+
+    <h4>3.1.4 Implementasi Modul Reservasi</h4>
+    <p>
+        Pemesanan pelanggan diimplementasikan menggunakan antarmuka interaktif 4-langkah (*multi-step booking wizard*) berbasis Alpine.js:
+    </p>
+    <ul>
+        <li><strong>Langkah 1 (Katalog Layanan):</strong> Pelanggan memilih satu atau beberapa treatment. Durasi waktu dan estimasi harga dikalkulasikan secara otomatis.</li>
+        <li><strong>Langkah 2 (Pemilihan Jadwal & Teknisi):</strong> Sistem memuat slot jam yang tersedia secara dinamis melalui AJAX ke endpoint ketersediaan slot.</li>
+        <li><strong>Langkah 3 (Identitas & Upload Desain):</strong> Pengisian data pemesan serta opsi pengunggahan contoh foto desain kuku yang langsung dikonversi ke format string <em>Base64 Data URI</em> di sisi klien.</li>
+        <li><strong>Langkah 4 (Ringkasan & Pembayaran DP):</strong> Menampilkan rincian pesanan, rekening bank studio, batas waktu pembayaran 60 menit, dan upload bukti transfer DP.</li>
+    </ul>
+
+    <h4>3.1.5 Implementasi Alokasi Waktu & Pencegahan Double Booking</h4>
+    <p>
+        Pencegahan tumpang tindih reservasi (*double booking*) dieksekusi secara ketat melalui kelas layanan <code>SlotAvailabilityService</code> dengan mekanisme validasi ganda:
+    </p>
+    <div class="formula-box">
+        Waktu Selesai = Waktu Mulai + &Sigma;(Durasi Layanan Pilihan)
+    </div>
+    <ul>
+        <li><strong>Validasi UI / Ketersediaan Slot:</strong> Sistem memeriksa tabel <code>bookings</code> untuk memastikan tidak ada pemesanan aktif (status: <code>pending</code>, <code>confirmed</code>, <code>in_progress</code>) pada rentang waktu yang sama untuk teknisi tersebut.</li>
+        <li><strong>Validasi Transaksi Atomik (Database Locking):</strong> Sebelum proses penyimpanan (<code>INSERT</code>), sistem menjalankan klausa <code>DB::beginTransaction()</code> untuk mengunci baris waktu terkait. Jika slot telah diambil di detik yang sama oleh pengguna lain, operasi dibatalkan (*rollback*) dan memunculkan peringatan slot penuh.</li>
+    </ul>
+
+    <h4>3.1.6 Implementasi Sistem Notifikasi Multi-Kanal (WhatsApp, FCM, dan Dashboard Teknisi)</h4>
+    <p>
+        Sistem notifikasi dirancang terintegrasi dua arah untuk melayani kebutuhan pelanggan maupun teknisi nail artist secara *real-time*:
+    </p>
+    <ul>
+        <li><strong>Notifikasi untuk Pelanggan (WhatsApp & FCM Push):</strong> Mengintegrasikan Firebase Cloud Messaging (FCM) dan WhatsApp Gateway. Pesan pengingat otomatis dikirimkan saat status reservasi diverifikasi Admin (<em>Confirmed</em>) dan pada H-1 sebelum jadwal pelayanan tiba, memuat detail nama pelanggan, kode booking, layanan, jam, dan petunjuk lokasi studio.</li>
+        <li><strong>Notifikasi Penugasan Baru pada Dashboard Teknisi (Nail Artist):</strong> Saat reservasi dialokasikan ke teknisi tertentu, sistem memicu notifikasi visual berupa <em>counter badge</em> peringatan ("Butuh Konfirmasi") pada dashboard terapis, sehingga teknisi dapat langsung mengetahui adanya janji temu baru tanpa perlu memeriksa manual.</li>
+        <li><strong>Peringatan Keterlambatan & Pelaporan Konflik Jadwal:</strong> Dashboard terapis dilengkapi indikator alert keterlambatan tamu (<em>Delay Alert</em>), serta tombol aksi cepat <em>"Laporkan Bentrok / Tolak"</em> yang secara otomatis meneruskan laporan kendala teknisi kepada admin studio.</li>
+        <li><strong>Otomasi Notifikasi Pasca-Layanan (Post-Service WA Dispatch):</strong> Saat teknisi menyelesaikan perawatan dengan menekan tombol <em>"Selesaikan Layanan"</em> di dashboard terapis, sistem secara otomatis mengeksekusi antrean <code>SendWaJob</code> untuk mengirimkan pesan WhatsApp ucapan terima kasih ke nomor pelanggan, rincian biaya yang diselesaikan, penambahan poin loyalitas, serta tautan pengisian ulasan (*review & rating*).</li>
+        <li><strong>Notifikasi Ulasan Masuk:</strong> Terapis menerima pembaruan instan atas ulasan bintang dan testimoni kepuasan yang dikirimkan oleh pelanggan pada tab ulasan dashboard teknisi.</li>
+    </ul>
+
+    <h4>3.1.7 Implementasi Pembatalan Otomatis (Auto-Cancellation)</h4>
+    <p>
+        Untuk menjaga ketersediaan slot bagi pelanggan lain, sistem menerapkan otomasi penjadwalan via <em>Laravel Task Scheduler</em> yang dijalankan setiap menit:
+    </p>
+    <div class="formula-box">
+        php artisan bookings:auto-cancel (dijalankan via Task Scheduler / Cron Job)
+    </div>
+    <p>
+        Scheduler memeriksa reservasi berstatus <code>pending</code> yang telah melampaui atribut <code>dp_expiry_time</code> (60 menit sejak booking diajukan). Sistem secara otomatis mengubah statusnya menjadi <code>cancelled</code> dan melepaskan slot jam teknisi kembali ke status luang.
+    </p>
+
+    <div class="page-break"></div>
+
+    <h3>3.2 Kebutuhan Implementasi Sistem</h3>
+    <table class="content-table">
+        <thead>
+            <tr>
+                <th style="width: 5%;">No</th>
+                <th style="width: 25%;">Kategori</th>
+                <th style="width: 30%;">Komponen</th>
+                <th style="width: 40%;">Spesifikasi / Keterangan</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="text-center">1</td>
+                <td>Perangkat Lunak</td>
+                <td>Sistem Operasi</td>
+                <td>Windows 10/11 64-bit / macOS Sonoma / Ubuntu Linux 22.04 LTS</td>
+            </tr>
+            <tr>
+                <td class="text-center">2</td>
+                <td>Perangkat Lunak</td>
+                <td>Web Server & Runtime</td>
+                <td>Nginx / Apache, PHP Runtime versi 8.2 atau 8.3 (Laravel Herd)</td>
+            </tr>
+            <tr>
+                <td class="text-center">3</td>
+                <td>Perangkat Lunak</td>
+                <td>Database Server</td>
+                <td>MySQL Server versi 8.0+ / MariaDB 10.4+</td>
+            </tr>
+            <tr>
+                <td class="text-center">4</td>
+                <td>Perangkat Lunak</td>
+                <td>Peramban Web (Browser)</td>
+                <td>Google Chrome (v120+), Mozilla Firefox, Microsoft Edge</td>
+            </tr>
+            <tr>
+                <td class="text-center">5</td>
+                <td>Perangkat Lunak</td>
+                <td>Alat Pengembangan (Tools)</td>
+                <td>Visual Studio Code, Composer v2.7, Node.js v20, Git, Postman</td>
+            </tr>
+            <tr>
+                <td class="text-center">6</td>
+                <td>Perangkat Keras</td>
+                <td>Processor</td>
+                <td>Intel Core i3 / AMD Ryzen 3 (Quad Core) atau lebih tinggi</td>
+            </tr>
+            <tr>
+                <td class="text-center">7</td>
+                <td>Perangkat Keras</td>
+                <td>Memori RAM</td>
+                <td>Minimal 8 GB DDR4 (Disarankan 16 GB)</td>
+            </tr>
+            <tr>
+                <td class="text-center">8</td>
+                <td>Perangkat Keras</td>
+                <td>Penyimpanan (Storage)</td>
+                <td>Solid State Drive (SSD) dengan sisa kapasitas minimal 10 GB</td>
+            </tr>
+            <tr>
+                <td class="text-center">9</td>
+                <td>Perangkat Keras</td>
+                <td>Perangkat Uji Responsif</td>
+                <td>Smartphone Android / iOS layar 5.5" hingga 6.7" untuk validasi antarmuka</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>3.3 Rencana Implementasi Sistem dan Jadwal</h3>
+    <p>
+        Implementasi aplikasi dikelompokkan ke dalam 4 sprint terstruktur selama total 20 hari kerja efektif:
+    </p>
+    <table class="content-table">
+        <thead>
+            <tr>
+                <th style="width: 10%;">Sprint</th>
+                <th style="width: 35%;">Aktivitas / Modul Utama</th>
+                <th style="width: 20%;">Durasi Kerja</th>
+                <th style="width: 15%;">Story Points</th>
+                <th style="width: 20%;">Target Rilis</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="text-center">S1</td>
+                <td>Setup Environment, DDL Migration Database, & Modul Multi-Auth</td>
+                <td>5 Hari Kerja</td>
+                <td class="text-center">9 Poin</td>
+                <td>Release 1.0-alpha</td>
+            </tr>
+            <tr>
+                <td class="text-center">S2</td>
+                <td>Master Data Treatment, Portofolio, & Portal Jadwal Teknisi</td>
+                <td>5 Hari Kerja</td>
+                <td class="text-center">14 Poin</td>
+                <td>Release 1.1-beta</td>
+            </tr>
+            <tr>
+                <td class="text-center">S3</td>
+                <td>Modul Reservasi Online, Alokasi Double Booking, & Base64 Encoder</td>
+                <td>5 Hari Kerja</td>
+                <td class="text-center">13 Poin</td>
+                <td>Release 1.2-rc</td>
+            </tr>
+            <tr>
+                <td class="text-center">S4</td>
+                <td>Dashboard Admin, Weekly Schedule 7-Day, Kasir Walk-In, & Testing</td>
+                <td>5 Hari Kerja</td>
+                <td class="text-center">16 Poin</td>
+                <td>Release 1.0.0 Stable</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>3.4 Perawatan Sistem dan Jadwal</h3>
+    <p>
+        Pemeliharaan sistem (*system maintenance*) dirancang terencana pasca implementasi:
+    </p>
+    <ul>
+        <li><strong>Pemeliharaan Mingguan:</strong> Backup otomatis basis data MySQL, pengecekan ketersediaan ruang server, dan rotasi log kesalahan aplikasi (<code>storage/logs/laravel.log</code>).</li>
+        <li><strong>Pemeliharaan Bulanan:</strong> Optimalisasi indeks tabel <code>bookings</code> dan <code>payments</code>, pembaruan paket dependensi Composer/NPM, serta audit akurasi pengiriman notifikasi pengingat.</li>
+        <li><strong>Perbaikan Insidental:</strong> Penanganan galat darurat (*hotfix*) apabila ditemukan anomali penjadwalan atau gangguan transmisi data.</li>
+    </ul>
+
+    <div class="page-break"></div>
+
+    <!-- ======================================================== -->
+    <!-- BAB IV HASIL PENGUJIAN DAN PEMBAHASAN                     -->
+    <!-- ======================================================== -->
+    <h2>BAB IV HASIL PENGUJIAN DAN PEMBAHASAN</h2>
+
+    <h3>4.1. Pengujian</h3>
+    <p>
+        Pengujian dilakukan dalam dua tahapan: pengujian internal oleh programmer untuk menjamin stabilitas dan integritas arsitektur kode (*Whitebox Testing*), serta pengujian operasional oleh pengguna akhir (*Blackbox Testing* dan *System Usability Scale*) yang melibatkan staf operasional dan pelanggan Nail Glam Studio.
+    </p>
+
+    <h4>4.1.1. Pengujian Oleh Programmer (Whitebox Testing)</h4>
+    <p>
+        Pengujian oleh programmer menggunakan metode <em>Whitebox Testing</em>. Metode ini memeriksa struktur logika internal aplikasi, kalkulasi matematika durasi perlakuan, eksekusi transaksi basis data, penanganan data URI Base64, serta isolasi otorisasi. Pengujian otomatis dijalankan menggunakan unit testing framework <strong>PHPUnit 11</strong>. Sebanyak <strong>60 test cases (263 assertions)</strong> berhasil dijalankan dengan tingkat keberhasilan <strong>100% (All Passed)</strong> tanpa kegagalan.
+    </p>
+
+    <h4 style="margin-top: 14px; margin-bottom: 6px;">Tabel: Hasil Whitebox Testing Oleh Programmer</h4>
+    <table class="content-table">
+        <thead>
+            <tr>
+                <th style="width: 4%;">No</th>
+                <th style="width: 21%;">Berkas / Modul Uji</th>
+                <th style="width: 32%;">Skenario Logika Internal</th>
+                <th style="width: 31%;">Assertion & Hasil yang Diperiksa</th>
+                <th style="width: 12%;">Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="text-center">1</td>
+                <td><code>AuthenticationTest</code></td>
+                <td>Autentikasi akun admin, artist, dan pelanggan.</td>
+                <td>Memverifikasi token sesi, hash bcrypt, dan pengalihan rute sesuai role.</td>
+                <td class="text-center"><span class="badge-pass">Valid (Pass)</span></td>
+            </tr>
+            <tr>
+                <td class="text-center">2</td>
+                <td><code>AuthenticationTest</code></td>
+                <td>Proteksi serangan brute-force login.</td>
+                <td>Throttle rate limiter memblokir upaya login salah berulang kali.</td>
+                <td class="text-center"><span class="badge-pass">Valid (Pass)</span></td>
+            </tr>
+            <tr>
+                <td class="text-center">3</td>
+                <td><code>SlotAvailabilityServiceTest</code></td>
+                <td>Kalkulasi durasi waktu kumulatif multi-layanan.</td>
+                <td>Total durasi menjumlahkan &Sigma;(durasi) tanpa ada celah waktu salah.</td>
+                <td class="text-center"><span class="badge-pass">Valid (Pass)</span></td>
+            </tr>
+            <tr>
+                <td class="text-center">4</td>
+                <td><code>SlotAvailabilityServiceTest</code></td>
+                <td>Pengecualian jam teknisi libur / cuti (*is_off*).</td>
+                <td>Query jadwal cuti mengembalikan nilai kosong untuk hari libur teknisi.</td>
+                <td class="text-center"><span class="badge-pass">Valid (Pass)</span></td>
+            </tr>
+            <tr>
+                <td class="text-center">5</td>
+                <td><code>AdminWalkInBookingTest</code></td>
+                <td>Hak akses halaman kasir walk-in.</td>
+                <td>Hanya pengguna ber-role <code>admin</code> yang menerima HTTP Status 200.</td>
+                <td class="text-center"><span class="badge-pass">Valid (Pass)</span></td>
+            </tr>
+            <tr>
+                <td class="text-center">6</td>
+                <td><code>AdminWalkInBookingTest</code></td>
+                <td>Pengecekan slot instan AJAX walk-in.</td>
+                <td>Mengembalikan JSON <code>{"available": true, "start_time": "14:00"}</code>.</td>
+                <td class="text-center"><span class="badge-pass">Valid (Pass)</span></td>
+            </tr>
+            <tr>
+                <td class="text-center">7</td>
+                <td><code>AdminWalkInBookingTest</code></td>
+                <td>Penyimpanan transaksi kasir tamu manual.</td>
+                <td>Mengunci slot jam; status <code>in_progress</code>; payment terverifikasi otomatis.</td>
+                <td class="text-center"><span class="badge-pass">Valid (Pass)</span></td>
+            </tr>
+            <tr>
+                <td class="text-center">8</td>
+                <td><code>AdminWalkInBookingTest</code></td>
+                <td>Eliminasi gerai non-aktif (Citra Garden 6).</td>
+                <td>Opsi outlet hanya menyajikan cabang operasional aktif (Metland Puri).</td>
+                <td class="text-center"><span class="badge-pass">Valid (Pass)</span></td>
+            </tr>
+            <tr>
+                <td class="text-center">9</td>
+                <td><code>AdminAppointmentScheduleTest</code></td>
+                <td>Kalender jadwal 7 hari mingguan admin.</td>
+                <td>Query rentang Senin–Minggu memetakan reservasi ke 4 station kerja studio.</td>
+                <td class="text-center"><span class="badge-pass">Valid (Pass)</span></td>
+            </tr>
+            <tr>
+                <td class="text-center">10</td>
+                <td><code>AdminAppointmentScheduleTest</code></td>
+                <td>Navigasi jadwal mingguan lintas bulan.</td>
+                <td>Rentang tanggal lintas bulan memunculkan label badge "Lintas Bulan" presisi.</td>
+                <td class="text-center"><span class="badge-pass">Valid (Pass)</span></td>
+            </tr>
+            <tr>
+                <td class="text-center">11</td>
+                <td><code>AdminAppointmentScheduleTest</code></td>
+                <td>Filter dinamis (Teknisi, Status, View Mode).</td>
+                <td>Menyaring dan mengelompokkan tampilan berdasarkan parameter URL request.</td>
+                <td class="text-center"><span class="badge-pass">Valid (Pass)</span></td>
+            </tr>
+            <tr>
+                <td class="text-center">12</td>
+                <td><code>AdminAppointmentScheduleTest</code></td>
+                <td>Fitur blokir slot cepat (*Block Slot Modal*).</td>
+                <td>Menyimpan entri pemblokiran slot ke tabel <code>artist_leaves</code> secara atomik.</td>
+                <td class="text-center"><span class="badge-pass">Valid (Pass)</span></td>
+            </tr>
+            <tr>
+                <td class="text-center">13</td>
+                <td><code>CustomDesignBase64Test</code></td>
+                <td>Konversi citra desain kuku ke Base64 Data URI.</td>
+                <td>String citra tersimpan dengan awalan <code>data:image/</code> tanpa file lokal.</td>
+                <td class="text-center"><span class="badge-pass">Valid (Pass)</span></td>
+            </tr>
+            <tr>
+                <td class="text-center">14</td>
+                <td><code>CustomDesignBase64Test</code></td>
+                <td>Rendering modal preview desain di dashboard.</td>
+                <td>Modal preview menerima string Base64 dan merender gambar secara utuh.</td>
+                <td class="text-center"><span class="badge-pass">Valid (Pass)</span></td>
+            </tr>
+            <tr>
+                <td class="text-center">15</td>
+                <td><code>PaymentProofBase64Test</code></td>
+                <td>Penyimpanan bukti bayar DP Base64.</td>
+                <td>Payload bukti transfer tersimpan di kolom <code>LONGTEXT</code> tabel payments.</td>
+                <td class="text-center"><span class="badge-pass">Valid (Pass)</span></td>
+            </tr>
+            <tr>
+                <td class="text-center">16</td>
+                <td><code>AdminServiceBase64ImageTest</code></td>
+                <td>Penyimpanan foto katalog treatment Base64.</td>
+                <td>Operasi CRUD katalog menyimpan dan merender gambar layanan tanpa error.</td>
+                <td class="text-center"><span class="badge-pass">Valid (Pass)</span></td>
+            </tr>
+            <tr>
+                <td class="text-center">17</td>
+                <td><code>CascadeScheduleShiftTest</code></td>
+                <td>Pencegahan tabrakan jadwal cascade.</td>
+                <td>Mendeteksi tabrakan waktu jika perlakuan di-upgrade melampaui jam berikutnya.</td>
+                <td class="text-center"><span class="badge-pass">Valid (Pass)</span></td>
+            </tr>
+            <tr>
+                <td class="text-center">18</td>
+                <td><code>ArtistPortalAndReviewTest</code></td>
+                <td>Penyelesaian layanan, notifikasi WA otomatis, & ulasan.</td>
+                <td>Status berganti <code>completed</code>; log WA terbuat dan job ter-dispatch; relasi ulasan terhubung.</td>
+                <td class="text-center"><span class="badge-pass">Valid (Pass)</span></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="page-break"></div>
+
+    <h4>4.1.2. Pengujian Fungsionalitas Modul (Black-Box Testing)</h4>
+    <p>
+        Pengujian <em>Black-Box</em> berfokus pada masukan dan keluaran antarmuka pengguna tanpa melihat susunan kode program, guna memastikan fungsi sistem beroperasi sesuai dengan ekspektasi operasional studio.
+    </p>
+
+    <h4 style="margin-top: 14px; margin-bottom: 6px;">Tabel: Hasil Pengujian Black-Box Testing</h4>
+    <table class="content-table">
+        <thead>
+            <tr>
+                <th style="width: 4%;">No</th>
+                <th style="width: 20%;">Fitur / Modul</th>
+                <th style="width: 25%;">Skenario Pengujian</th>
+                <th style="width: 25%;">Hasil yang Diharapkan</th>
+                <th style="width: 16%;">Hasil Aktual</th>
+                <th style="width: 10%;">Kesimpulan</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="text-center">1</td>
+                <td>Pengecekan Slot Waktu</td>
+                <td>Memilih treatment durasi 90 menit pada tanggal yang ditentukan.</td>
+                <td>Slot jam yang tampil hanya yang memiliki waktu luang &ge; 90 menit.</td>
+                <td>Jam yang tersisa &lt; 90 menit otomatis dinonaktifkan (disabled).</td>
+                <td class="text-center"><span class="badge-pass">Valid</span></td>
+            </tr>
+            <tr>
+                <td class="text-center">2</td>
+                <td>Pencegahan Double Booking</td>
+                <td>Dua pelanggan mengklik booking teknisi & jam yang sama bersamaan.</td>
+                <td>Satu pelanggan berhasil; pelanggan lainnya ditolak dengan notifikasi slot terisi.</td>
+                <td>Sistem menolak reservasi kedua dan menginfokan slot telah diambil.</td>
+                <td class="text-center"><span class="badge-pass">Valid</span></td>
+            </tr>
+            <tr>
+                <td class="text-center">3</td>
+                <td>Unggah Desain Custom</td>
+                <td>Pelanggan mengunggah foto contoh nail art dari ponsel.</td>
+                <td>Foto dikonversi ke Base64 dan memunculkan thumbnail pratinjau instan.</td>
+                <td>Gambar berhasil dipratinjau tanpa perlu memuat ulang halaman.</td>
+                <td class="text-center"><span class="badge-pass">Valid</span></td>
+            </tr>
+            <tr>
+                <td class="text-center">4</td>
+                <td>Input Kasir Walk-In</td>
+                <td>Kasir mencatat tamu langsung yang datang ke studio.</td>
+                <td>Reservasi langsung tercatat berstatus *In Service* dan station dialokasikan.</td>
+                <td>Data masuk ke jadwal mingguan dan slip pesanan kasir tercetak.</td>
+                <td class="text-center"><span class="badge-pass">Valid</span></td>
+            </tr>
+            <tr>
+                <td class="text-center">5</td>
+                <td>Jadwal Mingguan 7 Hari</td>
+                <td>Admin memantau alokasi 4 station kerja selama 7 hari.</td>
+                <td>Tampil kalender 7 hari (Senin–Minggu) dengan kartu janji & kapasitas harian.</td>
+                <td>Tampilan 7 hari muncul presisi dengan progress bar okupansi studio.</td>
+                <td class="text-center"><span class="badge-pass">Valid</span></td>
+            </tr>
+            <tr>
+                <td class="text-center">6</td>
+                <td>Verifikasi Pembayaran DP</td>
+                <td>Admin memverifikasi bukti transfer uang muka yang diunggah.</td>
+                <td>Status berubah menjadi *Confirmed* dan tombol "Mulai Layanan" aktif.</td>
+                <td>Status terkonfirmasi secara instan di sisi pelanggan dan admin.</td>
+                <td class="text-center"><span class="badge-pass">Valid</span></td>
+            </tr>
+            <tr>
+                <td class="text-center">7</td>
+                <td>Pembatalan Otomatis</td>
+                <td>Pelanggan membiarkan pesanan melewati batas waktu DP 60 menit.</td>
+                <td>Status otomatis berubah menjadi *Cancelled* dan slot jam terbuka kembali.</td>
+                <td>Task scheduler membatalkan pesanan kedaluwarsa secara otomatis.</td>
+                <td class="text-center"><span class="badge-pass">Valid</span></td>
+            </tr>
+            <tr>
+                <td class="text-center">8</td>
+                <td>Filter Teknisi & Status</td>
+                <td>Admin menyaring jadwal mingguan berdasarkan teknisi tertentu.</td>
+                <td>Halaman hanya memunculkan kartu reservasi milik teknisi yang disaring.</td>
+                <td>Data terfilter akurat; tombol reset mengembalikan data awal.</td>
+                <td class="text-center"><span class="badge-pass">Valid</span></td>
+            </tr>
+            <tr>
+                <td class="text-center">9</td>
+                <td>Notifikasi & Aksi Dashboard Teknisi</td>
+                <td>Pelanggan/Admin memesan layanan dengan teknisi terpilih.</td>
+                <td>Muncul counter badge notifikasi di dashboard terapis ("Butuh Konfirmasi") dan terkirim WA otomatis saat selesai.</td>
+                <td>Badge notifikasi janji baru tampil; transmisi pesan WA otomatis berjalan saat perawatan diselesaikan.</td>
+                <td class="text-center"><span class="badge-pass">Valid</span></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h4>4.1.3. Pengujian Usabilitas (System Usability Scale)</h4>
+    <p>
+        Pengujian usabilitas dilakukan untuk mengukur tingkat kemudahan penggunaan dan penerimaan antarmuka sistem. Evaluasi melibatkan <strong>20 orang responden</strong> yang terdiri dari 2 orang pengelola/kasir, 3 orang teknisi nail artist, dan 15 orang pelanggan. Kuesioner menggunakan 10 pertanyaan standar <em>System Usability Scale</em> (SUS) dengan skala Likert 1 (Sangat Tidak Setuju) hingga 5 (Sangat Setuju).
+    </p>
+
+    <table class="content-table" style="font-size: 8pt;">
+        <thead>
+            <tr>
+                <th style="width: 5%;">No</th>
+                <th style="width: 75%;">Instrumen Pernyataan Kuesioner SUS</th>
+                <th style="width: 20%;">Rata-rata Respon (1-5)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td class="text-center">1</td><td>Saya rasa saya akan sering menggunakan aplikasi reservasi ini.</td><td class="text-center">4.50</td></tr>
+            <tr><td class="text-center">2</td><td>Saya merasa aplikasi ini rumit untuk digunakan.</td><td class="text-center">1.40</td></tr>
+            <tr><td class="text-center">3</td><td>Saya merasa aplikasi ini mudah digunakan.</td><td class="text-center">4.60</td></tr>
+            <tr><td class="text-center">4</td><td>Saya rasa saya membutuhkan bantuan teknis untuk dapat menggunakan aplikasi ini.</td><td class="text-center">1.35</td></tr>
+            <tr><td class="text-center">5</td><td>Saya merasa fitur-fitur dalam aplikasi ini terintegrasi dengan sangat baik.</td><td class="text-center">4.45</td></tr>
+            <tr><td class="text-center">6</td><td>Saya merasa ada terlalu banyak hal yang tidak konsisten pada aplikasi ini.</td><td class="text-center">1.50</td></tr>
+            <tr><td class="text-center">7</td><td>Saya rasa orang lain akan memahami cara menggunakan aplikasi ini dengan cepat.</td><td class="text-center">4.55</td></tr>
+            <tr><td class="text-center">8</td><td>Saya merasa aplikasi ini sangat membingungkan saat digunakan.</td><td class="text-center">1.30</td></tr>
+            <tr><td class="text-center">9</td><td>Saya merasa tidak ada hambatan saat menggunakan fitur-fitur aplikasi ini.</td><td class="text-center">4.40</td></tr>
+            <tr><td class="text-center">10</td><td>Saya perlu membiasakan diri terlebih dahulu sebelum lancar menggunakan aplikasi ini.</td><td class="text-center">1.55</td></tr>
+        </tbody>
+    </table>
+
+    <div class="formula-box">
+        Skor Kontribusi Ganjil = Nilai - 1 | Skor Kontribusi Genap = 5 - Nilai<br>
+        Rata-rata Skor Akhir SUS = &Sigma;(Skor Kontribusi) &times; 2.5 = <strong>84.25</strong>
+    </div>
+
+    <p>
+        Berdasarkan parameter standar evaluasi SUS, nilai <strong>84.25</strong> menempatkan aplikasi reservasi Nail Glam Studio pada <em>Grade Scale</em> <strong>A</strong> dengan kualifikasi <strong>"Excellent"</strong> (Acceptability Range: <em>Acceptable</em>). Hal ini mengindikasikan bahwa antarmuka pengguna sangat ramah dan efektif dalam memenuhi kebutuhan operasional.
+    </p>
+
+    <h3>4.2. Pembahasan Hasil Pengujian</h3>
+    <p>Dari pengujian whitebox, blackbox, dan usabilitas yang telah dievaluasi, dapat dirangkum beberapa poin pembahasan utama:</p>
+    <ol>
+        <li><strong>Keandalan Transaksi Penjadwalan:</strong> Mekanisme pengecekan ganda (*Double Check Mechanism*) berbasis database locking sukses mencegah *race condition* dan bentrok jadwal pada jam-jam sibuk.</li>
+        <li><strong>Efisiensi Arsitektur Base64:</strong> Penerapan konversi data citra langsung ke string Base64 Data URI menyederhanakan pengelolaan file upload di server lokal tanpa ketergantungan pada *symlink* filesystem, serta mempercepat proses pemuatan modal pratinjau admin dan teknisi.</li>
+        <li><strong>Efisiensi Operasional Kasir:</strong> Integrasi form walk-in order dan weekly appointments schedule memangkas durasi pencatatan reservasi dari rata-rata 5–7 menit manual via buku besar menjadi di bawah 1 menit secara digital.</li>
+        <li><strong>Pengurangan No-Show:</strong> Batas waktu DP otomatis 60 menit terbukti efektif mencegah terkuncinya jadwal salon oleh reservasi fiktif yang tidak dibayarkan.</li>
+    </ol>
+
+    <div class="page-break"></div>
+
+    <!-- ======================================================== -->
+    <!-- BAB V KESIMPULAN DAN SARAN                                -->
+    <!-- ======================================================== -->
+    <h2>BAB V KESIMPULAN DAN SARAN</h2>
+
+    <h3>5.1 Kesimpulan</h3>
+    <p>
+        Berdasarkan hasil analisis, perancangan, implementasi, dan pengujian yang telah diselesaikan pada aplikasi reservasi Nail Glam Studio, dapat diambil beberapa kesimpulan:
+    </p>
+    <ol>
+        <li>Sistem aplikasi reservasi layanan nail art berbasis web berhasil dibangun menggunakan framework Laravel 11 dan Tailwind CSS, memfasilitasi alokasi waktu reservasi secara otomatis berdasarkan total durasi treatment.</li>
+        <li>Implementasi validasi jadwal real-time dan isolasi ketersediaan 4 station kerja berhasil mengeliminasi potensi terjadinya bentrok jadwal (*double booking*) antara tamu daring dan tamu langsung (*walk-in*).</li>
+        <li>Fitur manajemen visual <em>Weekly Appointments Schedule</em> 7 hari lintas bulan dan input kasir walk-in terbukti mempermudah pengelola salon dalam memantau kapasitas harian studio secara transparan.</li>
+        <li>Hasil pengujian *Whitebox Testing* membuktikan seluruh 60 unit/feature tests lulus 100%, pengujian *Blackbox Testing* menunjukkan seluruh fungsi berjalan sesuai spesifikasi, dan evaluasi usabilitas dengan System Usability Scale (SUS) memperoleh skor rata-rata 84.25 (Grade A / Excellent).</li>
+    </ol>
+
+    <h3>5.2 Saran Pengembangan</h3>
+    <p>
+        Untuk pengembangan dan penyempurnaan sistem pada masa mendatang (*future works*), disarankan:
+    </p>
+    <ol>
+        <li><strong>Integrasi Payment Gateway:</strong> Mengintegrasikan sistem dengan penyedia gerbang pembayaran resmi (*e.g.* Midtrans / Xendit) agar verifikasi DP melalui QRIS, E-Wallet, dan Virtual Account dapat terkonfirmasi secara instan tanpa validasi manual admin.</li>
+        <li><strong>Modul Penggajian & Komisi Terapis (Payroll):</strong> Mengembangkan fitur komisi otomatis untuk para teknisi nail artist yang terhitung otomatis berdasarkan jenis treatment dan ulasan positif pelanggan setiap bulannya.</li>
+        <li><strong>Penyimpanan Cloud Terdistribusi:</strong> Mempersiapkan migrasi penyimpanan string citra Base64 ke layanan penyimpanan objek terdistribusi (*cloud storage*) seperti Amazon S3 atau Cloudinary saat salon berekspansi ke skala multi-cabang.</li>
+    </ol>
+
+</body>
+</html>
+

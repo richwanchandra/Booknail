@@ -94,6 +94,35 @@ class CustomDesignBase64Test extends TestCase
         });
     }
 
+    public function test_customer_can_return_from_design_step_to_slot_selection_without_losing_booking_choices()
+    {
+        $step1Data = [
+            'service_ids' => [$this->service->id],
+            'artist_id' => $this->artist->id,
+            'booking_date' => now()->addDay()->format('Y-m-d'),
+            'start_time' => '10:00',
+            'total_duration' => 60,
+            'total_price' => 150000,
+        ];
+
+        $response = $this->actingAs($this->customer)
+            ->withSession([
+                'booking_step1' => $step1Data,
+                'booking_step2' => ['design_notes' => 'Simpan catatan yang sudah tersimpan'],
+                'booking_current_step' => 3,
+            ])
+            ->post(route('booking.backToStep2'));
+
+        $response->assertRedirect(route('booking.index').'#step2');
+        $response->assertSessionHas('booking_current_step', 2);
+        $response->assertSessionHas('booking_step1', $step1Data);
+        $response->assertSessionHas('booking_step2.design_notes', 'Simpan catatan yang sudah tersimpan');
+
+        $this->get(route('booking.index'))
+            ->assertOk()
+            ->assertSee('Jam Operasional');
+    }
+
     public function test_booking_with_base64_design_is_previewed_in_admin_and_artist_pages()
     {
         $fakeBase64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
